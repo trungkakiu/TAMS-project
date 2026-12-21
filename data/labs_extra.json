@@ -1,0 +1,1618 @@
+{
+ "js": [
+  {
+   "id": "js-18",
+   "title": "Stack mô phỏng bằng danh sách thao tác",
+   "level": "M",
+   "desc": "Viết hàm stackOps(ops). ops là mảng thao tác: [\"push\", x], [\"pop\"], [\"peek\"], [\"size\"]. Hàm trả về mảng kết quả của các thao tác pop, peek, size (theo thứ tự xuất hiện; push không có kết quả). pop/peek trên stack rỗng trả về null. Stack là LIFO.",
+   "fn": "stackOps",
+   "starter": "function stackOps(ops) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       [
+        "push",
+        1
+       ],
+       [
+        "push",
+        2
+       ],
+       [
+        "pop"
+       ],
+       [
+        "peek"
+       ],
+       [
+        "size"
+       ]
+      ]
+     ],
+     "expect": [
+      2,
+      1,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "pop"
+       ],
+       [
+        "peek"
+       ],
+       [
+        "size"
+       ]
+      ]
+     ],
+     "expect": [
+      null,
+      null,
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "push",
+        "a"
+       ],
+       [
+        "push",
+        "b"
+       ],
+       [
+        "pop"
+       ],
+       [
+        "pop"
+       ],
+       [
+        "pop"
+       ]
+      ]
+     ],
+     "expect": [
+      "b",
+      "a",
+      null
+     ]
+    }
+   ],
+   "hint": "Dùng một mảng làm stack: push -> arr.push, pop -> arr.pop(). Nhớ xử lý stack rỗng (arr.length === 0 thì trả null).",
+   "solution": "function stackOps(ops){const s=[],out=[];for(const op of ops){const c=op[0];if(c==='push')s.push(op[1]);else if(c==='pop')out.push(s.length?s.pop():null);else if(c==='peek')out.push(s.length?s[s.length-1]:null);else if(c==='size')out.push(s.length);}return out;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-19",
+   "title": "Queue dựng từ hai stack",
+   "level": "M",
+   "desc": "Viết hàm queueOps(ops) mô phỏng Queue (FIFO) chỉ dùng hai mảng làm stack. ops gồm [\"enqueue\", x], [\"dequeue\"], [\"peek\"]. Trả về mảng kết quả của dequeue và peek; queue rỗng trả về null.",
+   "fn": "queueOps",
+   "starter": "function queueOps(ops) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       [
+        "enqueue",
+        1
+       ],
+       [
+        "enqueue",
+        2
+       ],
+       [
+        "dequeue"
+       ],
+       [
+        "enqueue",
+        3
+       ],
+       [
+        "dequeue"
+       ],
+       [
+        "dequeue"
+       ]
+      ]
+     ],
+     "expect": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "dequeue"
+       ],
+       [
+        "peek"
+       ]
+      ]
+     ],
+     "expect": [
+      null,
+      null
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "enqueue",
+        5
+       ],
+       [
+        "peek"
+       ],
+       [
+        "peek"
+       ],
+       [
+        "dequeue"
+       ],
+       [
+        "peek"
+       ]
+      ]
+     ],
+     "expect": [
+      5,
+      5,
+      5,
+      null
+     ]
+    }
+   ],
+   "hint": "Có stack \"in\" và stack \"out\". Khi out rỗng mà cần lấy phần tử, đổ toàn bộ in sang out (đảo thứ tự). Mỗi phần tử chỉ bị chuyển một lần nên amortized O(1).",
+   "solution": "function queueOps(ops){const inS=[],outS=[],res=[];const move=()=>{if(!outS.length)while(inS.length)outS.push(inS.pop());};for(const op of ops){if(op[0]==='enqueue')inS.push(op[1]);else if(op[0]==='dequeue'){move();res.push(outS.length?outS.pop():null);}else if(op[0]==='peek'){move();res.push(outS.length?outS[outS.length-1]:null);}}return res;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-20",
+   "title": "MinStack: lấy giá trị nhỏ nhất O(1)",
+   "level": "H",
+   "desc": "Viết hàm minStackOps(ops) mô phỏng MinStack. ops gồm [\"push\", x], [\"pop\"], [\"top\"], [\"getMin\"]. Trả về mảng kết quả của pop (giá trị bị lấy ra), top và getMin; stack rỗng thì trả null. Mọi thao tác phải O(1).",
+   "fn": "minStackOps",
+   "starter": "function minStackOps(ops) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       [
+        "push",
+        3
+       ],
+       [
+        "push",
+        1
+       ],
+       [
+        "push",
+        2
+       ],
+       [
+        "getMin"
+       ],
+       [
+        "pop"
+       ],
+       [
+        "pop"
+       ],
+       [
+        "getMin"
+       ],
+       [
+        "top"
+       ]
+      ]
+     ],
+     "expect": [
+      1,
+      2,
+      1,
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "getMin"
+       ],
+       [
+        "top"
+       ],
+       [
+        "pop"
+       ]
+      ]
+     ],
+     "expect": [
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "push",
+        -2
+       ],
+       [
+        "push",
+        0
+       ],
+       [
+        "push",
+        -3
+       ],
+       [
+        "getMin"
+       ],
+       [
+        "pop"
+       ],
+       [
+        "getMin"
+       ]
+      ]
+     ],
+     "expect": [
+      -3,
+      -3,
+      -2
+     ]
+    }
+   ],
+   "hint": "Giữ thêm một stack phụ lưu min tại mỗi mức: khi push x, đẩy min(x, min hiện tại) vào stack phụ; pop thì pop cả hai.",
+   "solution": "function minStackOps(ops){const s=[],m=[],out=[];for(const op of ops){const c=op[0];if(c==='push'){s.push(op[1]);m.push(m.length?Math.min(op[1],m[m.length-1]):op[1]);}else if(c==='pop'){if(s.length){m.pop();out.push(s.pop());}else out.push(null);}else if(c==='top')out.push(s.length?s[s.length-1]:null);else if(c==='getMin')out.push(m.length?m[m.length-1]:null);}return out;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-21",
+   "title": "Observer: event emitter mô phỏng",
+   "level": "M",
+   "desc": "Viết hàm emitterOps(ops) mô phỏng Observer/EventEmitter. ops gồm [\"on\", event, name] (đăng ký listener tên name), [\"off\", event, name] (huỷ đăng ký), [\"emit\", event, payload]. Mỗi emit trả về một mảng chuỗi \"name:payload\" của các listener của event đó theo thứ tự đăng ký (mảng rỗng nếu không có). Kết quả cuối cùng là mảng các mảng của từng emit.",
+   "fn": "emitterOps",
+   "starter": "function emitterOps(ops) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       [
+        "on",
+        "click",
+        "A"
+       ],
+       [
+        "on",
+        "click",
+        "B"
+       ],
+       [
+        "emit",
+        "click",
+        1
+       ],
+       [
+        "off",
+        "click",
+        "A"
+       ],
+       [
+        "emit",
+        "click",
+        2
+       ]
+      ]
+     ],
+     "expect": [
+      [
+       "A:1",
+       "B:1"
+      ],
+      [
+       "B:2"
+      ]
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "emit",
+        "x",
+        0
+       ]
+      ]
+     ],
+     "expect": [
+      []
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "on",
+        "a",
+        "L1"
+       ],
+       [
+        "on",
+        "b",
+        "L2"
+       ],
+       [
+        "emit",
+        "a",
+        "hi"
+       ],
+       [
+        "emit",
+        "b",
+        "yo"
+       ],
+       [
+        "emit",
+        "c",
+        "no"
+       ]
+      ]
+     ],
+     "expect": [
+      [
+       "L1:hi"
+      ],
+      [
+       "L2:yo"
+      ],
+      []
+     ]
+    }
+   ],
+   "hint": "Dùng object map event -> mảng listener. on: push; off: filter bỏ name; emit: map từng listener thành chuỗi name + \":\" + payload.",
+   "solution": "function emitterOps(ops){const h={},out=[];for(const op of ops){const c=op[0],e=op[1];if(c==='on'){(h[e]=h[e]||[]).push(op[2]);}else if(c==='off'){h[e]=(h[e]||[]).filter(n=>n!==op[2]);}else if(c==='emit'){out.push((h[e]||[]).map(n=>n+':'+op[2]));}}return out;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-22",
+   "title": "LRU Cache với danh sách thao tác",
+   "level": "H",
+   "desc": "Viết hàm lruOps(capacity, ops) mô phỏng LRU Cache. ops gồm [\"put\", key, value] và [\"get\", key]. get trả về value hoặc -1 nếu không có, và đánh dấu key là vừa dùng. put thêm/cập nhật key (cũng là vừa dùng); nếu vượt capacity thì loại key ít dùng gần đây nhất. Trả về mảng kết quả của các get.",
+   "fn": "lruOps",
+   "starter": "function lruOps(capacity, ops) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      2,
+      [
+       [
+        "put",
+        1,
+        1
+       ],
+       [
+        "put",
+        2,
+        2
+       ],
+       [
+        "get",
+        1
+       ],
+       [
+        "put",
+        3,
+        3
+       ],
+       [
+        "get",
+        2
+       ],
+       [
+        "put",
+        4,
+        4
+       ],
+       [
+        "get",
+        1
+       ],
+       [
+        "get",
+        3
+       ],
+       [
+        "get",
+        4
+       ]
+      ]
+     ],
+     "expect": [
+      1,
+      -1,
+      -1,
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      1,
+      [
+       [
+        "put",
+        1,
+        10
+       ],
+       [
+        "put",
+        2,
+        20
+       ],
+       [
+        "get",
+        1
+       ],
+       [
+        "get",
+        2
+       ]
+      ]
+     ],
+     "expect": [
+      -1,
+      20
+     ]
+    },
+    {
+     "args": [
+      2,
+      [
+       [
+        "put",
+        1,
+        1
+       ],
+       [
+        "put",
+        1,
+        5
+       ],
+       [
+        "get",
+        1
+       ]
+      ]
+     ],
+     "expect": [
+      5
+     ]
+    }
+   ],
+   "hint": "Map của JS giữ thứ tự chèn: khi dùng key, delete rồi set lại để đẩy xuống cuối. Key cũ nhất là map.keys().next().value.",
+   "solution": "function lruOps(capacity,ops){const m=new Map(),out=[];for(const op of ops){if(op[0]==='get'){if(m.has(op[1])){const v=m.get(op[1]);m.delete(op[1]);m.set(op[1],v);out.push(v);}else out.push(-1);}else{if(m.has(op[1]))m.delete(op[1]);m.set(op[1],op[2]);if(m.size>capacity)m.delete(m.keys().next().value);}}return out;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-23",
+   "title": "Tài khoản ngân hàng (class mô phỏng)",
+   "level": "E",
+   "desc": "Viết hàm bankOps(ops) mô phỏng lớp BankAccount, số dư ban đầu 0. ops gồm [\"deposit\", n], [\"withdraw\", n], [\"balance\"]. Mỗi thao tác trả về một phần tử kết quả: deposit/withdraw thành công trả số dư mới; deposit/withdraw với n <= 0 hoặc rút quá số dư trả về chuỗi \"ERROR\" (không đổi số dư); balance trả về số dư hiện tại.",
+   "fn": "bankOps",
+   "starter": "function bankOps(ops) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       [
+        "deposit",
+        100
+       ],
+       [
+        "withdraw",
+        30
+       ],
+       [
+        "balance"
+       ]
+      ]
+     ],
+     "expect": [
+      100,
+      70,
+      70
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "withdraw",
+        10
+       ],
+       [
+        "deposit",
+        -5
+       ],
+       [
+        "deposit",
+        0
+       ],
+       [
+        "balance"
+       ]
+      ]
+     ],
+     "expect": [
+      "ERROR",
+      "ERROR",
+      "ERROR",
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       [
+        "deposit",
+        50
+       ],
+       [
+        "withdraw",
+        50
+       ],
+       [
+        "withdraw",
+        1
+       ]
+      ]
+     ],
+     "expect": [
+      50,
+      0,
+      "ERROR"
+     ]
+    }
+   ],
+   "hint": "Giữ biến balance (encapsulation: trạng thái private). Kiểm tra n > 0 và với withdraw kiểm tra n <= balance trước khi thay đổi.",
+   "solution": "function bankOps(ops){let b=0;const out=[];for(const [c,n] of ops){if(c==='balance')out.push(b);else if(!(n>0))out.push('ERROR');else if(c==='deposit'){b+=n;out.push(b);}else if(c==='withdraw'){if(n>b)out.push('ERROR');else{b-=n;out.push(b);}}}return out;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-24",
+   "title": "Giao của hai mảng lớn trong O(n+m)",
+   "level": "M",
+   "desc": "Viết hàm intersect(a, b) trả về mảng các giá trị xuất hiện ở cả hai mảng, không trùng lặp, theo thứ tự xuất hiện lần đầu trong a. Yêu cầu O(n+m), không dùng hai vòng lặp lồng nhau.",
+   "fn": "intersect",
+   "starter": "function intersect(a, b) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       2,
+       3,
+       4
+      ],
+      [
+       2,
+       4,
+       4,
+       5
+      ]
+     ],
+     "expect": [
+      2,
+      4
+     ]
+    },
+    {
+     "args": [
+      [
+       5,
+       6
+      ],
+      [
+       7,
+       8
+      ]
+     ],
+     "expect": []
+    },
+    {
+     "args": [
+      [
+       3,
+       1,
+       3,
+       2
+      ],
+      [
+       2,
+       3,
+       1,
+       3
+      ]
+     ],
+     "expect": [
+      3,
+      1,
+      2
+     ]
+    },
+    {
+     "args": [
+      [],
+      [
+       1
+      ]
+     ],
+     "expect": []
+    }
+   ],
+   "hint": "Đưa b vào Set để tra cứu O(1). Duyệt a, nếu có trong set của b và chưa thêm vào kết quả thì thêm (dùng thêm một Set đã thấy).",
+   "solution": "function intersect(a,b){const sb=new Set(b),seen=new Set(),out=[];for(const x of a){if(sb.has(x)&&!seen.has(x)){seen.add(x);out.push(x);}}return out;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-25",
+   "title": "Top-k phần tử xuất hiện nhiều nhất",
+   "level": "M",
+   "desc": "Viết hàm topK(nums, k) trả về mảng k giá trị (số) xuất hiện nhiều nhất, sắp theo tần suất giảm dần; nếu bằng tần suất thì giá trị nhỏ hơn đứng trước.",
+   "fn": "topK",
+   "starter": "function topK(nums, k) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       1,
+       1,
+       2,
+       2,
+       3
+      ],
+      2
+     ],
+     "expect": [
+      1,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       4,
+       4,
+       5,
+       5,
+       6
+      ],
+      2
+     ],
+     "expect": [
+      4,
+      5
+     ]
+    },
+    {
+     "args": [
+      [
+       7
+      ],
+      1
+     ],
+     "expect": [
+      7
+     ]
+    },
+    {
+     "args": [
+      [
+       3,
+       3,
+       1,
+       1,
+       2,
+       2,
+       9
+      ],
+      3
+     ],
+     "expect": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "hint": "Đếm tần suất bằng Map (O(n)), lấy các cặp [giá trị, đếm], sort theo (đếm giảm, giá trị tăng), cắt k phần tử đầu.",
+   "solution": "function topK(nums,k){const m=new Map();for(const x of nums)m.set(x,(m.get(x)||0)+1);return [...m.entries()].sort((p,q)=>q[1]-p[1]||p[0]-q[0]).slice(0,k).map(p=>p[0]);}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-26",
+   "title": "Xoá trùng trong mảng đã sắp xếp",
+   "level": "M",
+   "desc": "Viết hàm removeDuplicatesSorted(nums): nums đã sắp xếp tăng dần. Trả về object {length, arr} với arr là mảng mới không trùng (giữ thứ tự) và length là độ dài của nó. Gợi ý kỹ thuật hai con trỏ, O(n).",
+   "fn": "removeDuplicatesSorted",
+   "starter": "function removeDuplicatesSorted(nums) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       1,
+       2
+      ]
+     ],
+     "expect": {
+      "length": 2,
+      "arr": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "args": [
+      [
+       0,
+       0,
+       1,
+       1,
+       1,
+       2,
+       2,
+       3,
+       3,
+       4
+      ]
+     ],
+     "expect": {
+      "length": 5,
+      "arr": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "args": [
+      []
+     ],
+     "expect": {
+      "length": 0,
+      "arr": []
+     }
+    },
+    {
+     "args": [
+      [
+       5
+      ]
+     ],
+     "expect": {
+      "length": 1,
+      "arr": [
+       5
+      ]
+     }
+    }
+   ],
+   "hint": "Hai con trỏ: một con trỏ đọc duyệt mảng, một con trỏ ghi chỉ tăng khi gặp giá trị khác giá trị vừa ghi. Vì đã sắp xếp nên so với phần tử cuối trong kết quả là đủ.",
+   "solution": "function removeDuplicatesSorted(nums){const arr=[];for(const x of nums){if(!arr.length||arr[arr.length-1]!==x)arr.push(x);}return {length:arr.length,arr:arr};}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-27",
+   "title": "Xoay mảng sang phải k bước",
+   "level": "M",
+   "desc": "Viết hàm rotate(arr, k) trả về mảng mới là arr xoay sang phải k bước (k có thể lớn hơn độ dài mảng). Ví dụ [1,2,3,4,5], k=2 -> [4,5,1,2,3].",
+   "fn": "rotate",
+   "starter": "function rotate(arr, k) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      2
+     ],
+     "expect": [
+      4,
+      5,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      5
+     ],
+     "expect": [
+      2,
+      3,
+      1
+     ]
+    },
+    {
+     "args": [
+      [],
+      3
+     ],
+     "expect": []
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      0
+     ],
+     "expect": [
+      1,
+      2
+     ]
+    }
+   ],
+   "hint": "Lấy k = k % n. Kết quả = arr.slice(n - k) nối arr.slice(0, n - k). Chú ý mảng rỗng (tránh chia cho 0).",
+   "solution": "function rotate(arr,k){const n=arr.length;if(!n)return [];k=k%n;return arr.slice(n-k).concat(arr.slice(0,n-k));}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-28",
+   "title": "Dồn số 0 về cuối mảng",
+   "level": "E",
+   "desc": "Viết hàm moveZeroes(nums) trả về mảng mới trong đó mọi số 0 được dồn về cuối, thứ tự tương đối của các số khác 0 giữ nguyên. Ví dụ [0,1,0,3,12] -> [1,3,12,0,0].",
+   "fn": "moveZeroes",
+   "starter": "function moveZeroes(nums) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       0,
+       1,
+       0,
+       3,
+       12
+      ]
+     ],
+     "expect": [
+      1,
+      3,
+      12,
+      0,
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       0,
+       0
+      ]
+     ],
+     "expect": [
+      0,
+      0
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "expect": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expect": []
+    }
+   ],
+   "hint": "Lọc các phần tử khác 0 ra trước, sau đó thêm số lượng số 0 đã bỏ ở cuối. Hoặc dùng con trỏ ghi O(n), O(1) bộ nhớ phụ.",
+   "solution": "function moveZeroes(nums){const r=nums.filter(x=>x!==0);while(r.length<nums.length)r.push(0);return r;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-29",
+   "title": "Truy vấn tổng đoạn bằng prefix sum",
+   "level": "M",
+   "desc": "Viết hàm rangeSums(arr, queries): mỗi truy vấn [l, r] (chỉ số bắt đầu từ 0, gồm cả hai đầu) yêu cầu tổng arr[l..r]. Trả về mảng kết quả. Với mảng lớn và nhiều truy vấn, mỗi truy vấn phải O(1) sau bước tiền xử lý O(n).",
+   "fn": "rangeSums",
+   "starter": "function rangeSums(arr, queries) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      [
+       [
+        0,
+        4
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        2
+       ]
+      ]
+     ],
+     "expect": [
+      15,
+      9,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       -1,
+       5,
+       -2
+      ],
+      [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     ],
+     "expect": [
+      -1,
+      2,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       10
+      ],
+      [
+       [
+        0,
+        0
+       ]
+      ]
+     ],
+     "expect": [
+      10
+     ]
+    }
+   ],
+   "hint": "Tạo mảng prefix độ dài n+1: prefix[i+1] = prefix[i] + arr[i]. Tổng đoạn [l, r] = prefix[r+1] - prefix[l].",
+   "solution": "function rangeSums(arr,queries){const p=[0];for(const x of arr)p.push(p[p.length-1]+x);return queries.map(q=>p[q[1]+1]-p[q[0]]);}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-30",
+   "title": "Tổng lớn nhất của cửa sổ k phần tử",
+   "level": "M",
+   "desc": "Viết hàm maxSumK(arr, k) trả về tổng lớn nhất của k phần tử liên tiếp (cửa sổ trượt). Nếu k > arr.length hoặc k <= 0 thì trả về 0. Độ phức tạp O(n).",
+   "fn": "maxSumK",
+   "starter": "function maxSumK(arr, k) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       2,
+       1,
+       5,
+       1,
+       3,
+       2
+      ],
+      3
+     ],
+     "expect": 9
+    },
+    {
+     "args": [
+      [
+       -1,
+       -2,
+       -3,
+       -4
+      ],
+      2
+     ],
+     "expect": -3
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      5
+     ],
+     "expect": 0
+    },
+    {
+     "args": [
+      [
+       4
+      ],
+      1
+     ],
+     "expect": 4
+    }
+   ],
+   "hint": "Tính tổng k phần tử đầu, rồi trượt: cộng phần tử mới vào, trừ phần tử rời cửa sổ; cập nhật max sau mỗi bước.",
+   "solution": "function maxSumK(arr,k){if(k<=0||k>arr.length)return 0;let s=0;for(let i=0;i<k;i++)s+=arr[i];let best=s;for(let i=k;i<arr.length;i++){s+=arr[i]-arr[i-k];if(s>best)best=s;}return best;}",
+   "mod": "M2"
+  },
+  {
+   "id": "js-31",
+   "title": "Phân tích query string thành object",
+   "level": "E",
+   "desc": "Viết hàm parseQuery(qs): qs có thể bắt đầu bằng \"?\". Tách theo \"&\", mỗi cặp dạng key=value; giải mã bằng decodeURIComponent và đổi \"+\" thành khoảng trắng. Key trùng thì giá trị sau ghi đè. Key không có \"=\" nhận giá trị chuỗi rỗng. Chuỗi rỗng trả về {}.",
+   "fn": "parseQuery",
+   "starter": "function parseQuery(qs) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "?a=1&b=hello+world"
+     ],
+     "expect": {
+      "a": "1",
+      "b": "hello world"
+     }
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expect": {}
+    },
+    {
+     "args": [
+      "x=1&x=2&flag"
+     ],
+     "expect": {
+      "x": "2",
+      "flag": ""
+     }
+    },
+    {
+     "args": [
+      "q=%C4%91%E1%BB%81&p=a%3Db"
+     ],
+     "expect": {
+      "q": "đề",
+      "p": "a=b"
+     }
+    }
+   ],
+   "hint": "Bỏ \"?\" đầu nếu có, split(\"&\"), bỏ phần tử rỗng, split tại dấu \"=\" đầu tiên. Nhớ thay \"+\" bằng \" \" trước khi decodeURIComponent.",
+   "solution": "function parseQuery(qs){const o={};if(qs[0]==='?')qs=qs.slice(1);if(!qs)return o;const d=s=>decodeURIComponent(s.replace(/\\+/g,' '));for(const part of qs.split('&')){if(!part)continue;const i=part.indexOf('=');if(i<0)o[d(part)]='';else o[d(part.slice(0,i))]=d(part.slice(i+1));}return o;}",
+   "mod": "M3"
+  },
+  {
+   "id": "js-32",
+   "title": "escapeHtml chống XSS",
+   "level": "E",
+   "desc": "Viết hàm escapeHtml(s) thay các ký tự đặc biệt bằng thực thể HTML: & -> &amp;  < -> &lt;  > -> &gt;  \" -> &quot;  ' -> &#39;. Lưu ý thay & trước hoặc xử lý trong một lần duyệt để không bị escape hai lần.",
+   "fn": "escapeHtml",
+   "starter": "function escapeHtml(s) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "<script>alert(1)</script>"
+     ],
+     "expect": "&lt;script&gt;alert(1)&lt;/script&gt;"
+    },
+    {
+     "args": [
+      "Tom & \"Jerry\""
+     ],
+     "expect": "Tom &amp; &quot;Jerry&quot;"
+    },
+    {
+     "args": [
+      "it's"
+     ],
+     "expect": "it&#39;s"
+    },
+    {
+     "args": [
+      "an toàn"
+     ],
+     "expect": "an toàn"
+    }
+   ],
+   "hint": "Dùng s.replace(/[&<>\"']/g, fn) với một bảng ánh xạ. Một lần replace duy nhất tránh lỗi &amp;lt;.",
+   "solution": "function escapeHtml(s){const m={'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'};return s.replace(/[&<>\"']/g,c=>m[c]);}",
+   "mod": "M3"
+  },
+  {
+   "id": "js-33",
+   "title": "Phân loại HTTP status code",
+   "level": "E",
+   "desc": "Viết hàm statusClass(code) trả về chuỗi: 1xx -> \"Informational\", 2xx -> \"Success\", 3xx -> \"Redirection\", 4xx -> \"Client Error\", 5xx -> \"Server Error\"; mã ngoài 100-599 trả về \"Unknown\".",
+   "fn": "statusClass",
+   "starter": "function statusClass(code) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      200
+     ],
+     "expect": "Success"
+    },
+    {
+     "args": [
+      301
+     ],
+     "expect": "Redirection"
+    },
+    {
+     "args": [
+      404
+     ],
+     "expect": "Client Error"
+    },
+    {
+     "args": [
+      503
+     ],
+     "expect": "Server Error"
+    },
+    {
+     "args": [
+      101
+     ],
+     "expect": "Informational"
+    },
+    {
+     "args": [
+      600
+     ],
+     "expect": "Unknown"
+    },
+    {
+     "args": [
+      99
+     ],
+     "expect": "Unknown"
+    }
+   ],
+   "hint": "Lấy chữ số hàng trăm: Math.floor(code / 100), rồi tra bảng. Kiểm tra phạm vi 100..599 trước.",
+   "solution": "function statusClass(code){if(!(code>=100&&code<=599))return 'Unknown';return ['Informational','Success','Redirection','Client Error','Server Error'][Math.floor(code/100)-1];}",
+   "mod": "M3"
+  },
+  {
+   "id": "js-34",
+   "title": "Giải mã payload JWT (tự cài base64url)",
+   "level": "H",
+   "desc": "Viết hàm jwtPayload(token) trả về object payload của JWT (phần giữa của \"header.payload.signature\"). Không được dùng atob, Buffer; hãy tự giải mã base64url: đổi - thành +, _ thành /, bỏ ký tự \"=\", đọc từng 6 bit theo bảng chữ cái A-Za-z0-9+/ rồi gom thành byte (chỉ cần ASCII), cuối cùng JSON.parse.",
+   "fn": "jwtPayload",
+   "starter": "function jwtPayload(token) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiQW4iLCJhZG1pbiI6dHJ1ZX0.sig"
+     ],
+     "expect": {
+      "sub": "123",
+      "name": "An",
+      "admin": true
+     }
+    },
+    {
+     "args": [
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MDAwMDAwMDAsInJvbGUiOiJ1c2VyIn0.sig"
+     ],
+     "expect": {
+      "exp": 1700000000,
+      "role": "user"
+     }
+    },
+    {
+     "args": [
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhIjoiPz8_Pj4-In0.sig"
+     ],
+     "expect": {
+      "a": "???>>>"
+     }
+    }
+   ],
+   "hint": "Bảng ký tự \"ABC...xyz0123456789+/\". Với mỗi ký tự cộng dồn 6 bit vào bộ đệm; khi đủ >= 8 bit thì lấy 8 bit cao ra thành một byte (String.fromCharCode).",
+   "solution": "function jwtPayload(token){const part=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';let bits=0,val=0,s='';for(const ch of part){val=(val<<6)|A.indexOf(ch);bits+=6;if(bits>=8){bits-=8;s+=String.fromCharCode((val>>bits)&255);val&=(1<<bits)-1;}}return JSON.parse(s);}",
+   "mod": "M3"
+  },
+  {
+   "id": "js-35",
+   "title": "Số host khả dụng từ CIDR",
+   "level": "M",
+   "desc": "Viết hàm subnetHosts(cidr) với cidr dạng \"192.168.1.0/24\". Trả về số host khả dụng: 2^(32-prefix) - 2 với prefix <= 30; /31 trả về 2 (point-to-point); /32 trả về 1.",
+   "fn": "subnetHosts",
+   "starter": "function subnetHosts(cidr) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "192.168.1.0/24"
+     ],
+     "expect": 254
+    },
+    {
+     "args": [
+      "10.0.0.0/8"
+     ],
+     "expect": 16777214
+    },
+    {
+     "args": [
+      "172.16.0.0/30"
+     ],
+     "expect": 2
+    },
+    {
+     "args": [
+      "10.1.1.1/32"
+     ],
+     "expect": 1
+    },
+    {
+     "args": [
+      "10.1.1.0/31"
+     ],
+     "expect": 2
+    },
+    {
+     "args": [
+      "192.168.0.0/16"
+     ],
+     "expect": 65534
+    }
+   ],
+   "hint": "prefix = Number(cidr.split(\"/\")[1]). Dùng Math.pow(2, 32 - prefix) (tránh dịch bit 1 << 32 bị tràn).",
+   "solution": "function subnetHosts(cidr){const p=Number(cidr.split('/')[1]);if(p===32)return 1;if(p===31)return 2;return Math.pow(2,32-p)-2;}",
+   "mod": "M4"
+  },
+  {
+   "id": "js-36",
+   "title": "Quyền chmod dạng số sang rwx",
+   "level": "E",
+   "desc": "Viết hàm chmodToString(mode) với mode là chuỗi 3 chữ số bát phân (ví dụ \"755\") trả về chuỗi quyền 9 ký tự \"rwxr-xr-x\". Mỗi chữ số: 4 = r, 2 = w, 1 = x (cộng lại).",
+   "fn": "chmodToString",
+   "starter": "function chmodToString(mode) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "755"
+     ],
+     "expect": "rwxr-xr-x"
+    },
+    {
+     "args": [
+      "644"
+     ],
+     "expect": "rw-r--r--"
+    },
+    {
+     "args": [
+      "777"
+     ],
+     "expect": "rwxrwxrwx"
+    },
+    {
+     "args": [
+      "600"
+     ],
+     "expect": "rw-------"
+    },
+    {
+     "args": [
+      "000"
+     ],
+     "expect": "---------"
+    }
+   ],
+   "hint": "Với mỗi chữ số d: (d & 4 ? \"r\" : \"-\") + (d & 2 ? \"w\" : \"-\") + (d & 1 ? \"x\" : \"-\"), rồi nối ba nhóm owner/group/others.",
+   "solution": "function chmodToString(mode){return mode.split('').map(c=>{const d=Number(c);return (d&4?'r':'-')+(d&2?'w':'-')+(d&1?'x':'-');}).join('');}",
+   "mod": "M4"
+  },
+  {
+   "id": "js-37",
+   "title": "IPv4 có nằm trong CIDR không",
+   "level": "H",
+   "desc": "Viết hàm ipInCidr(ip, cidr) trả về true nếu địa chỉ IPv4 ip thuộc mạng cidr (ví dụ \"192.168.1.77\", \"192.168.1.0/24\"). Chuyển IP sang số nguyên 32 bit không dấu rồi so sánh phần mạng bằng mặt nạ.",
+   "fn": "ipInCidr",
+   "starter": "function ipInCidr(ip, cidr) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "192.168.1.77",
+      "192.168.1.0/24"
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "192.168.2.1",
+      "192.168.1.0/24"
+     ],
+     "expect": false
+    },
+    {
+     "args": [
+      "10.200.3.4",
+      "10.0.0.0/8"
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "172.32.0.1",
+      "172.16.0.0/12"
+     ],
+     "expect": false
+    },
+    {
+     "args": [
+      "1.2.3.4",
+      "0.0.0.0/0"
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "8.8.8.8",
+      "8.8.8.8/32"
+     ],
+     "expect": true
+    }
+   ],
+   "hint": "toInt = ((a*256 + b)*256 + c)*256 + d (tránh bit-shift âm). Với prefix p: size = 2^(32-p); cùng mạng nếu Math.floor(ipInt / size) === Math.floor(netInt / size).",
+   "solution": "function ipInCidr(ip,cidr){const toInt=s=>s.split('.').reduce((a,b)=>a*256+Number(b),0);const [net,p]=cidr.split('/');const size=Math.pow(2,32-Number(p));return Math.floor(toInt(ip)/size)===Math.floor(toInt(net)/size);}",
+   "mod": "M4"
+  },
+  {
+   "id": "js-38",
+   "title": "Số hạng tiếp theo của dãy số",
+   "level": "M",
+   "desc": "Viết hàm nextTerm(seq) (seq có ít nhất 3 số) nhận dạng dãy: cấp số cộng (hiệu không đổi), cấp số nhân (tỉ số không đổi, số hạng khác 0) hoặc kiểu Fibonacci (mỗi số bằng tổng hai số liền trước). Trả về số hạng tiếp theo; nếu không thuộc dạng nào trả về null. Kiểm tra theo thứ tự: cộng, nhân, Fibonacci.",
+   "fn": "nextTerm",
+   "starter": "function nextTerm(seq) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       2,
+       5,
+       8,
+       11
+      ]
+     ],
+     "expect": 14
+    },
+    {
+     "args": [
+      [
+       3,
+       6,
+       12,
+       24
+      ]
+     ],
+     "expect": 48
+    },
+    {
+     "args": [
+      [
+       1,
+       1,
+       2,
+       3,
+       5,
+       8
+      ]
+     ],
+     "expect": 13
+    },
+    {
+     "args": [
+      [
+       2,
+       3,
+       5,
+       8,
+       13
+      ]
+     ],
+     "expect": 21
+    },
+    {
+     "args": [
+      [
+       1,
+       4,
+       9,
+       16
+      ]
+     ],
+     "expect": null
+    },
+    {
+     "args": [
+      [
+       10,
+       7,
+       4
+      ]
+     ],
+     "expect": 1
+    }
+   ],
+   "hint": "Kiểm tra từng dạng trên toàn dãy: d = s[1]-s[0] và mọi s[i]-s[i-1] === d; r = s[1]/s[0] và mọi s[i]/s[i-1] === r; mọi s[i] === s[i-1]+s[i-2].",
+   "solution": "function nextTerm(seq){const n=seq.length;let ok=true;const d=seq[1]-seq[0];for(let i=1;i<n;i++)if(seq[i]-seq[i-1]!==d)ok=false;if(ok)return seq[n-1]+d;if(seq.every(x=>x!==0)){const r=seq[1]/seq[0];ok=true;for(let i=1;i<n;i++)if(seq[i]/seq[i-1]!==r)ok=false;if(ok)return seq[n-1]*r;}ok=true;for(let i=2;i<n;i++)if(seq[i]!==seq[i-1]+seq[i-2])ok=false;if(ok)return seq[n-1]+seq[n-2];return null;}",
+   "mod": "M5"
+  },
+  {
+   "id": "js-39",
+   "title": "UCLN và BCNN",
+   "level": "E",
+   "desc": "Viết hàm gcdLcm(a, b) với a, b là số nguyên dương, trả về mảng [UCLN, BCNN]. Dùng thuật toán Euclid; BCNN = a * b / UCLN.",
+   "fn": "gcdLcm",
+   "starter": "function gcdLcm(a, b) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      12,
+      18
+     ],
+     "expect": [
+      6,
+      36
+     ]
+    },
+    {
+     "args": [
+      7,
+      13
+     ],
+     "expect": [
+      1,
+      91
+     ]
+    },
+    {
+     "args": [
+      10,
+      10
+     ],
+     "expect": [
+      10,
+      10
+     ]
+    },
+    {
+     "args": [
+      48,
+      180
+     ],
+     "expect": [
+      12,
+      720
+     ]
+    }
+   ],
+   "hint": "Euclid: while (b) { [a, b] = [b, a % b]; } -> a là UCLN. BCNN = a * b / UCLN (tính trước khi biến đổi a, b).",
+   "solution": "function gcdLcm(a,b){let x=a,y=b;while(y){const t=x%y;x=y;y=t;}return [x,a*b/x];}",
+   "mod": "M5"
+  },
+  {
+   "id": "js-40",
+   "title": "Góc giữa hai kim đồng hồ",
+   "level": "M",
+   "desc": "Viết hàm clockAngle(h, m) trả về góc nhỏ (0..180 độ) giữa kim giờ và kim phút lúc h giờ m phút (h từ 0 đến 23). Công thức: kim giờ = 30*(h%12) + 0.5*m; kim phút = 6*m.",
+   "fn": "clockAngle",
+   "starter": "function clockAngle(h, m) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      3,
+      0
+     ],
+     "expect": 90
+    },
+    {
+     "args": [
+      12,
+      0
+     ],
+     "expect": 0
+    },
+    {
+     "args": [
+      6,
+      0
+     ],
+     "expect": 180
+    },
+    {
+     "args": [
+      3,
+      15
+     ],
+     "expect": 7.5
+    },
+    {
+     "args": [
+      9,
+      45
+     ],
+     "expect": 22.5
+    },
+    {
+     "args": [
+      15,
+      30
+     ],
+     "expect": 75
+    }
+   ],
+   "hint": "diff = |30*(h%12) + 0.5*m - 6*m|. Nếu diff > 180 thì lấy 360 - diff.",
+   "solution": "function clockAngle(h,m){const d=Math.abs(30*(h%12)+0.5*m-6*m);return d>180?360-d:d;}",
+   "mod": "M5"
+  }
+ ]
+}

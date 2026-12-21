@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Luyện thi kỹ sư phần mềm</title>
+<meta name="claude:search" content="Ứng dụng luyện thi trắc nghiệm cho vị trí kỹ sư phần mềm với kế hoạch 3 ngày (19-21/12), mỗi buổi 60-90 phút, có checklist từng bước và nhớ tiến độ. 7 module: CSDL và SQL, OOP và DSA, web API bảo mật, mạng Linux Git, IQ logic, hệ sinh thái VNPT, tiếng Anh chuyên ngành IT, kèm tỷ trọng đề thi. Bài thi Quiz 1A, 1B, 2A, 2B, Patch và Mock 60 câu chia 3 lượt (mỗi lượt có đồng hồ riêng, chỉ hiện điểm sau khi nộp đủ 3 lượt). Có chế độ Ôn nhanh chọn đáp án là thấy đúng/sai và lời giải ngay (instant feedback), phiếu ôn tập, phòng code JavaScript và SQL, công cụ chmod, subnet, JWT, mô phỏng phỏng vấn Dev (phỏng vấn thật hoặc thẻ ôn) và khối WEAK_SPOT_SUMMARY liệt kê chủ đề dưới 70% để sao chép sang phiên chat mới.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#app">Bỏ qua điều hướng</a>
+<header class="band" id="site-header">
+  <div class="wrap band-in">
+    <div class="brand">
+      <h1 id="site-title">Luyện thi kỹ sư phần mềm</h1>
+      <p id="site-sub">Kế hoạch 3 ngày · 7 module · Mock 3 lượt · Thi 8:00 ngày 22/12/2026</p>
+    </div>
+    <nav class="tabs" id="main-nav" aria-label="Điều hướng chính">
+      <a href="#home" id="tab-home" data-tab="home">Kế hoạch</a>
+      <a href="#stats" id="tab-stats" data-tab="stats">Lịch sử</a>
+      <a href="#study" id="tab-study" data-tab="study">Ôn nhanh</a>
+      <a href="#lab" id="tab-lab" data-tab="lab">Phòng code</a>
+      <a href="#interview" id="tab-interview" data-tab="interview">Phỏng vấn</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app" tabindex="-1" aria-live="polite"></main>
+<div id="dlg-root"></div>
+<script src="app.js"></script>
+</body>
+</html>

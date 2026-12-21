@@ -1,0 +1,1532 @@
+[
+ {
+  "id": "M1-001",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "E",
+  "q": "Loại JOIN nào luôn giữ lại tất cả hàng của bảng bên trái, kể cả khi không có hàng khớp ở bảng bên phải (các cột bên phải nhận NULL)?",
+  "opts": [
+   "LEFT JOIN (LEFT OUTER JOIN)",
+   "INNER JOIN (chỉ giữ hàng khớp)",
+   "RIGHT JOIN (RIGHT OUTER JOIN)",
+   "CROSS JOIN (tích Descartes)"
+  ],
+  "a": 0,
+  "exp": "LEFT JOIN trả về mọi hàng của bảng trái; hàng nào không có cặp khớp thì các cột của bảng phải là NULL.",
+  "why": [
+   "",
+   "INNER JOIN chỉ giữ các hàng có khớp ở cả hai bảng.",
+   "RIGHT JOIN giữ toàn bộ hàng của bảng bên phải, không phải bên trái.",
+   "CROSS JOIN ghép mọi cặp hàng, không có khái niệm hàng không khớp."
+  ]
+ },
+ {
+  "id": "M1-002",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "E",
+  "q": "Bảng A có 4 hàng, bảng B có 5 hàng. CROSS JOIN giữa A và B trả về bao nhiêu hàng?",
+  "opts": [
+   "9 hàng",
+   "20 hàng",
+   "25 hàng",
+   "5 hàng"
+  ],
+  "a": 1,
+  "exp": "CROSS JOIN là tích Descartes: mỗi hàng của A ghép với mọi hàng của B, nên 4 × 5 = 20 hàng.",
+  "why": [
+   "9 là tổng 4 + 5, trong khi CROSS JOIN nhân chứ không cộng.",
+   "",
+   "25 = 5 × 5 không tương ứng với số hàng của bảng A.",
+   "5 chỉ là số hàng của B, bỏ qua việc ghép với từng hàng của A."
+  ]
+ },
+ {
+  "id": "M1-003",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "E",
+  "q": "Một lập trình viên viết SELECT * FROM Orders, Customers; và quên điều kiện nối trong WHERE. Điều gì xảy ra?",
+  "opts": [
+   "Tích Descartes: mỗi hàng Orders ghép với mọi hàng Customers",
+   "Báo lỗi cú pháp vì thiếu điều kiện nối trong mệnh đề WHERE",
+   "Chỉ trả về các hàng có khoá chính trùng nhau giữa hai bảng",
+   "Chỉ trả về các hàng của bảng Orders, bỏ qua bảng Customers"
+  ],
+  "a": 0,
+  "exp": "Cú pháp dấu phẩy mà không có điều kiện nối tương đương CROSS JOIN, nên số hàng = số hàng Orders × số hàng Customers.",
+  "why": [
+   "",
+   "Cú pháp liệt kê bảng cách nhau dấu phẩy là hợp lệ, DBMS không báo lỗi.",
+   "Không có điều kiện nối nên không có phép so khoá nào được thực hiện.",
+   "Cả hai bảng đều tham gia nên kết quả có cột của cả Orders và Customers."
+  ]
+ },
+ {
+  "id": "M1-004",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "M",
+  "q": "Bảng A(id) có các hàng 1, 2, 3. Bảng B(a_id) có các hàng 1, 1, 2, 4. Truy vấn dưới trả về giá trị n bằng bao nhiêu?",
+  "code": "SELECT COUNT(*) AS n\nFROM A\nLEFT JOIN B ON A.id = B.a_id;",
+  "lang": "sql",
+  "opts": [
+   "3",
+   "4",
+   "5",
+   "7"
+  ],
+  "a": 1,
+  "exp": "id=1 khớp 2 hàng của B, id=2 khớp 1 hàng, id=3 không khớp nhưng LEFT JOIN vẫn giữ lại với NULL: 2 + 1 + 1 = 4 hàng.",
+  "why": [
+   "3 là kết quả của INNER JOIN; LEFT JOIN còn giữ thêm hàng id=3.",
+   "",
+   "5 sẽ là kết quả của FULL JOIN (thêm hàng B.a_id=4 không khớp), còn LEFT JOIN không giữ hàng đó.",
+   "7 là tổng số hàng của hai bảng (3 + 4), không phải kết quả nối."
+  ]
+ },
+ {
+  "id": "M1-005",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "M",
+  "q": "Bảng Employee(id, name, manager_id) gồm: (1, An, NULL), (2, Bình, 1), (3, Chi, 1), (4, Dũng, 2). Truy vấn self join dưới trả về bao nhiêu hàng và giá trị cột manager của An là gì?",
+  "code": "SELECT e.name, m.name AS manager\nFROM Employee e\nLEFT JOIN Employee m ON e.manager_id = m.id;",
+  "lang": "sql",
+  "opts": [
+   "3 hàng; An không xuất hiện trong kết quả",
+   "4 hàng; manager của An là NULL",
+   "4 hàng; manager của An là 'An'",
+   "3 hàng; manager của An là NULL"
+  ],
+  "a": 1,
+  "exp": "LEFT JOIN giữ cả 4 nhân viên. An có manager_id NULL nên không khớp với id nào, cột manager của An là NULL.",
+  "why": [
+   "Đó là kết quả của INNER JOIN; LEFT JOIN vẫn giữ An với manager NULL.",
+   "",
+   "manager_id của An là NULL nên không thể khớp với bất kỳ id nào, kể cả của chính An.",
+   "Số hàng phải bằng số nhân viên (4) vì LEFT JOIN không làm mất hàng bên trái."
+  ]
+ },
+ {
+  "id": "M1-006",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "M",
+  "q": "Bảng A(k) gồm 1, 1, 2. Bảng B(k) gồm 1, 1, 1, 3. Truy vấn dưới trả về bao nhiêu hàng?",
+  "code": "SELECT COUNT(*)\nFROM A\nJOIN B ON A.k = B.k;",
+  "lang": "sql",
+  "opts": [
+   "5",
+   "3",
+   "7",
+   "6"
+  ],
+  "a": 3,
+  "exp": "Khi cả hai bên đều có giá trị trùng, JOIN nhân số lần xuất hiện: k=1 có 2 hàng ở A và 3 hàng ở B nên 2 × 3 = 6. k=2 không có trong B, k=3 không có trong A.",
+  "why": [
+   "5 là kết quả nếu cộng (2 + 3) thay vì nhân.",
+   "3 chỉ đếm số hàng B khớp, bỏ qua việc A có hai hàng k=1.",
+   "7 là tổng số hàng của hai bảng (3 + 4), không phải kết quả nối.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-007",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "H",
+  "q": "Customers(id): 1, 2, 3. Orders(id, cid, status): (10, 1, 'PAID'), (11, 1, 'NEW'), (12, 2, 'PAID'). Hai truy vấn dưới lần lượt trả về bao nhiêu hàng?",
+  "code": "-- Truy vấn 1\nSELECT c.id, o.id\nFROM Customers c\nLEFT JOIN Orders o ON o.cid = c.id AND o.status = 'PAID';\n\n-- Truy vấn 2\nSELECT c.id, o.id\nFROM Customers c\nLEFT JOIN Orders o ON o.cid = c.id\nWHERE o.status = 'PAID';",
+  "lang": "sql",
+  "opts": [
+   "3 hàng và 2 hàng",
+   "2 hàng và 3 hàng",
+   "3 hàng và 3 hàng",
+   "4 hàng và 2 hàng"
+  ],
+  "a": 0,
+  "exp": "Truy vấn 1: điều kiện status nằm trong ON nên chỉ lọc phía phải, kết quả (1,10), (2,12), (3,NULL) = 3 hàng. Truy vấn 2: WHERE chạy sau JOIN, loại hàng NEW và hàng NULL của khách 3, còn (1,10), (2,12) = 2 hàng; LEFT JOIN bị biến thành INNER JOIN.",
+  "why": [
+   "",
+   "Đã đảo ngược: điều kiện trong ON không loại hàng bên trái, còn WHERE loại mất hàng NULL.",
+   "Điều kiện trong WHERE loại hàng NULL của khách 3 nên truy vấn 2 không thể còn 3 hàng.",
+   "Khi status nằm trong ON, khách 1 chỉ khớp 1 đơn PAID nên không thể có 4 hàng."
+  ]
+ },
+ {
+  "id": "M1-008",
+  "m": "M1",
+  "tag": "GROUP BY",
+  "d": "E",
+  "q": "Điểm khác biệt chính giữa WHERE và HAVING là gì?",
+  "opts": [
+   "WHERE lọc từng hàng trước khi gom nhóm, HAVING lọc các nhóm sau khi gom nhóm",
+   "WHERE chỉ dùng được với SELECT, HAVING chỉ dùng được với UPDATE",
+   "WHERE lọc các nhóm sau GROUP BY, HAVING lọc từng hàng trước khi gom nhóm",
+   "Hai mệnh đề hoàn toàn giống nhau, chỉ khác tên gọi"
+  ],
+  "a": 0,
+  "exp": "WHERE áp dụng trên từng hàng trước GROUP BY nên không dùng được hàm tổng hợp; HAVING áp dụng trên kết quả sau gom nhóm nên có thể dùng SUM, COUNT...",
+  "why": [
+   "",
+   "Cả hai đều dùng được với SELECT; HAVING không hề giới hạn ở UPDATE.",
+   "Đã đảo ngược thứ tự thực thi của hai mệnh đề.",
+   "Hai mệnh đề chạy ở hai thời điểm khác nhau và có phạm vi khác nhau."
+  ]
+ },
+ {
+  "id": "M1-009",
+  "m": "M1",
+  "tag": "GROUP BY",
+  "d": "M",
+  "q": "Vì sao truy vấn dưới báo lỗi trong SQL Server và Oracle?",
+  "code": "SELECT dept, name, COUNT(*)\nFROM Emp\nGROUP BY dept;",
+  "lang": "sql",
+  "opts": [
+   "COUNT(*) không được phép dùng cùng mệnh đề GROUP BY dept",
+   "Thiếu mệnh đề HAVING đi kèm GROUP BY để lọc các nhóm",
+   "Cột name không có trong GROUP BY và không bọc hàm tổng hợp",
+   "Cột dept phải đặt trong dấu ngoặc khi dùng trong GROUP BY"
+  ],
+  "a": 2,
+  "exp": "Mỗi cột trong SELECT phải thuộc GROUP BY hoặc nằm trong hàm tổng hợp. Mỗi nhóm dept có nhiều name nên không xác định được giá trị cần hiển thị (MySQL chỉ cho phép khi tắt ONLY_FULL_GROUP_BY).",
+  "why": [
+   "COUNT(*) dùng cùng GROUP BY là cách đếm theo nhóm thông thường.",
+   "HAVING là tuỳ chọn; thiếu nó không gây lỗi.",
+   "",
+   "Tên cột trong GROUP BY không cần dấu ngoặc."
+  ]
+ },
+ {
+  "id": "M1-010",
+  "m": "M1",
+  "tag": "GROUP BY",
+  "d": "M",
+  "q": "Bảng Orders(cid, amount) gồm: (1,100), (1,200), (2,50), (3,100), (3,40). Kết quả của truy vấn dưới là gì?",
+  "code": "SELECT cid, SUM(amount) AS total\nFROM Orders\nGROUP BY cid\nHAVING SUM(amount) > 100;",
+  "lang": "sql",
+  "opts": [
+   "2 hàng: (1, 300) và (3, 140)",
+   "1 hàng: (1, 300)",
+   "3 hàng: (1, 300), (2, 50), (3, 140)",
+   "2 hàng: (1, 200) và (3, 100)"
+  ],
+  "a": 0,
+  "exp": "Tổng theo nhóm: cid 1 = 300, cid 2 = 50, cid 3 = 140. HAVING giữ nhóm có tổng > 100 nên còn cid 1 và cid 3.",
+  "why": [
+   "",
+   "Khách 3 có tổng 140 > 100 nên cũng phải xuất hiện.",
+   "HAVING loại nhóm cid=2 (tổng 50), nên không thể còn đủ 3 nhóm.",
+   "(1,200) và (3,100) là các đơn lẻ, không phải tổng theo nhóm."
+  ]
+ },
+ {
+  "id": "M1-011",
+  "m": "M1",
+  "tag": "GROUP BY",
+  "d": "M",
+  "q": "Emp(name, dept, salary): (a,IT,15), (b,IT,20), (c,IT,8), (d,HR,12), (e,HR,30), (f,Ops,25). Truy vấn dưới trả về kết quả nào?",
+  "code": "SELECT dept, COUNT(*) AS n\nFROM Emp\nWHERE salary > 10\nGROUP BY dept\nHAVING COUNT(*) >= 2;",
+  "lang": "sql",
+  "opts": [
+   "IT = 3 và HR = 2",
+   "IT = 2 và HR = 2",
+   "IT = 2, HR = 2 và Ops = 1",
+   "IT = 3, HR = 2 và Ops = 1"
+  ],
+  "a": 1,
+  "exp": "WHERE loại c (lương 8) trước khi gom nhóm: IT còn a, b (2), HR còn d, e (2), Ops còn f (1). HAVING COUNT(*) >= 2 loại Ops.",
+  "why": [
+   "IT = 3 là đếm cả c (lương 8) trong khi WHERE đã loại hàng đó trước khi gom nhóm.",
+   "",
+   "Ops chỉ có 1 hàng nên bị HAVING COUNT(*) >= 2 loại bỏ.",
+   "Sai cả hai: bỏ sót tác dụng của WHERE và của HAVING."
+  ]
+ },
+ {
+  "id": "M1-012",
+  "m": "M1",
+  "tag": "GROUP BY",
+  "d": "H",
+  "q": "Cột x của bảng t có các giá trị: 1, NULL, 1, NULL, 2. Truy vấn dưới trả về kết quả nào?",
+  "code": "SELECT x, COUNT(*) AS n\nFROM t\nGROUP BY x;",
+  "lang": "sql",
+  "opts": [
+   "2 nhóm vì các hàng NULL bị loại khỏi GROUP BY",
+   "4 nhóm vì mỗi giá trị NULL tạo một nhóm riêng",
+   "3 nhóm: (1, 2), (NULL, 0), (2, 1)",
+   "3 nhóm: (1, 2), (NULL, 2), (2, 1)"
+  ],
+  "a": 3,
+  "exp": "GROUP BY coi các NULL là cùng một nhóm (khác với phép so sánh =). COUNT(*) đếm hàng nên nhóm NULL có 2 hàng.",
+  "why": [
+   "GROUP BY không loại NULL; chúng được gom chung thành một nhóm.",
+   "Với GROUP BY, mọi giá trị NULL được xem là cùng nhóm chứ không tách riêng.",
+   "COUNT(*) đếm hàng nên nhóm NULL là 2; chỉ COUNT(x) mới cho 0.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-013",
+  "m": "M1",
+  "tag": "Subquery",
+  "d": "E",
+  "q": "Một subquery trả về nhiều hơn một hàng nhưng lại được so sánh bằng toán tử = (ví dụ WHERE price = (SELECT price FROM Item)). Điều gì xảy ra?",
+  "opts": [
+   "Chỉ hàng đầu tiên của subquery được dùng để so sánh",
+   "Truy vấn báo lỗi vì subquery trả về nhiều hơn một giá trị",
+   "Truy vấn trả về tập rỗng",
+   "Mọi giá trị được so sánh và hàng khớp bất kỳ đều được chọn"
+  ],
+  "a": 1,
+  "exp": "Toán tử = cần một giá trị vô hướng. Muốn so sánh với nhiều giá trị phải dùng IN, ANY/ALL hoặc EXISTS.",
+  "why": [
+   "Các RDBMS phổ biến không tự lấy hàng đầu tiên mà báo lỗi.",
+   "",
+   "Truy vấn không chạy tới bước trả kết quả mà bị lỗi ngay.",
+   "Đó là hành vi của IN hoặc ANY, không phải của toán tử =."
+  ]
+ },
+ {
+  "id": "M1-014",
+  "m": "M1",
+  "tag": "Subquery",
+  "d": "E",
+  "q": "Trong MySQL và SQL Server, một subquery đặt ở mệnh đề FROM (derived table) bắt buộc phải có gì?",
+  "code": "SELECT t.n\nFROM (SELECT COUNT(*) AS n FROM Emp) AS t;",
+  "lang": "sql",
+  "opts": [
+   "Mệnh đề ORDER BY bên trong",
+   "Từ khoá DISTINCT",
+   "Một alias (tên bí danh)",
+   "Một index trên kết quả"
+  ],
+  "a": 2,
+  "exp": "Derived table phải được đặt tên (alias) để các cột của nó có thể được tham chiếu ở truy vấn bên ngoài.",
+  "why": [
+   "Subquery trong FROM không bắt buộc có ORDER BY.",
+   "DISTINCT là tuỳ chọn, không bắt buộc.",
+   "",
+   "Derived table là kết quả tạm, không thể tạo index cho nó."
+  ]
+ },
+ {
+  "id": "M1-015",
+  "m": "M1",
+  "tag": "Subquery",
+  "d": "M",
+  "q": "Customers(id): 1, 2, 3. Orders(cid): 1, 1, 3. Truy vấn dưới trả về những giá trị nào?",
+  "code": "SELECT c.id\nFROM Customers c\nWHERE EXISTS (\n  SELECT 1 FROM Orders o\n  WHERE o.cid = c.id\n);",
+  "lang": "sql",
+  "opts": [
+   "1 và 3 (mỗi khách một lần)",
+   "1, 1 và 3 (mỗi đơn một dòng)",
+   "Chỉ khách có id = 2 (khách chưa có đơn)",
+   "1, 2 và 3 (cả khách chưa có đơn)"
+  ],
+  "a": 0,
+  "exp": "EXISTS chỉ trả TRUE/FALSE cho từng khách, nên không nhân bản theo số đơn. Khách 1 và 3 có đơn nên được giữ; khách 2 không có đơn nên bị loại.",
+  "why": [
+   "",
+   "EXISTS cho mỗi khách tối đa một dòng, không lặp theo số đơn.",
+   "EXISTS giữ khách có đơn; id = 2 không có đơn nên bị loại.",
+   "Khách id = 2 không thoả EXISTS nên không xuất hiện."
+  ]
+ },
+ {
+  "id": "M1-016",
+  "m": "M1",
+  "tag": "Subquery",
+  "d": "M",
+  "q": "Emp(name, dept, sal): (A,d1,10), (B,d1,20), (C,d1,30), (D,d2,5), (E,d2,15). Truy vấn dưới trả về những nhân viên nào?",
+  "code": "SELECT name\nFROM Emp e\nWHERE sal > (\n  SELECT AVG(sal) FROM Emp\n  WHERE dept = e.dept\n);",
+  "lang": "sql",
+  "opts": [
+   "B, C và E",
+   "Chỉ C",
+   "A và D",
+   "C và E"
+  ],
+  "a": 3,
+  "exp": "Đây là correlated subquery: d1 có trung bình 20 nên chỉ C (30) lớn hơn; d2 có trung bình 10 nên chỉ E (15) lớn hơn.",
+  "why": [
+   "B có lương bằng đúng trung bình của d1 (20) nên điều kiện > không thoả.",
+   "E cao hơn trung bình d2 (10), nên phải có trong kết quả.",
+   "A và D là những người thấp nhất trong mỗi phòng, nằm dưới trung bình.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-017",
+  "m": "M1",
+  "tag": "Subquery",
+  "d": "M",
+  "q": "Cột sal của bảng Emp có các giá trị: 100, 200, 200, 150, NULL. Truy vấn dưới trả về giá trị nào?",
+  "code": "SELECT MAX(sal)\nFROM Emp\nWHERE sal < (SELECT MAX(sal) FROM Emp);",
+  "lang": "sql",
+  "opts": [
+   "150",
+   "200",
+   "100",
+   "NULL"
+  ],
+  "a": 0,
+  "exp": "Subquery trả về MAX = 200. Điều kiện sal < 200 còn các giá trị 100 và 150 (NULL không thoả), nên MAX của chúng là 150 (lương cao thứ hai).",
+  "why": [
+   "",
+   "200 là giá trị lớn nhất; điều kiện sal < 200 đã loại các hàng 200.",
+   "100 là giá trị nhỏ nhất trong tập còn lại; MAX của {100, 150} là 150.",
+   "Vẫn có hàng thoả điều kiện (100 và 150) nên MAX không phải NULL."
+  ]
+ },
+ {
+  "id": "M1-018",
+  "m": "M1",
+  "tag": "Subquery",
+  "d": "H",
+  "q": "Customers(id): 1, 2, 3. Orders(cid): 1, 1, 3. Với truy vấn dưới, giá trị cnt của khách id = 2 là gì và khách này có xuất hiện trong kết quả không?",
+  "code": "SELECT c.id,\n  (SELECT COUNT(*) FROM Orders o\n   WHERE o.cid = c.id) AS cnt\nFROM Customers c;",
+  "lang": "sql",
+  "opts": [
+   "cnt = 0 và khách vẫn xuất hiện",
+   "cnt = NULL và khách vẫn xuất hiện",
+   "Khách id = 2 không xuất hiện vì không có đơn hàng",
+   "cnt = 1 vì subquery trả về một hàng rỗng"
+  ],
+  "a": 0,
+  "exp": "Subquery nằm trong SELECT nên không lọc hàng của Customers. COUNT(*) trên tập rỗng trả về 0 (khác SUM/MAX trả NULL).",
+  "why": [
+   "",
+   "COUNT(*) trên tập rỗng trả về 0, không phải NULL.",
+   "Subquery ở mệnh đề SELECT không loại hàng của bảng ngoài.",
+   "COUNT(*) không đếm 'hàng rỗng'; tập rỗng cho 0."
+  ]
+ },
+ {
+  "id": "M1-019",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "E",
+  "q": "Cột x có các giá trị: 1, NULL, 3, NULL. COUNT(*) và COUNT(x) lần lượt trả về bao nhiêu?",
+  "opts": [
+   "2 và 2",
+   "4 và 2",
+   "4 và 4",
+   "2 và 4"
+  ],
+  "a": 1,
+  "exp": "COUNT(*) đếm mọi hàng (kể cả hàng có NULL) nên là 4; COUNT(x) chỉ đếm các giá trị khác NULL nên là 2.",
+  "why": [
+   "COUNT(*) đếm cả hàng chứa NULL nên không thể là 2.",
+   "",
+   "COUNT(x) bỏ qua NULL nên không thể là 4.",
+   "COUNT(*) không thể nhỏ hơn COUNT(x), và COUNT(x) không đếm NULL."
+  ]
+ },
+ {
+  "id": "M1-020",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "E",
+  "q": "Điều kiện WHERE x = NULL cho kết quả thế nào, và cách đúng để lọc các hàng NULL là gì?",
+  "opts": [
+   "Trả về các hàng có x là NULL; IS NULL chỉ là cách viết khác",
+   "Báo lỗi cú pháp; phải dùng toán tử x == NULL để so sánh",
+   "Luôn UNKNOWN nên không trả hàng nào; phải dùng x IS NULL",
+   "Trả về mọi hàng; muốn loại hàng NULL thì dùng x != NULL"
+  ],
+  "a": 2,
+  "exp": "So sánh bất kỳ giá trị nào với NULL bằng = đều cho UNKNOWN, và WHERE chỉ giữ hàng cho kết quả TRUE. Phải dùng IS NULL / IS NOT NULL.",
+  "why": [
+   "So sánh = NULL không bao giờ TRUE nên không trả hàng nào; IS NULL không chỉ là cách viết khác.",
+   "SQL không có toán tử ==; x = NULL hợp lệ về cú pháp nhưng cho kết quả UNKNOWN.",
+   "",
+   "x = NULL không trả mọi hàng; x != NULL cũng cho UNKNOWN."
+  ]
+ },
+ {
+  "id": "M1-021",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "E",
+  "q": "SELECT COALESCE(NULL, NULL, 5, 7) trả về giá trị nào?",
+  "opts": [
+   "7",
+   "5",
+   "NULL",
+   "12"
+  ],
+  "a": 1,
+  "exp": "COALESCE trả về đối số đầu tiên khác NULL theo thứ tự từ trái sang phải, tức là 5.",
+  "why": [
+   "7 là đối số khác NULL cuối cùng, trong khi COALESCE lấy đối số đầu tiên.",
+   "",
+   "Có đối số khác NULL nên kết quả không thể là NULL.",
+   "COALESCE không cộng các giá trị với nhau."
+  ]
+ },
+ {
+  "id": "M1-022",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "M",
+  "q": "Cột point của bảng Score có các giá trị: 10, NULL, 20. Truy vấn dưới trả về giá trị nào?",
+  "code": "SELECT AVG(point)\nFROM Score;",
+  "lang": "sql",
+  "opts": [
+   "10",
+   "30",
+   "NULL",
+   "15"
+  ],
+  "a": 3,
+  "exp": "AVG bỏ qua NULL: AVG = SUM / COUNT(point) = 30 / 2 = 15.",
+  "why": [
+   "10 sẽ là kết quả nếu chia tổng 30 cho 3 hàng, nhưng AVG không tính hàng NULL vào mẫu số.",
+   "30 là giá trị của SUM, không phải AVG.",
+   "AVG bỏ qua NULL nên vẫn có kết quả khác NULL khi còn giá trị.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-023",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "M",
+  "q": "Cột x của bảng t có các giá trị: 1, 2, NULL, 4. Truy vấn dưới trả về giá trị nào?",
+  "code": "SELECT COUNT(*)\nFROM t\nWHERE x <> 2;",
+  "lang": "sql",
+  "opts": [
+   "2",
+   "3",
+   "1",
+   "4"
+  ],
+  "a": 0,
+  "exp": "Chỉ các hàng x = 1 và x = 4 cho điều kiện TRUE. Hàng NULL cho NULL <> 2 = UNKNOWN nên bị loại.",
+  "why": [
+   "",
+   "3 coi NULL <> 2 là TRUE; thực tế đó là UNKNOWN nên bị loại.",
+   "1 bỏ sót hàng x = 4 cũng thoả điều kiện.",
+   "4 là toàn bộ hàng; WHERE vẫn loại hàng x = 2 và hàng NULL."
+  ]
+ },
+ {
+  "id": "M1-024",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "H",
+  "q": "T1(id): 1, 2, 3. T2(id): 2, NULL. Truy vấn dưới trả về bao nhiêu hàng?",
+  "code": "SELECT id\nFROM T1\nWHERE id NOT IN (SELECT id FROM T2);",
+  "lang": "sql",
+  "opts": [
+   "Hai hàng: 1 và 3",
+   "Không hàng nào",
+   "Một hàng: 1",
+   "Ba hàng: 1, 2 và 3"
+  ],
+  "a": 1,
+  "exp": "id NOT IN (2, NULL) tương đương id <> 2 AND id <> NULL. Vế thứ hai luôn UNKNOWN nên cả biểu thức không bao giờ TRUE. Nên dùng NOT EXISTS hoặc lọc NULL trong subquery.",
+  "why": [
+   "Mong đợi 1 và 3 nhưng NULL trong danh sách làm biểu thức không bao giờ TRUE.",
+   "",
+   "id = 1: (1 <> 2) AND (1 <> NULL) = TRUE AND UNKNOWN = UNKNOWN, nên cũng bị loại.",
+   "id = 2 bị loại vì bằng 2, và NOT IN với NULL cũng loại cả 1 và 3."
+  ]
+ },
+ {
+  "id": "M1-025",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "H",
+  "q": "Bảng t(x) có hai hàng: 5 và 8. Truy vấn dưới trả về kết quả nào?",
+  "code": "SELECT COUNT(x), SUM(x)\nFROM t\nWHERE x > 100;",
+  "lang": "sql",
+  "opts": [
+   "Một hàng: 0 và 0",
+   "Một hàng: NULL và NULL",
+   "Không trả về hàng nào",
+   "Một hàng: 0 và NULL"
+  ],
+  "a": 3,
+  "exp": "Truy vấn tổng hợp không có GROUP BY luôn trả đúng một hàng. Trên tập rỗng COUNT cho 0 còn SUM cho NULL (cần COALESCE(SUM(x), 0) nếu muốn 0).",
+  "why": [
+   "SUM của tập rỗng là NULL, không phải 0.",
+   "COUNT(x) trên tập rỗng trả về 0 chứ không phải NULL.",
+   "Truy vấn tổng hợp không có GROUP BY luôn trả về đúng một hàng.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-026",
+  "m": "M1",
+  "tag": "UNION",
+  "d": "E",
+  "q": "UNION khác UNION ALL ở điểm nào?",
+  "opts": [
+   "UNION giữ hàng trùng, UNION ALL loại bỏ hàng trùng",
+   "UNION chỉ ghép được hai bảng có cùng tên và cùng số hàng",
+   "UNION ALL tự sắp xếp kết quả tăng dần, còn UNION thì không",
+   "UNION loại hàng trùng, UNION ALL giữ nguyên mọi hàng"
+  ],
+  "a": 3,
+  "exp": "UNION phải loại trùng nên tốn thêm chi phí; UNION ALL chỉ nối kết quả nên thường nhanh hơn. Hai vế cần cùng số cột và kiểu dữ liệu tương thích.",
+  "why": [
+   "Đảo ngược: UNION loại hàng trùng, UNION ALL giữ tất cả.",
+   "UNION chỉ yêu cầu cùng số cột và kiểu tương thích, không cần cùng tên hay số hàng.",
+   "UNION ALL không sắp xếp; thứ tự chỉ được đảm bảo khi có ORDER BY.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-027",
+  "m": "M1",
+  "tag": "UNION",
+  "d": "M",
+  "q": "A(x): 1, 2, 2, 3. B(x): 2, 3, 3, 4. Hai truy vấn dưới lần lượt trả về bao nhiêu hàng?",
+  "code": "SELECT x FROM A\nUNION\nSELECT x FROM B;\n\nSELECT x FROM A\nUNION ALL\nSELECT x FROM B;",
+  "lang": "sql",
+  "opts": [
+   "4 hàng và 8 hàng",
+   "8 hàng và 4 hàng",
+   "6 hàng và 8 hàng",
+   "4 hàng và 4 hàng"
+  ],
+  "a": 0,
+  "exp": "UNION loại trùng toàn bộ kết quả, còn các giá trị phân biệt {1, 2, 3, 4} = 4 hàng. UNION ALL giữ cả 4 + 4 = 8 hàng.",
+  "why": [
+   "",
+   "Đã đảo ngược: UNION loại trùng (ít hàng hơn), UNION ALL giữ hết.",
+   "UNION loại trùng cả bên trong từng bảng nên chỉ còn 4 giá trị phân biệt, không phải 6.",
+   "UNION ALL không loại trùng nên phải giữ cả 8 hàng."
+  ]
+ },
+ {
+  "id": "M1-028",
+  "m": "M1",
+  "tag": "UNION",
+  "d": "H",
+  "q": "A(x): 1, 2, 2, 3, NULL. B(x): 2, NULL, 4. Trong SQL Server, truy vấn dưới trả về kết quả nào?",
+  "code": "SELECT x FROM A\nINTERSECT\nSELECT x FROM B;",
+  "lang": "sql",
+  "opts": [
+   "2 hàng: 2 và NULL",
+   "1 hàng: 2",
+   "3 hàng: 2, 2 và NULL",
+   "0 hàng vì NULL không bằng NULL"
+  ],
+  "a": 0,
+  "exp": "INTERSECT loại trùng nên giá trị 2 chỉ xuất hiện một lần. Các toán tử tập hợp (UNION/INTERSECT/EXCEPT) coi hai NULL là như nhau, nên NULL cũng nằm trong kết quả.",
+  "why": [
+   "",
+   "Các toán tử tập hợp xem NULL là trùng nhau, nên NULL vẫn có mặt.",
+   "INTERSECT loại trùng nên giá trị 2 chỉ xuất hiện một lần.",
+   "Khác với phép so sánh =, toán tử tập hợp coi các NULL là bằng nhau."
+  ]
+ },
+ {
+  "id": "M1-029",
+  "m": "M1",
+  "tag": "Window",
+  "d": "E",
+  "q": "Hàm cửa sổ nào đánh số thứ tự liên tiếp 1, 2, 3, ... cho mỗi hàng, kể cả khi các giá trị sắp xếp bằng nhau?",
+  "opts": [
+   "RANK()",
+   "DENSE_RANK()",
+   "ROW_NUMBER()",
+   "NTILE(2)"
+  ],
+  "a": 2,
+  "exp": "ROW_NUMBER() luôn gán số duy nhất và liên tiếp cho từng hàng trong phân vùng, không quan tâm đến hạng đồng điểm.",
+  "why": [
+   "RANK() gán cùng hạng cho giá trị bằng nhau và để lại khoảng trống.",
+   "DENSE_RANK() gán cùng hạng cho giá trị bằng nhau nên số thứ tự bị lặp.",
+   "",
+   "NTILE(2) chia các hàng thành 2 nhóm chứ không đánh số từng hàng."
+  ]
+ },
+ {
+  "id": "M1-030",
+  "m": "M1",
+  "tag": "Window",
+  "d": "M",
+  "q": "Bảng Exam có cột score: 90, 90, 80, 70. Với truy vấn dưới, hàng có score = 80 nhận rk và drk lần lượt là bao nhiêu?",
+  "code": "SELECT score,\n  RANK() OVER (ORDER BY score DESC) AS rk,\n  DENSE_RANK() OVER (ORDER BY score DESC) AS drk\nFROM Exam;",
+  "lang": "sql",
+  "opts": [
+   "rk = 2 và drk = 3",
+   "rk = 3 và drk = 3",
+   "rk = 2 và drk = 2",
+   "rk = 3 và drk = 2"
+  ],
+  "a": 3,
+  "exp": "Hai hàng 90 cùng hạng 1. RANK() bỏ qua hạng 2 nên hàng 80 có rk = 3; DENSE_RANK() không để khoảng trống nên hàng 80 có drk = 2.",
+  "why": [
+   "Đã đảo ngược: RANK có khoảng trống (3), DENSE_RANK thì liên tục (2).",
+   "DENSE_RANK không bỏ khoảng trống nên chỉ là 2.",
+   "RANK() bỏ khoảng trống sau hạng đồng điểm nên là 3, không phải 2.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-031",
+  "m": "M1",
+  "tag": "Window",
+  "d": "M",
+  "q": "Emp(name, dept, sal): (A,IT,10), (B,IT,20), (C,IT,15), (D,HR,5), (E,HR,8). Truy vấn dưới trả về những nhân viên nào?",
+  "code": "SELECT name FROM (\n  SELECT name,\n    ROW_NUMBER() OVER (\n      PARTITION BY dept ORDER BY sal DESC) AS rn\n  FROM Emp\n) t\nWHERE rn = 1;",
+  "lang": "sql",
+  "opts": [
+   "A và D",
+   "B và E",
+   "B và C",
+   "B, C và E"
+  ],
+  "a": 1,
+  "exp": "Hàm đánh số trong từng phòng theo lương giảm dần, rn = 1 là người lương cao nhất mỗi phòng: B (IT, 20) và E (HR, 8).",
+  "why": [
+   "A và D là hai người lương thấp nhất mỗi phòng, ngược với ORDER BY sal DESC.",
+   "",
+   "C đứng thứ hai trong IT nên có rn = 2, không phải 1.",
+   "Mỗi phòng chỉ có đúng một hàng rn = 1 nên không thể có 3 hàng."
+  ]
+ },
+ {
+  "id": "M1-032",
+  "m": "M1",
+  "tag": "Window",
+  "d": "H",
+  "q": "Bảng t(id, x): (1,10), (2,10), (3,20). Không khai báo frame, giá trị s của hàng id = 1 trong truy vấn dưới là bao nhiêu?",
+  "code": "SELECT id,\n  SUM(x) OVER (ORDER BY x) AS s\nFROM t;",
+  "lang": "sql",
+  "opts": [
+   "10",
+   "30",
+   "40",
+   "20"
+  ],
+  "a": 3,
+  "exp": "Khi có ORDER BY mà không khai báo frame, frame mặc định là RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. Hai hàng x = 10 là peer nên cùng thấy tổng 20; hàng x = 20 có tổng 40.",
+  "why": [
+   "10 chỉ đúng nếu khai báo ROWS thay vì frame RANGE mặc định gộp các hàng đồng hạng.",
+   "Không có hàng nào có tổng luỹ kế là 30 với dữ liệu này.",
+   "40 là giá trị của hàng cuối (x = 20), không phải của id = 1.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-033",
+  "m": "M1",
+  "tag": "Chuẩn hoá & Khoá",
+  "d": "E",
+  "q": "Bảng Student có cột phone lưu nhiều số trong cùng một ô, ví dụ '0901111111, 0902222222'. Bảng này vi phạm dạng chuẩn nào?",
+  "opts": [
+   "2NF (phụ thuộc hàm riêng phần vào khoá)",
+   "1NF (mỗi ô chỉ chứa giá trị nguyên tử)",
+   "3NF (phụ thuộc bắc cầu giữa cột không khoá)",
+   "BCNF (định thức không phải siêu khoá)"
+  ],
+  "a": 1,
+  "exp": "1NF yêu cầu mỗi ô chỉ chứa một giá trị nguyên tử, không có nhóm lặp. Nhiều số điện thoại trong một ô vi phạm điều này; nên tách thành bảng riêng.",
+  "why": [
+   "2NF xét phụ thuộc một phần vào khoá ghép, không xét nhiều giá trị trong một ô.",
+   "",
+   "3NF xét phụ thuộc bắc cầu giữa các cột không khoá, không xét nhiều giá trị trong một ô.",
+   "BCNF xét định thức không phải siêu khoá; lỗi ở đây xảy ra sớm hơn, ngay ở 1NF."
+  ]
+ },
+ {
+  "id": "M1-034",
+  "m": "M1",
+  "tag": "Chuẩn hoá & Khoá",
+  "d": "M",
+  "q": "OrderDetail(order_id, product_id, qty, product_name) có khoá chính (order_id, product_id), và product_name chỉ phụ thuộc product_id. Bảng này vi phạm điều gì?",
+  "opts": [
+   "1NF: bảng chứa nhóm giá trị lặp lại trong cùng một ô",
+   "3NF: có phụ thuộc bắc cầu giữa các thuộc tính không khoá",
+   "2NF: thuộc tính không khoá phụ thuộc một phần vào khoá ghép",
+   "Không vi phạm vì qty phụ thuộc đầy đủ vào khoá chính"
+  ],
+  "a": 2,
+  "exp": "product_name phụ thuộc vào một phần của khoá (product_id) nên vi phạm 2NF. Cách xử lý: tách bảng Product(product_id, product_name).",
+  "why": [
+   "Mỗi ô chỉ có một giá trị, nên không vi phạm 1NF.",
+   "Lỗi ở đây là phụ thuộc vào một phần khoá, không phải bắc cầu giữa các cột không khoá.",
+   "",
+   "product_name chỉ phụ thuộc product_id nên vẫn có vi phạm dù qty phụ thuộc đầy đủ."
+  ]
+ },
+ {
+  "id": "M1-035",
+  "m": "M1",
+  "tag": "Chuẩn hoá & Khoá",
+  "d": "M",
+  "q": "Student(student_id PK, name, class_id, class_name) với class_id → class_name. Bảng này vi phạm dạng chuẩn nào?",
+  "opts": [
+   "2NF: class_name phụ thuộc một phần vào khoá",
+   "3NF: class_name phụ thuộc bắc cầu vào khoá",
+   "1NF: class_name không phải giá trị nguyên tử",
+   "Không vi phạm vì class_id là khoá ngoại"
+  ],
+  "a": 1,
+  "exp": "student_id → class_id → class_name là phụ thuộc bắc cầu qua thuộc tính không khoá, vi phạm 3NF. Cách xử lý: tách bảng Class(class_id, class_name).",
+  "why": [
+   "Khoá chính chỉ có một cột nên không thể có phụ thuộc một phần.",
+   "",
+   "Mỗi ô của class_name chỉ chứa một giá trị, nên 1NF vẫn thoả.",
+   "Có khoá ngoại không loại bỏ được phụ thuộc bắc cầu class_id → class_name nằm trong cùng bảng."
+  ]
+ },
+ {
+  "id": "M1-036",
+  "m": "M1",
+  "tag": "Chuẩn hoá & Khoá",
+  "d": "H",
+  "q": "Quan hệ R(A, B, C) có các phụ thuộc hàm AB → C và C → B. Khẳng định nào đúng?",
+  "opts": [
+   "R không đạt 3NF vì vế phải B của C → B không phải khoá",
+   "R đạt cả 3NF và BCNF",
+   "R đạt 3NF nhưng không đạt BCNF",
+   "R đạt BCNF nhưng không đạt 3NF"
+  ],
+  "a": 2,
+  "exp": "Khoá ứng viên là {A,B} và {A,C}. C → B có C không phải siêu khoá nên vi phạm BCNF; nhưng B là thuộc tính khoá (prime) nên vẫn thoả 3NF.",
+  "why": [
+   "B thuộc khoá ứng viên {A,C}, nên C → B không vi phạm 3NF.",
+   "C không phải siêu khoá nên C → B vi phạm BCNF.",
+   "",
+   "BCNF chặt hơn 3NF; đạt BCNF thì chắc chắn đạt 3NF."
+  ]
+ },
+ {
+  "id": "M1-037",
+  "m": "M1",
+  "tag": "Chuẩn hoá & Khoá",
+  "d": "E",
+  "q": "Khoá ngoại (FOREIGN KEY) dùng để làm gì?",
+  "opts": [
+   "Bảo đảm giá trị cột không trùng nhau trong chính bảng đó",
+   "Ràng buộc giá trị cột phải tồn tại ở khoá chính của bảng tham chiếu",
+   "Tăng tốc mọi truy vấn SELECT bằng cách sắp xếp sẵn dữ liệu",
+   "Tự sinh giá trị tăng dần cho cột mỗi khi thêm hàng mới"
+  ],
+  "a": 1,
+  "exp": "Khoá ngoại duy trì toàn vẹn tham chiếu: không thể thêm hàng con trỏ tới cha không tồn tại, và có thể cấu hình hành vi khi xoá/cập nhật hàng cha (CASCADE, RESTRICT...).",
+  "why": [
+   "Đó là ràng buộc UNIQUE/PRIMARY KEY, không phải khoá ngoại.",
+   "",
+   "Khoá ngoại không có mục đích tăng tốc; đó là vai trò của index.",
+   "Tự sinh giá trị tăng dần là IDENTITY/AUTO_INCREMENT/SEQUENCE."
+  ]
+ },
+ {
+  "id": "M1-038",
+  "m": "M1",
+  "tag": "Index",
+  "d": "E",
+  "q": "Việc tạo thêm index trên một cột ảnh hưởng thế nào đến các thao tác ghi (INSERT/UPDATE/DELETE) của bảng?",
+  "opts": [
+   "Làm nhanh hơn vì dữ liệu được sắp xếp sẵn",
+   "Không ảnh hưởng gì đến thao tác ghi",
+   "Chỉ ảnh hưởng DELETE, không ảnh hưởng INSERT",
+   "Thường làm chậm đi vì phải cập nhật cả index"
+  ],
+  "a": 3,
+  "exp": "Index giúp đọc nhanh hơn nhưng mỗi lần ghi phải cập nhật thêm cấu trúc index (thường là B-tree), nên tốn thêm thời gian và dung lượng.",
+  "why": [
+   "Việc sắp xếp sẵn có lợi cho đọc, còn ghi phải duy trì thêm cấu trúc.",
+   "Mỗi index phải được cập nhật theo mọi thay đổi dữ liệu, nên có ảnh hưởng.",
+   "INSERT cũng phải thêm khoá mới vào index nên cũng bị ảnh hưởng.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-039",
+  "m": "M1",
+  "tag": "Index",
+  "d": "M",
+  "q": "Phát biểu nào đúng về clustered index trong SQL Server?",
+  "opts": [
+   "Một bảng có thể có nhiều clustered index nếu khác tập cột",
+   "Các lá của clustered index chỉ chứa con trỏ tới hàng ở nơi khác",
+   "Clustered index chỉ tạo được trên cột kiểu số nguyên hoặc ngày",
+   "Mỗi bảng chỉ có một; lá của index chính là các hàng dữ liệu"
+  ],
+  "a": 3,
+  "exp": "Dữ liệu của bảng được lưu theo thứ tự của clustered index nên chỉ có một cho mỗi bảng. Non-clustered index mới có lá trỏ tới hàng dữ liệu.",
+  "why": [
+   "Dữ liệu chỉ được sắp xếp vật lý theo một thứ tự nên mỗi bảng chỉ có một clustered index.",
+   "Con trỏ tới hàng là đặc điểm của non-clustered index; lá của clustered index chứa chính hàng dữ liệu.",
+   "Clustered index tạo được trên nhiều kiểu dữ liệu, kể cả chuỗi, không riêng kiểu số hay ngày.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-040",
+  "m": "M1",
+  "tag": "Index",
+  "d": "M",
+  "q": "Đã tạo index như dưới đây. Truy vấn nào tận dụng index tốt nhất (index seek) theo quy tắc tiền tố trái nhất (leftmost prefix)?",
+  "code": "CREATE INDEX idx_abc ON t (a, b, c);",
+  "lang": "sql",
+  "opts": [
+   "WHERE a = 1 AND b = 2",
+   "WHERE b = 2 AND c = 3",
+   "WHERE c = 3",
+   "WHERE b = 2"
+  ],
+  "a": 0,
+  "exp": "Index (a, b, c) sắp xếp theo a, rồi b, rồi c. Chỉ truy vấn bắt đầu từ tiền tố trái nhất (a; a,b; a,b,c) mới seek hiệu quả.",
+  "why": [
+   "",
+   "Thiếu cột đầu tiên a nên không seek được theo (a, b, c).",
+   "Chỉ có c, bỏ qua a và b, nên không dùng được thứ tự của index.",
+   "Chỉ có b, bỏ qua cột đầu a, nên không seek được."
+  ]
+ },
+ {
+  "id": "M1-041",
+  "m": "M1",
+  "tag": "Index",
+  "d": "M",
+  "q": "Bảng Orders có index trên created_at, nhưng truy vấn WHERE YEAR(created_at) = 2024 chạy chậm. Cách viết lại nào giúp tận dụng index?",
+  "opts": [
+   "WHERE DATE_FORMAT(created_at, '%Y') = '2024'",
+   "WHERE created_at >= '2024-01-01' AND created_at < '2025-01-01'",
+   "WHERE LEFT(CAST(created_at AS CHAR), 4) = '2024'",
+   "WHERE EXTRACT(YEAR FROM created_at) = 2024"
+  ],
+  "a": 1,
+  "exp": "Áp dụng hàm lên cột khiến điều kiện không sargable. Viết dưới dạng khoảng giá trị trên chính cột created_at cho phép dùng index seek.",
+  "why": [
+   "Bọc cột trong hàm DATE_FORMAT làm index trên created_at không seek được.",
+   "",
+   "Ép kiểu và cắt chuỗi trên cột khiến index không dùng được.",
+   "EXTRACT(YEAR ...) là hàm bọc cột nên cũng không sargable."
+  ]
+ },
+ {
+  "id": "M1-042",
+  "m": "M1",
+  "tag": "Index",
+  "d": "M",
+  "q": "Cột name có index. Điều kiện nào dưới đây có thể dùng index seek trên name?",
+  "opts": [
+   "name LIKE '%yen'",
+   "name LIKE '%gu%'",
+   "UPPER(name) = 'NGUYEN'",
+   "name LIKE 'Ngu%'"
+  ],
+  "a": 3,
+  "exp": "LIKE với tiền tố cố định ('Ngu%') là một khoảng trên index nên seek được. Ký tự đại diện đứng đầu hoặc bọc hàm lên cột sẽ buộc quét toàn bộ.",
+  "why": [
+   "Ký tự % đứng đầu khiến không có tiền tố để seek.",
+   "Cả % đầu và cuối đều làm mất tiền tố, phải quét.",
+   "Hàm UPPER trên cột làm điều kiện không sargable (trừ khi có function-based index).",
+   ""
+  ]
+ },
+ {
+  "id": "M1-043",
+  "m": "M1",
+  "tag": "Index",
+  "d": "H",
+  "q": "Cột phone kiểu VARCHAR(15) có index, nhưng truy vấn dưới chạy chậm (quét toàn bảng). Nguyên nhân khả dĩ nhất là gì?",
+  "code": "SELECT * FROM Customers\nWHERE phone = 901234567;",
+  "lang": "sql",
+  "opts": [
+   "So sánh với hằng số nguyên luôn chậm hơn với hằng số chuỗi",
+   "Hằng số số nguyên làm cột phone bị ép kiểu ngầm trên từng hàng",
+   "Index chỉ được dùng cho phép so sánh LIKE với chuỗi ký tự",
+   "Số điện thoại dưới 10 chữ số làm cấu trúc index bị hỏng"
+  ],
+  "a": 1,
+  "exp": "So sánh chuỗi với số buộc DBMS ép kiểu (chuyển phone sang số trong SQL Server hoặc MySQL) trên từng hàng. Điều này giống việc áp hàm lên cột nên không dùng được index seek. Cần viết phone = '901234567'.",
+  "why": [
+   "Bản thân số nguyên không so sánh chậm hơn; vấn đề là ép kiểu ngầm trên cột.",
+   "",
+   "Index dùng được cho cả = và LIKE tiền tố; không giới hạn ở LIKE.",
+   "Độ dài giá trị không làm hỏng index."
+  ]
+ },
+ {
+  "id": "M1-044",
+  "m": "M1",
+  "tag": "Transaction",
+  "d": "E",
+  "q": "Tính chất nào trong ACID đảm bảo dữ liệu của giao dịch đã COMMIT không bị mất dù máy chủ mất điện ngay sau đó?",
+  "opts": [
+   "Durability (bền vững)",
+   "Atomicity (nguyên tử)",
+   "Consistency (nhất quán)",
+   "Isolation (cô lập)"
+  ],
+  "a": 0,
+  "exp": "Durability bảo đảm kết quả của giao dịch đã commit được ghi bền vững (thường nhờ transaction log) và tồn tại sau sự cố.",
+  "why": [
+   "",
+   "Atomicity là tất cả hoặc không gì cả.",
+   "Consistency đưa dữ liệu từ trạng thái hợp lệ sang trạng thái hợp lệ khác.",
+   "Isolation lo việc các giao dịch đồng thời không ảnh hưởng lẫn nhau."
+  ]
+ },
+ {
+  "id": "M1-045",
+  "m": "M1",
+  "tag": "Transaction",
+  "d": "M",
+  "q": "Chuyển 100 từ tài khoản A sang B trong một transaction: UPDATE trừ A thành công, UPDATE cộng B gặp lỗi, ứng dụng gọi ROLLBACK. Kết quả là gì?",
+  "opts": [
+   "A bị trừ 100 còn B không đổi vì UPDATE đầu đã chạy xong",
+   "A bị trừ 100 và B được cộng 100 như bình thường",
+   "Cả hai tài khoản trở về số dư ban đầu (tính Atomicity)",
+   "Chỉ hàng bị lỗi bị huỷ, hàng A giữ nguyên thay đổi"
+  ],
+  "a": 2,
+  "exp": "Atomicity đảm bảo giao dịch được thực hiện toàn bộ hoặc huỷ toàn bộ. ROLLBACK hoàn tác cả UPDATE đã chạy, nên A và B giữ nguyên.",
+  "why": [
+   "ROLLBACK hoàn tác mọi thay đổi chưa commit của transaction, kể cả UPDATE đầu.",
+   "B bị lỗi và transaction bị huỷ nên không có thay đổi nào được áp dụng.",
+   "",
+   "Atomicity hoạt động theo cả transaction, không theo từng hàng riêng lẻ."
+  ]
+ },
+ {
+  "id": "M1-046",
+  "m": "M1",
+  "tag": "Transaction",
+  "d": "M",
+  "q": "Bảng t ban đầu rỗng. Sau khi chạy đoạn dưới trong MySQL InnoDB, bảng t chứa những giá trị nào?",
+  "code": "START TRANSACTION;\nINSERT INTO t VALUES (1);\nSAVEPOINT sp1;\nINSERT INTO t VALUES (2);\nROLLBACK TO SAVEPOINT sp1;\nINSERT INTO t VALUES (3);\nCOMMIT;",
+  "lang": "sql",
+  "opts": [
+   "1, 2 và 3",
+   "Chỉ 3",
+   "1 và 3",
+   "Bảng vẫn rỗng"
+  ],
+  "a": 2,
+  "exp": "ROLLBACK TO SAVEPOINT sp1 chỉ hoàn tác các thay đổi sau sp1 (INSERT 2); INSERT 1 vẫn còn, INSERT 3 được thêm và COMMIT chốt lại.",
+  "why": [
+   "ROLLBACK TO SAVEPOINT đã huỷ INSERT 2 nên 2 không còn.",
+   "ROLLBACK TO chỉ lùi đến sp1 nên INSERT 1 (trước savepoint) vẫn được giữ.",
+   "",
+   "COMMIT cuối cùng chốt các thay đổi còn lại nên bảng không thể rỗng."
+  ]
+ },
+ {
+  "id": "M1-047",
+  "m": "M1",
+  "tag": "Transaction",
+  "d": "E",
+  "q": "MySQL InnoDB mặc định autocommit = 1. Một câu UPDATE đơn lẻ chạy ngoài khối START TRANSACTION sẽ như thế nào?",
+  "opts": [
+   "Chờ đến khi người dùng gõ COMMIT mới có hiệu lực",
+   "Tự động COMMIT ngay khi câu lệnh thực thi xong",
+   "Tự động ROLLBACK nếu chưa có COMMIT",
+   "Không chạy được nếu chưa mở transaction"
+  ],
+  "a": 1,
+  "exp": "Ở chế độ autocommit, mỗi câu lệnh là một transaction riêng và được commit ngay khi xong. Muốn gộp nhiều câu cần START TRANSACTION hoặc tắt autocommit.",
+  "why": [
+   "Chờ COMMIT chỉ xảy ra khi đã mở transaction hoặc tắt autocommit.",
+   "",
+   "Autocommit commit chứ không rollback câu lệnh thành công.",
+   "Mỗi câu lệnh tự động nằm trong một transaction ngầm định, không cần mở sẵn."
+  ]
+ },
+ {
+  "id": "M1-048",
+  "m": "M1",
+  "tag": "Transaction",
+  "d": "H",
+  "q": "Trong MySQL InnoDB, bảng t ban đầu rỗng. Sau khi chạy đoạn dưới, bảng t còn hàng giá trị 1 không?",
+  "code": "START TRANSACTION;\nINSERT INTO t VALUES (1);\nCREATE TABLE tmp (id INT);\nROLLBACK;",
+  "lang": "sql",
+  "opts": [
+   "Không còn, ROLLBACK huỷ mọi thay đổi từ START TRANSACTION",
+   "Không còn, vì INSERT chỉ nằm trong bộ nhớ đệm nên bị bỏ",
+   "Còn, vì CREATE TABLE gây implicit commit chốt luôn INSERT",
+   "Báo lỗi vì lệnh DDL không được đặt trong khối transaction"
+  ],
+  "a": 2,
+  "exp": "Trong MySQL, các câu DDL như CREATE TABLE gây implicit commit: transaction đang mở được commit trước khi DDL chạy, nên ROLLBACK sau đó không còn gì để hoàn tác.",
+  "why": [
+   "CREATE TABLE đã commit ngầm trước khi ROLLBACK chạy, nên ROLLBACK không còn gì để huỷ.",
+   "INSERT đã được ghi trong transaction và bị chốt bởi implicit commit.",
+   "",
+   "MySQL cho phép chạy DDL, chỉ là nó kết thúc transaction bằng implicit commit."
+  ]
+ },
+ {
+  "id": "M1-049",
+  "m": "M1",
+  "tag": "Isolation",
+  "d": "E",
+  "q": "Dirty read là hiện tượng nào?",
+  "opts": [
+   "Transaction đọc lại cùng một hàng và thấy giá trị khác nhau",
+   "Truy vấn lặp lại thấy xuất hiện thêm hàng mới thoả điều kiện",
+   "Transaction đọc dữ liệu mà transaction khác sửa nhưng chưa commit",
+   "Hai transaction chờ nhau mãi vì cùng giữ khoá của nhau"
+  ],
+  "a": 2,
+  "exp": "Dirty read xảy ra khi đọc dữ liệu chưa commit; nếu transaction kia rollback thì dữ liệu vừa đọc thực tế chưa từng tồn tại. Chỉ READ UNCOMMITTED cho phép hiện tượng này.",
+  "why": [
+   "Đó là non-repeatable read.",
+   "Đó là phantom read.",
+   "",
+   "Đó là deadlock."
+  ]
+ },
+ {
+  "id": "M1-050",
+  "m": "M1",
+  "tag": "Isolation",
+  "d": "M",
+  "q": "Transaction T1 đọc số dư của X hai lần. Giữa hai lần đọc, T2 UPDATE số dư X và COMMIT, nên T1 thấy hai giá trị khác nhau. Hiện tượng này là gì?",
+  "opts": [
+   "Dirty read (đọc dữ liệu chưa commit)",
+   "Phantom read (xuất hiện thêm hàng mới)",
+   "Lost update (ghi đè mất cập nhật)",
+   "Non-repeatable read (đọc lại thấy khác)"
+  ],
+  "a": 3,
+  "exp": "Cùng một hàng được đọc hai lần trong một transaction cho giá trị khác nhau do transaction khác đã commit giữa chừng là non-repeatable read.",
+  "why": [
+   "Dirty read là đọc dữ liệu chưa commit; ở đây T2 đã COMMIT.",
+   "Phantom là xuất hiện hoặc biến mất hàng, ở đây là cùng một hàng đổi giá trị.",
+   "Lost update là hai transaction ghi đè nhau; T1 ở đây chỉ đọc.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-051",
+  "m": "M1",
+  "tag": "Isolation",
+  "d": "M",
+  "q": "Theo chuẩn SQL, mức cô lập nào ngăn dirty read và non-repeatable read nhưng vẫn cho phép phantom read?",
+  "opts": [
+   "REPEATABLE READ",
+   "READ UNCOMMITTED",
+   "READ COMMITTED",
+   "SERIALIZABLE"
+  ],
+  "a": 0,
+  "exp": "READ COMMITTED chỉ ngăn dirty read; REPEATABLE READ ngăn thêm non-repeatable read; chỉ SERIALIZABLE mới ngăn cả phantom (theo bảng chuẩn SQL).",
+  "why": [
+   "",
+   "READ UNCOMMITTED cho phép cả ba hiện tượng.",
+   "READ COMMITTED vẫn cho phép non-repeatable read và phantom read.",
+   "SERIALIZABLE ngăn cả ba hiện tượng, kể cả phantom."
+  ]
+ },
+ {
+  "id": "M1-052",
+  "m": "M1",
+  "tag": "Isolation",
+  "d": "M",
+  "q": "Mức cô lập mặc định của MySQL InnoDB và của SQL Server lần lượt là gì?",
+  "opts": [
+   "READ COMMITTED và REPEATABLE READ",
+   "SERIALIZABLE và READ COMMITTED",
+   "REPEATABLE READ và READ COMMITTED",
+   "REPEATABLE READ và SERIALIZABLE"
+  ],
+  "a": 2,
+  "exp": "MySQL InnoDB mặc định REPEATABLE READ; SQL Server (và Oracle) mặc định READ COMMITTED.",
+  "why": [
+   "Đã đảo ngược hai mức mặc định.",
+   "SERIALIZABLE không phải mặc định của MySQL vì ảnh hưởng hiệu năng lớn.",
+   "",
+   "SERIALIZABLE không phải mặc định của SQL Server."
+  ]
+ },
+ {
+  "id": "M1-053",
+  "m": "M1",
+  "tag": "Isolation",
+  "d": "H",
+  "q": "T1 khoá hàng A rồi chờ hàng B; T2 khoá hàng B rồi chờ hàng A. Điều gì xảy ra và cách giảm thiểu hợp lý nhất là gì?",
+  "opts": [
+   "Deadlock: DBMS rollback một transaction nạn nhân; nên khoá theo cùng thứ tự",
+   "Cả hai chờ vô hạn vì DBMS không phát hiện được; chỉ cách tăng RAM máy chủ",
+   "T2 tự bỏ qua khoá của T1 để chạy tiếp; chỉ cần retry thủ công khi lỗi",
+   "DBMS tự gộp hai transaction làm một; nên hạ xuống READ UNCOMMITTED"
+  ],
+  "a": 0,
+  "exp": "Hai transaction chờ vòng tròn là deadlock. DBMS phát hiện và rollback một nạn nhân. Để giảm: khoá theo thứ tự nhất quán, giữ transaction ngắn, và có cơ chế retry khi bị chọn làm nạn nhân.",
+  "why": [
+   "",
+   "DBMS có cơ chế phát hiện deadlock và tự xử lý; RAM không giải quyết được.",
+   "Khoá không bị bỏ qua tuỳ ý; nếu bỏ thì mất tính nhất quán.",
+   "DBMS không gộp transaction; hạ mức cô lập không giải quyết bản chất vòng chờ khoá."
+  ]
+ },
+ {
+  "id": "M1-054",
+  "m": "M1",
+  "tag": "View/SP/Trigger",
+  "d": "E",
+  "q": "View (khung nhìn) thông thường trong cơ sở dữ liệu là gì?",
+  "opts": [
+   "Một bản sao vật lý của bảng, được làm mới theo lịch cố định",
+   "Một chỉ mục đặc biệt tạo sẵn cho các cột được chọn lọc",
+   "Một bảng ảo định nghĩa bằng câu SELECT, không lưu bản sao dữ liệu",
+   "Một đoạn mã tự chạy mỗi khi dữ liệu của bảng thay đổi"
+  ],
+  "a": 2,
+  "exp": "View lưu câu truy vấn và chạy lại khi được gọi, nên luôn phản ánh dữ liệu hiện tại. Dùng để đơn giản hoá truy vấn và giới hạn quyền truy cập cột/hàng.",
+  "why": [
+   "Bản sao vật lý làm mới theo lịch là materialized view, không phải view thông thường.",
+   "View không phải cấu trúc index.",
+   "",
+   "Đoạn mã tự chạy khi dữ liệu thay đổi là trigger."
+  ]
+ },
+ {
+  "id": "M1-055",
+  "m": "M1",
+  "tag": "View/SP/Trigger",
+  "d": "M",
+  "q": "Khác biệt điển hình giữa scalar function và stored procedure trong SQL Server là gì?",
+  "opts": [
+   "Stored procedure bắt buộc phải trả về một giá trị, function thì không",
+   "Function được phép COMMIT/ROLLBACK, còn stored procedure thì không",
+   "Function trả về giá trị, dùng được trong SELECT; procedure gọi bằng EXEC",
+   "Stored procedure dùng được trong mệnh đề SELECT, function thì không"
+  ],
+  "a": 2,
+  "exp": "Function phải trả về giá trị và dùng trong biểu thức/SELECT; stored procedure thực thi bằng EXEC, có thể có tham số OUTPUT, thay đổi dữ liệu và điều khiển transaction.",
+  "why": [
+   "Function mới bắt buộc trả về giá trị; procedure có thể không trả về gì.",
+   "Function trong SQL Server không được điều khiển transaction; procedure thì có thể.",
+   "",
+   "Ngược lại: function dùng được trong SELECT, procedure thì không."
+  ]
+ },
+ {
+  "id": "M1-056",
+  "m": "M1",
+  "tag": "View/SP/Trigger",
+  "d": "M",
+  "q": "Trong trigger của MySQL, cách truy cập giá trị trước và sau khi UPDATE của cột price là gì?",
+  "opts": [
+   "BEFORE.price và AFTER.price",
+   "OLD.price và NEW.price",
+   "inserted.price và deleted.price",
+   "DELETED.price và CURRENT.price"
+  ],
+  "a": 1,
+  "exp": "MySQL cung cấp OLD (giá trị trước) và NEW (giá trị sau) trong trigger. Oracle dùng :OLD/:NEW, SQL Server dùng bảng inserted/deleted.",
+  "why": [
+   "BEFORE/AFTER là thời điểm của trigger, không phải tiền tố cột.",
+   "",
+   "inserted/deleted là bảng đặc biệt của trigger SQL Server.",
+   "MySQL không có tiền tố DELETED hay CURRENT cho cột trong trigger."
+  ]
+ },
+ {
+  "id": "M1-057",
+  "m": "M1",
+  "tag": "View/SP/Trigger",
+  "d": "H",
+  "q": "Giả sử id = 1 thuộc phòng IT. Kết quả của câu UPDATE dưới là gì?",
+  "code": "CREATE VIEW v_it AS\nSELECT id, name, dept\nFROM Emp\nWHERE dept = 'IT'\nWITH CHECK OPTION;\n\nUPDATE v_it SET dept = 'HR' WHERE id = 1;",
+  "lang": "sql",
+  "opts": [
+   "Bị từ chối vì hàng sau khi sửa không còn thoả điều kiện dept = 'IT'",
+   "Thành công; hàng chuyển sang HR và biến mất khỏi view, không báo lỗi",
+   "Thành công nhưng dept vẫn giữ 'IT' vì view chặn việc đổi cột lọc",
+   "Bị từ chối vì view dựa trên một bảng không bao giờ cho phép UPDATE"
+  ],
+  "a": 0,
+  "exp": "WITH CHECK OPTION bắt buộc mọi hàng được INSERT/UPDATE qua view vẫn thoả điều kiện WHERE của view. Việc đổi dept sang HR làm hàng ra khỏi view nên bị từ chối.",
+  "why": [
+   "",
+   "WITH CHECK OPTION chính là để chặn việc sửa làm hàng rời khỏi view.",
+   "View không tự giữ nguyên giá trị; câu UPDATE hoặc thành công hoặc bị từ chối.",
+   "View đơn giản trên một bảng thường vẫn cho phép UPDATE."
+  ]
+ },
+ {
+  "id": "M1-058",
+  "m": "M1",
+  "tag": "DDL/DML",
+  "d": "E",
+  "q": "Lệnh nào xoá cả dữ liệu lẫn định nghĩa cấu trúc của bảng?",
+  "opts": [
+   "DROP TABLE",
+   "DELETE FROM",
+   "TRUNCATE TABLE",
+   "ALTER TABLE"
+  ],
+  "a": 0,
+  "exp": "DROP TABLE xoá toàn bộ bảng gồm cả cấu trúc, index và ràng buộc; DELETE và TRUNCATE chỉ xoá dữ liệu.",
+  "why": [
+   "",
+   "DELETE chỉ xoá hàng, bảng vẫn còn.",
+   "TRUNCATE xoá hết hàng nhưng giữ cấu trúc bảng.",
+   "ALTER thay đổi cấu trúc, không xoá bảng."
+  ]
+ },
+ {
+  "id": "M1-059",
+  "m": "M1",
+  "tag": "DDL/DML",
+  "d": "M",
+  "q": "Phát biểu nào đúng khi so sánh TRUNCATE TABLE và DELETE FROM (không WHERE)?",
+  "opts": [
+   "TRUNCATE cho phép lọc hàng bằng WHERE giống như lệnh DELETE",
+   "TRUNCATE kích hoạt trigger DELETE cho từng hàng bị xoá",
+   "DELETE không bao giờ ROLLBACK được vì ghi thẳng xuống đĩa",
+   "TRUNCATE không có WHERE và thường đặt lại IDENTITY/AUTO_INCREMENT"
+  ],
+  "a": 3,
+  "exp": "TRUNCATE xoá nhanh toàn bộ hàng, không dùng WHERE, không kích hoạt trigger DELETE theo hàng và thường reset bộ đếm tự tăng. DELETE ghi log từng hàng và rollback được.",
+  "why": [
+   "TRUNCATE không có mệnh đề WHERE.",
+   "TRUNCATE không kích hoạt trigger DELETE theo từng hàng.",
+   "DELETE nằm trong transaction nên ROLLBACK được.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-060",
+  "m": "M1",
+  "tag": "DDL/DML",
+  "d": "E",
+  "q": "Lưu chuỗi 'AB' vào cột CHAR(5) và cột VARCHAR(5). Điều nào đúng?",
+  "opts": [
+   "CHAR(5) chỉ lưu 2 ký tự, VARCHAR(5) luôn dùng đủ 5 ký tự",
+   "Cả hai luôn chiếm đúng 5 ký tự trong bộ nhớ lưu trữ",
+   "CHAR(5) đệm đủ 5 ký tự, VARCHAR(5) chỉ lưu độ dài thực",
+   "VARCHAR(5) từ chối lưu vì chuỗi ngắn hơn độ dài khai báo"
+  ],
+  "a": 2,
+  "exp": "CHAR có độ dài cố định nên được đệm khoảng trắng; VARCHAR có độ dài thay đổi nên chỉ lưu số ký tự thực (cùng vài byte lưu độ dài).",
+  "why": [
+   "Đảo ngược: CHAR đệm cho đủ độ dài, VARCHAR chỉ lưu độ dài thực.",
+   "VARCHAR chỉ lưu độ dài thực của chuỗi.",
+   "",
+   "Độ dài khai báo của VARCHAR là mức tối đa, chuỗi ngắn hơn vẫn lưu được."
+  ]
+ },
+ {
+  "id": "M1-061",
+  "m": "M1",
+  "tag": "DDL/DML",
+  "d": "M",
+  "q": "Customers có id 1, 2. Orders có (10,1), (11,1), (12,2) với khoá ngoại ON DELETE CASCADE. Sau khi chạy đoạn dưới, SELECT COUNT(*) FROM Orders trả về bao nhiêu?",
+  "code": "CREATE TABLE Orders (\n  id INT PRIMARY KEY, cid INT,\n  FOREIGN KEY (cid) REFERENCES Customers(id)\n    ON DELETE CASCADE\n);\n\nDELETE FROM Customers WHERE id = 1;",
+  "lang": "sql",
+  "opts": [
+   "3 hàng",
+   "2 hàng",
+   "Lỗi vi phạm khoá ngoại",
+   "1 hàng"
+  ],
+  "a": 3,
+  "exp": "ON DELETE CASCADE xoá luôn các hàng con tham chiếu: hai đơn của khách 1 (10, 11) bị xoá, chỉ còn đơn 12.",
+  "why": [
+   "3 hàng là số đơn ban đầu; CASCADE đã xoá các đơn của khách 1.",
+   "Chỉ xoá 1 đơn là sai: cả hai đơn của khách 1 đều bị xoá.",
+   "Có CASCADE nên không lỗi; không có CASCADE (RESTRICT) mới lỗi.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-062",
+  "m": "M1",
+  "tag": "Dialect",
+  "d": "E",
+  "q": "Cú pháp nào lấy đúng 5 hàng đầu tiên của bảng Emp trong SQL Server?",
+  "opts": [
+   "SELECT * FROM Emp LIMIT 5;",
+   "SELECT * FROM Emp WHERE ROWNUM <= 5;",
+   "SELECT TOP 5 * FROM Emp;",
+   "SELECT FIRST 5 * FROM Emp;"
+  ],
+  "a": 2,
+  "exp": "SQL Server dùng TOP; MySQL/PostgreSQL dùng LIMIT; Oracle dùng ROWNUM hoặc FETCH FIRST n ROWS ONLY (từ 12c).",
+  "why": [
+   "LIMIT là cú pháp của MySQL và PostgreSQL.",
+   "ROWNUM là đặc trưng của Oracle.",
+   "",
+   "FIRST không phải cú pháp giới hạn hàng của SQL Server."
+  ]
+ },
+ {
+  "id": "M1-063",
+  "m": "M1",
+  "tag": "Dialect",
+  "d": "E",
+  "q": "Trong Oracle, hàm nào thay NULL bằng giá trị mặc định (tương đương ISNULL của SQL Server và IFNULL của MySQL)?",
+  "opts": [
+   "NVL(expr, default)",
+   "NULLIF(expr, default)",
+   "ISNULL(expr, default)",
+   "ZEROIFNULL(expr)"
+  ],
+  "a": 0,
+  "exp": "NVL(a, b) trả về b nếu a là NULL. COALESCE là hàm chuẩn có ở mọi hệ nên được khuyên dùng khi cần tính di động.",
+  "why": [
+   "",
+   "NULLIF trả về NULL khi hai giá trị bằng nhau, tác dụng khác.",
+   "ISNULL(a, b) là hàm của SQL Server.",
+   "ZEROIFNULL không phải hàm có sẵn của Oracle."
+  ]
+ },
+ {
+  "id": "M1-064",
+  "m": "M1",
+  "tag": "Dialect",
+  "d": "M",
+  "q": "Cặp ghép nào đúng về cách tạo khoá tự tăng quen thuộc nhất của từng hệ?",
+  "opts": [
+   "MySQL: IDENTITY; SQL Server: SEQUENCE; Oracle: AUTO_INCREMENT",
+   "MySQL: AUTO_INCREMENT; SQL Server: IDENTITY; Oracle: SEQUENCE",
+   "MySQL: SEQUENCE; SQL Server: AUTO_INCREMENT; Oracle: IDENTITY",
+   "MySQL: AUTO_INCREMENT; SQL Server: AUTO_INCREMENT; Oracle: SEQUENCE"
+  ],
+  "a": 1,
+  "exp": "MySQL dùng AUTO_INCREMENT, SQL Server dùng IDENTITY(seed, step), Oracle truyền thống dùng SEQUENCE (từ 12c có thêm cột IDENTITY).",
+  "why": [
+   "MySQL không có thuộc tính IDENTITY và Oracle không dùng AUTO_INCREMENT.",
+   "",
+   "MySQL không có đối tượng SEQUENCE và SQL Server không có AUTO_INCREMENT.",
+   "SQL Server không có từ khoá AUTO_INCREMENT; nó dùng IDENTITY."
+  ]
+ },
+ {
+  "id": "M1-065",
+  "m": "M1",
+  "tag": "Dialect",
+  "d": "M",
+  "q": "Cặp ghép nào đúng về toán tử/hàm nối chuỗi quen thuộc (cấu hình mặc định)?",
+  "opts": [
+   "Oracle: a + b; SQL Server: a || b; MySQL: a & b",
+   "Oracle: a & b; SQL Server: CONCAT(a, b); MySQL: a + b",
+   "Oracle: a + b; SQL Server: a + b; MySQL: a || b",
+   "Oracle: a || b; SQL Server: a + b; MySQL: CONCAT()"
+  ],
+  "a": 3,
+  "exp": "Oracle dùng ||, SQL Server dùng + (và có CONCAT), MySQL dùng CONCAT() vì || mặc định là toán tử OR logic.",
+  "why": [
+   "Oracle dùng ||, SQL Server dùng +; & không phải toán tử nối chuỗi.",
+   "Oracle không dùng &, và + trong MySQL là phép cộng số.",
+   "Oracle dùng ||; trong MySQL mặc định || là toán tử OR logic.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-066",
+  "m": "M1",
+  "tag": "Dialect",
+  "d": "M",
+  "q": "Khối PL/SQL (Oracle) dưới đây in ra giá trị nào?",
+  "code": "SET SERVEROUTPUT ON;\nDECLARE\n  v_total NUMBER := 0;\nBEGIN\n  FOR i IN 1..4 LOOP\n    v_total := v_total + i;\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE(v_total);\nEND;",
+  "lang": "sql",
+  "opts": [
+   "6",
+   "15",
+   "10",
+   "4"
+  ],
+  "a": 2,
+  "exp": "FOR i IN 1..4 lặp với i = 1, 2, 3, 4 (cả hai biên đều được tính): 1 + 2 + 3 + 4 = 10.",
+  "why": [
+   "6 là tổng 1 + 2 + 3; vòng lặp còn chạy tới 4.",
+   "15 là tổng tới 5; vòng lặp chỉ tới 4.",
+   "",
+   "4 là số lần lặp, không phải tổng tích luỹ."
+  ]
+ },
+ {
+  "id": "M1-067",
+  "m": "M1",
+  "tag": "Dialect",
+  "d": "H",
+  "q": "Trong Oracle, truy vấn dưới trả về kết quả nào?",
+  "code": "SELECT *\nFROM Emp\nWHERE ROWNUM > 1;",
+  "lang": "sql",
+  "opts": [
+   "Tất cả hàng trừ hàng đầu tiên",
+   "Không hàng nào",
+   "Chỉ hàng thứ hai",
+   "Báo lỗi vì không được dùng ROWNUM trong WHERE"
+  ],
+  "a": 1,
+  "exp": "ROWNUM được gán khi hàng vượt qua bộ lọc. Hàng ứng viên đầu tiên có ROWNUM = 1, không thoả > 1 nên bị loại; hàng kế tiếp lại nhận ROWNUM = 1, nên không hàng nào thoả.",
+  "why": [
+   "Hàng đầu tiên bị loại nhưng hàng kế vẫn nhận ROWNUM = 1 nên cũng bị loại.",
+   "",
+   "Hàng thứ hai cũng sẽ nhận ROWNUM = 1 nên không thoả điều kiện.",
+   "ROWNUM dùng hợp lệ trong WHERE; kết quả chỉ không như mong đợi."
+  ]
+ },
+ {
+  "id": "M1-068",
+  "m": "M1",
+  "tag": "NoSQL",
+  "d": "E",
+  "q": "MongoDB thuộc nhóm cơ sở dữ liệu NoSQL nào?",
+  "opts": [
+   "Key-value store thuần tuý, lưu hoàn toàn trong bộ nhớ",
+   "Wide-column store với lược đồ cố định cho mọi hàng",
+   "Graph database lưu dữ liệu dạng nút và cạnh",
+   "Document store lưu dữ liệu dạng tài liệu JSON/BSON"
+  ],
+  "a": 3,
+  "exp": "MongoDB lưu mỗi bản ghi dưới dạng document (BSON, tương tự JSON) trong collection, có lược đồ linh hoạt.",
+  "why": [
+   "Key-value store thuần (như Redis) lưu cặp khoá-giá trị; MongoDB lưu tài liệu có cấu trúc.",
+   "Wide-column store (như Cassandra) là nhóm khác, MongoDB không lưu theo họ cột.",
+   "Graph database (như Neo4j) là nhóm khác, tập trung vào quan hệ nút-cạnh.",
+   ""
+  ]
+ },
+ {
+  "id": "M1-069",
+  "m": "M1",
+  "tag": "NoSQL",
+  "d": "M",
+  "q": "Trường hợp sử dụng nào phù hợp nhất với Redis?",
+  "opts": [
+   "Lưu dữ liệu kế toán lâu dài cần JOIN phức tạp nhiều bảng",
+   "Lưu tệp video dung lượng hàng terabyte cho người dùng",
+   "Cache và lưu session với độ trễ rất thấp nhờ dữ liệu trong RAM",
+   "Thay thế mọi bảng quan hệ có ràng buộc khoá ngoại"
+  ],
+  "a": 2,
+  "exp": "Redis là kho key-value trong bộ nhớ, rất nhanh; thường dùng cho cache, session, hàng đợi, bảng xếp hạng. Không phù hợp để làm CSDL chính cho truy vấn quan hệ phức tạp.",
+  "why": [
+   "Redis không có JOIN và không phải kho dữ liệu kế toán chính.",
+   "Dữ liệu trong RAM quá đắt để lưu tệp video lớn; nên dùng object storage.",
+   "",
+   "Redis không có khoá ngoại và quan hệ ràng buộc như RDBMS."
+  ]
+ },
+ {
+  "id": "M1-070",
+  "m": "M1",
+  "tag": "NoSQL",
+  "d": "H",
+  "q": "Theo định lý CAP, khi xảy ra phân vùng mạng (network partition), một hệ thống phân tán buộc phải đánh đổi giữa hai thuộc tính nào?",
+  "opts": [
+   "Consistency và Partition tolerance",
+   "Availability và Partition tolerance",
+   "Durability và Isolation",
+   "Consistency và Availability"
+  ],
+  "a": 3,
+  "exp": "Hệ thống phân tán phải chịu được phân vùng mạng (P). Khi đó phải chọn giữa trả lời nhất quán (C, có thể từ chối yêu cầu) hoặc luôn sẵn sàng (A, có thể trả dữ liệu cũ).",
+  "why": [
+   "Partition tolerance không phải thứ để đánh đổi, vì phân vùng mạng là sự thật phải chấp nhận.",
+   "Đánh đổi xảy ra giữa C và A khi P xảy ra, không phải giữa A và P.",
+   "Durability và Isolation thuộc ACID, không nằm trong định lý CAP.",
+   ""
+  ]
+ }
+]

@@ -1,0 +1,961 @@
+{
+ "js": [
+  {
+   "id": "js-01",
+   "title": "Đảo ngược chuỗi",
+   "level": "E",
+   "desc": "Viết hàm reverseString(s) trả về chuỗi s viết ngược.",
+   "fn": "reverseString",
+   "starter": "function reverseString(s) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "hello"
+     ],
+     "expect": "olleh"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expect": ""
+    },
+    {
+     "args": [
+      "Xin chào"
+     ],
+     "expect": "oàhc niX"
+    }
+   ],
+   "hint": "Chuyển chuỗi thành mảng ký tự, đảo mảng rồi nối lại: split, reverse, join.",
+   "solution": "function reverseString(s) {\n  return s.split('').reverse().join('');\n}"
+  },
+  {
+   "id": "js-02",
+   "title": "Chuỗi đối xứng (palindrome)",
+   "level": "E",
+   "desc": "Viết hàm isPalindrome(s): trả về true nếu s đọc xuôi ngược như nhau, bỏ qua chữ hoa/thường và mọi ký tự không phải chữ cái a-z hoặc số 0-9.",
+   "fn": "isPalindrome",
+   "starter": "function isPalindrome(s) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "A man, a plan, a canal: Panama"
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "race a car"
+     ],
+     "expect": false
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "No lemon, no melon"
+     ],
+     "expect": true
+    }
+   ],
+   "hint": "Làm sạch chuỗi bằng toLowerCase và replace(/[^a-z0-9]/g, '') rồi so sánh với bản đảo ngược.",
+   "solution": "function isPalindrome(s) {\n  const t = s.toLowerCase().replace(/[^a-z0-9]/g, '');\n  return t === t.split('').reverse().join('');\n}"
+  },
+  {
+   "id": "js-03",
+   "title": "FizzBuzz dạng mảng",
+   "level": "E",
+   "desc": "Viết hàm fizzBuzz(n) trả về mảng chuỗi từ 1 đến n: bội của 3 thành \"Fizz\", bội của 5 thành \"Buzz\", bội của cả 3 và 5 thành \"FizzBuzz\", còn lại là số dưới dạng chuỗi.",
+   "fn": "fizzBuzz",
+   "starter": "function fizzBuzz(n) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      5
+     ],
+     "expect": [
+      "1",
+      "2",
+      "Fizz",
+      "4",
+      "Buzz"
+     ]
+    },
+    {
+     "args": [
+      0
+     ],
+     "expect": []
+    },
+    {
+     "args": [
+      15
+     ],
+     "expect": [
+      "1",
+      "2",
+      "Fizz",
+      "4",
+      "Buzz",
+      "Fizz",
+      "7",
+      "8",
+      "Fizz",
+      "Buzz",
+      "11",
+      "Fizz",
+      "13",
+      "14",
+      "FizzBuzz"
+     ]
+    }
+   ],
+   "hint": "Kiểm tra điều kiện chia hết cho cả 3 và 5 (i % 15) trước.",
+   "solution": "function fizzBuzz(n) {\n  const out = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) out.push('FizzBuzz');\n    else if (i % 3 === 0) out.push('Fizz');\n    else if (i % 5 === 0) out.push('Buzz');\n    else out.push(String(i));\n  }\n  return out;\n}"
+  },
+  {
+   "id": "js-04",
+   "title": "Two Sum",
+   "level": "M",
+   "desc": "Viết hàm twoSum(nums, target) trả về mảng [i, j] (i < j) là chỉ số của hai phần tử có tổng bằng target. Duyệt từ trái sang phải, trả về cặp có j nhỏ nhất. Nếu không có, trả về [].",
+   "fn": "twoSum",
+   "starter": "function twoSum(nums, target) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       2,
+       7,
+       11,
+       15
+      ],
+      9
+     ],
+     "expect": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       3,
+       2,
+       4
+      ],
+      6
+     ],
+     "expect": [
+      1,
+      2
+     ]
+    },
+    {
+     "args": [
+      [
+       3,
+       3
+      ],
+      6
+     ],
+     "expect": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       2
+      ],
+      10
+     ],
+     "expect": []
+    }
+   ],
+   "hint": "Dùng Map lưu giá trị đã gặp -> chỉ số; với mỗi phần tử tìm target - x trong Map. Độ phức tạp O(n).",
+   "solution": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let j = 0; j < nums.length; j++) {\n    const need = target - nums[j];\n    if (seen.has(need)) return [seen.get(need), j];\n    seen.set(nums[j], j);\n  }\n  return [];\n}"
+  },
+  {
+   "id": "js-05",
+   "title": "Đếm ký tự",
+   "level": "M",
+   "desc": "Viết hàm countChars(s) trả về object đếm số lần xuất hiện của từng ký tự. Khoá xếp theo thứ tự xuất hiện lần đầu trong chuỗi (kiểm tra bằng JSON.stringify nên thứ tự khoá quan trọng).",
+   "fn": "countChars",
+   "starter": "function countChars(s) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "hello"
+     ],
+     "expect": {
+      "h": 1,
+      "e": 1,
+      "l": 2,
+      "o": 1
+     }
+    },
+    {
+     "args": [
+      "banana"
+     ],
+     "expect": {
+      "b": 1,
+      "a": 3,
+      "n": 2
+     }
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expect": {}
+    }
+   ],
+   "hint": "Duyệt từng ký tự: obj[ch] = (obj[ch] || 0) + 1.",
+   "solution": "function countChars(s) {\n  const obj = {};\n  for (const ch of s) {\n    obj[ch] = (obj[ch] || 0) + 1;\n  }\n  return obj;\n}"
+  },
+  {
+   "id": "js-06",
+   "title": "Làm phẳng mảng lồng nhau",
+   "level": "M",
+   "desc": "Viết hàm flatten(arr) làm phẳng mảng lồng nhau ở mọi cấp độ thành mảng một chiều, giữ nguyên thứ tự.",
+   "fn": "flatten",
+   "starter": "function flatten(arr) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       [
+        2,
+        [
+         3,
+         [
+          4
+         ]
+        ],
+        5
+       ]
+      ]
+     ],
+     "expect": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expect": []
+    },
+    {
+     "args": [
+      [
+       [],
+       [
+        1
+       ],
+       [
+        [
+         2
+        ]
+       ]
+      ]
+     ],
+     "expect": [
+      1,
+      2
+     ]
+    }
+   ],
+   "hint": "Đệ quy: nếu phần tử là mảng thì nối kết quả flatten của nó, ngược lại push phần tử. Hoặc arr.flat(Infinity).",
+   "solution": "function flatten(arr) {\n  const out = [];\n  for (const x of arr) {\n    if (Array.isArray(x)) out.push(...flatten(x));\n    else out.push(x);\n  }\n  return out;\n}"
+  },
+  {
+   "id": "js-07",
+   "title": "Nhóm theo khoá (groupBy)",
+   "level": "M",
+   "desc": "Viết hàm groupBy(arr, key): arr là mảng object, trả về object gom các phần tử theo giá trị của thuộc tính key.",
+   "fn": "groupBy",
+   "starter": "function groupBy(arr, key) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       {
+        "t": "a",
+        "n": 1
+       },
+       {
+        "t": "b",
+        "n": 2
+       },
+       {
+        "t": "a",
+        "n": 3
+       }
+      ],
+      "t"
+     ],
+     "expect": {
+      "a": [
+       {
+        "t": "a",
+        "n": 1
+       },
+       {
+        "t": "a",
+        "n": 3
+       }
+      ],
+      "b": [
+       {
+        "t": "b",
+        "n": 2
+       }
+      ]
+     }
+    },
+    {
+     "args": [
+      [],
+      "t"
+     ],
+     "expect": {}
+    }
+   ],
+   "hint": "Với mỗi phần tử, lấy g = item[key]; nếu out[g] chưa có thì khởi tạo mảng rỗng rồi push.",
+   "solution": "function groupBy(arr, key) {\n  const out = {};\n  for (const item of arr) {\n    const g = item[key];\n    if (!out[g]) out[g] = [];\n    out[g].push(item);\n  }\n  return out;\n}"
+  },
+  {
+   "id": "js-08",
+   "title": "Giá trị duy nhất",
+   "level": "E",
+   "desc": "Viết hàm uniqueValues(arr) trả về mảng các giá trị không trùng, giữ thứ tự xuất hiện đầu tiên.",
+   "fn": "uniqueValues",
+   "starter": "function uniqueValues(arr) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       2,
+       3,
+       1
+      ]
+     ],
+     "expect": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "args": [
+      [
+       "a",
+       "b",
+       "a"
+      ]
+     ],
+     "expect": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "args": [
+      []
+     ],
+     "expect": []
+    }
+   ],
+   "hint": "Set tự loại phần tử trùng: [...new Set(arr)].",
+   "solution": "function uniqueValues(arr) {\n  return [...new Set(arr)];\n}"
+  },
+  {
+   "id": "js-09",
+   "title": "Tìm kiếm nhị phân",
+   "level": "M",
+   "desc": "Viết hàm binarySearch(arr, target) trên mảng số đã sắp xếp tăng dần; trả về chỉ số của target hoặc -1 nếu không có. Độ phức tạp O(log n).",
+   "fn": "binarySearch",
+   "starter": "function binarySearch(arr, target) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       3,
+       5,
+       7,
+       9,
+       11
+      ],
+      7
+     ],
+     "expect": 3
+    },
+    {
+     "args": [
+      [
+       1,
+       3,
+       5,
+       7,
+       9,
+       11
+      ],
+      1
+     ],
+     "expect": 0
+    },
+    {
+     "args": [
+      [
+       1,
+       3,
+       5,
+       7,
+       9,
+       11
+      ],
+      4
+     ],
+     "expect": -1
+    },
+    {
+     "args": [
+      [],
+      1
+     ],
+     "expect": -1
+    }
+   ],
+   "hint": "Giữ hai biên lo, hi; mid = Math.floor((lo + hi) / 2); thu hẹp nửa trái hoặc phải.",
+   "solution": "function binarySearch(arr, target) {\n  let lo = 0, hi = arr.length - 1;\n  while (lo <= hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) lo = mid + 1;\n    else hi = mid - 1;\n  }\n  return -1;\n}"
+  },
+  {
+   "id": "js-10",
+   "title": "Ngoặc hợp lệ",
+   "level": "M",
+   "desc": "Viết hàm isValidParentheses(s) kiểm tra chuỗi chỉ gồm ( ) [ ] { } có đóng mở đúng thứ tự hay không (chuỗi rỗng là hợp lệ).",
+   "fn": "isValidParentheses",
+   "starter": "function isValidParentheses(s) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "()[]{}"
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "(]"
+     ],
+     "expect": false
+    },
+    {
+     "args": [
+      "([)]"
+     ],
+     "expect": false
+    },
+    {
+     "args": [
+      "{[]}"
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "(("
+     ],
+     "expect": false
+    }
+   ],
+   "hint": "Dùng stack: gặp ngoặc mở thì push; gặp ngoặc đóng thì pop và so khớp. Cuối cùng stack phải rỗng.",
+   "solution": "function isValidParentheses(s) {\n  const pair = { ')': '(', ']': '[', '}': '{' };\n  const stack = [];\n  for (const ch of s) {\n    if (pair[ch]) {\n      if (stack.pop() !== pair[ch]) return false;\n    } else {\n      stack.push(ch);\n    }\n  }\n  return stack.length === 0;\n}"
+  },
+  {
+   "id": "js-11",
+   "title": "Anagram",
+   "level": "M",
+   "desc": "Viết hàm isAnagram(a, b): hai chuỗi là anagram nếu cùng bộ chữ cái (bỏ qua khoảng trắng và chữ hoa/thường).",
+   "fn": "isAnagram",
+   "starter": "function isAnagram(a, b) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "Listen",
+      "Silent"
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "abc",
+      "abd"
+     ],
+     "expect": false
+    },
+    {
+     "args": [
+      "Dormitory",
+      "dirty room"
+     ],
+     "expect": true
+    },
+    {
+     "args": [
+      "aab",
+      "ab"
+     ],
+     "expect": false
+    }
+   ],
+   "hint": "Chuẩn hoá (toLowerCase, bỏ khoảng trắng), sắp xếp ký tự rồi so sánh, hoặc đếm tần suất.",
+   "solution": "function isAnagram(a, b) {\n  const norm = (s) => s.toLowerCase().replace(/\\s+/g, '').split('').sort().join('');\n  return norm(a) === norm(b);\n}"
+  },
+  {
+   "id": "js-12",
+   "title": "Fibonacci với memoization",
+   "level": "H",
+   "desc": "Viết hàm fibonacci(n) với fib(0)=0, fib(1)=1. Phải chạy nhanh với n = 50 (đệ quy thuần sẽ quá chậm), hãy dùng memoization hoặc vòng lặp.",
+   "fn": "fibonacci",
+   "starter": "function fibonacci(n) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      0
+     ],
+     "expect": 0
+    },
+    {
+     "args": [
+      1
+     ],
+     "expect": 1
+    },
+    {
+     "args": [
+      10
+     ],
+     "expect": 55
+    },
+    {
+     "args": [
+      50
+     ],
+     "expect": 12586269025
+    }
+   ],
+   "hint": "Lưu kết quả đã tính vào Map/object (memo) để mỗi n chỉ tính một lần.",
+   "solution": "function fibonacci(n, memo = {}) {\n  if (n < 2) return n;\n  if (memo[n] !== undefined) return memo[n];\n  memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo);\n  return memo[n];\n}"
+  },
+  {
+   "id": "js-13",
+   "title": "Tổng mảng con lớn nhất (Kadane)",
+   "level": "H",
+   "desc": "Viết hàm maxSubarray(nums) trả về tổng lớn nhất của một mảng con liên tiếp (có ít nhất một phần tử).",
+   "fn": "maxSubarray",
+   "starter": "function maxSubarray(nums) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       -2,
+       1,
+       -3,
+       4,
+       -1,
+       2,
+       1,
+       -5,
+       4
+      ]
+     ],
+     "expect": 6
+    },
+    {
+     "args": [
+      [
+       1
+      ]
+     ],
+     "expect": 1
+    },
+    {
+     "args": [
+      [
+       -3,
+       -1,
+       -2
+      ]
+     ],
+     "expect": -1
+    },
+    {
+     "args": [
+      [
+       5,
+       4,
+       -1,
+       7,
+       8
+      ]
+     ],
+     "expect": 23
+    }
+   ],
+   "hint": "Kadane: cur = max(x, cur + x); best = max(best, cur). Khởi tạo bằng phần tử đầu tiên.",
+   "solution": "function maxSubarray(nums) {\n  let cur = nums[0], best = nums[0];\n  for (let i = 1; i < nums.length; i++) {\n    cur = Math.max(nums[i], cur + nums[i]);\n    best = Math.max(best, cur);\n  }\n  return best;\n}"
+  },
+  {
+   "id": "js-14",
+   "title": "Trộn hai mảng đã sắp xếp",
+   "level": "M",
+   "desc": "Viết hàm mergeSorted(a, b) trộn hai mảng số đã sắp xếp tăng dần thành một mảng đã sắp xếp (không dùng sort).",
+   "fn": "mergeSorted",
+   "starter": "function mergeSorted(a, b) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       3,
+       5
+      ],
+      [
+       2,
+       4,
+       6
+      ]
+     ],
+     "expect": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "args": [
+      [],
+      [
+       1
+      ]
+     ],
+     "expect": [
+      1
+     ]
+    },
+    {
+     "args": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "expect": [
+      1,
+      1,
+      1,
+      2
+     ]
+    }
+   ],
+   "hint": "Dùng hai con trỏ i, j; luôn lấy phần tử nhỏ hơn; cuối cùng nối phần còn dư.",
+   "solution": "function mergeSorted(a, b) {\n  const out = [];\n  let i = 0, j = 0;\n  while (i < a.length && j < b.length) {\n    if (a[i] <= b[j]) out.push(a[i++]);\n    else out.push(b[j++]);\n  }\n  return out.concat(a.slice(i), b.slice(j));\n}"
+  },
+  {
+   "id": "js-15",
+   "title": "Chia mảng thành các nhóm (chunk)",
+   "level": "E",
+   "desc": "Viết hàm chunk(arr, size) chia mảng thành các mảng con có độ dài size (nhóm cuối có thể ngắn hơn).",
+   "fn": "chunk",
+   "starter": "function chunk(arr, size) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      2
+     ],
+     "expect": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       5
+      ]
+     ]
+    },
+    {
+     "args": [
+      [],
+      3
+     ],
+     "expect": []
+    },
+    {
+     "args": [
+      [
+       1,
+       2,
+       3
+      ],
+      5
+     ],
+     "expect": [
+      [
+       1,
+       2,
+       3
+      ]
+     ]
+    }
+   ],
+   "hint": "Vòng lặp i += size và dùng arr.slice(i, i + size).",
+   "solution": "function chunk(arr, size) {\n  const out = [];\n  for (let i = 0; i < arr.length; i += size) {\n    out.push(arr.slice(i, i + size));\n  }\n  return out;\n}"
+  },
+  {
+   "id": "js-16",
+   "title": "Viết hoa chữ cái đầu mỗi từ",
+   "level": "E",
+   "desc": "Viết hàm capitalizeWords(s): viết hoa chữ cái đầu mỗi từ (các từ cách nhau bằng dấu cách), các chữ còn lại viết thường.",
+   "fn": "capitalizeWords",
+   "starter": "function capitalizeWords(s) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "hello world"
+     ],
+     "expect": "Hello World"
+    },
+    {
+     "args": [
+      "JAVASCRIPT is fun"
+     ],
+     "expect": "Javascript Is Fun"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expect": ""
+    },
+    {
+     "args": [
+      "xin chào việt nam"
+     ],
+     "expect": "Xin Chào Việt Nam"
+    }
+   ],
+   "hint": "split(' '), với mỗi từ lấy w[0].toUpperCase() + w.slice(1).toLowerCase(), rồi join(' '). Chú ý từ rỗng.",
+   "solution": "function capitalizeWords(s) {\n  return s\n    .split(' ')\n    .map((w) => (w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w))\n    .join(' ');\n}"
+  },
+  {
+   "id": "js-17",
+   "title": "Số La Mã sang số nguyên",
+   "level": "M",
+   "desc": "Viết hàm romanToInt(s) chuyển số La Mã (I, V, X, L, C, D, M) sang số nguyên. Chú ý quy tắc trừ như IV = 4, IX = 9, XC = 90.",
+   "fn": "romanToInt",
+   "starter": "function romanToInt(s) {\n  // Viết code của bạn ở đây\n  \n}",
+   "tests": [
+    {
+     "args": [
+      "III"
+     ],
+     "expect": 3
+    },
+    {
+     "args": [
+      "LVIII"
+     ],
+     "expect": 58
+    },
+    {
+     "args": [
+      "MCMXCIV"
+     ],
+     "expect": 1994
+    },
+    {
+     "args": [
+      "IX"
+     ],
+     "expect": 9
+    }
+   ],
+   "hint": "Nếu giá trị ký hiệu hiện tại nhỏ hơn ký hiệu đứng sau thì trừ, ngược lại thì cộng.",
+   "solution": "function romanToInt(s) {\n  const v = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };\n  let total = 0;\n  for (let i = 0; i < s.length; i++) {\n    const cur = v[s[i]], next = v[s[i + 1]];\n    total += next && cur < next ? -cur : cur;\n  }\n  return total;\n}"
+  }
+ ],
+ "sql": {
+  "schema": "CREATE TABLE departments (id INT, name VARCHAR(50));\nINSERT INTO departments VALUES (1,'Kỹ thuật'),(2,'Kinh doanh'),(3,'Nhân sự'),(4,'Kế toán'),(5,'Marketing');\nCREATE TABLE employees (id INT, name VARCHAR(60), email VARCHAR(60), dept_id DECIMAL, manager_id DECIMAL, salary DECIMAL, hire_year INT);\nINSERT INTO employees VALUES\n(1,'Nguyễn Văn An','an@congty.vn',1,NULL,45000000,2018),\n(2,'Trần Thị Bình','binh@congty.vn',1,1,30000000,2019),\n(3,'Lê Hoàng Cường','cuong@congty.vn',1,1,28000000,2020),\n(4,'Phạm Minh Dũng','dung@congty.vn',2,NULL,40000000,2017),\n(5,'Võ Thị Em','em@congty.vn',2,4,22000000,2021),\n(6,'Đặng Quốc Phong','phong@congty.vn',2,4,22000000,2022),\n(7,'Bùi Thanh Giang','giang@congty.vn',3,1,25000000,2019),\n(8,'Hoàng Thị Hà','ha@congty.vn',3,7,NULL,2023),\n(9,'Ngô Văn Hùng','hung@congty.vn',NULL,1,20000000,2022),\n(10,'Đỗ Thị Lan','lan@congty.vn',1,2,18000000,2023),\n(11,'Phan Văn Khoa','khoa@congty.vn',4,1,27000000,2020),\n(12,'Lý Thị Mai','mai@congty.vn',4,11,NULL,2024);\nCREATE TABLE customers (id INT, name VARCHAR(60), email VARCHAR(60), city VARCHAR(30));\nINSERT INTO customers VALUES\n(1,'Công ty An Phát','anphat@mail.vn','Hà Nội'),\n(2,'Cửa hàng Bình Minh','binhminh@mail.vn','Đà Nẵng'),\n(3,'Nguyễn Thị Cúc','cuc@mail.vn','TP.HCM'),\n(4,'Trần Văn Đạt','dat@mail.vn','Hà Nội'),\n(5,'Lê Thị Hoa','hoa@mail.vn','Cần Thơ'),\n(6,'Phạm Gia Huy','huy@mail.vn','TP.HCM'),\n(7,'Huy Phạm','huy@mail.vn','Hải Phòng'),\n(8,'Siêu thị Việt Hưng','viethung@mail.vn','Hà Nội');\nCREATE TABLE products (id INT, name VARCHAR(60), category VARCHAR(30), price DECIMAL);\nINSERT INTO products VALUES\n(1,'Laptop Dell 14','Máy tính',15000000),\n(2,'Chuột không dây','Phụ kiện',250000),\n(3,'Bàn phím cơ','Phụ kiện',1200000),\n(4,'Màn hình 24 inch','Màn hình',3500000),\n(5,'Tai nghe Bluetooth','Phụ kiện',900000),\n(6,'Máy in laser','Máy in',4800000),\n(7,'Router Wi-Fi 6','Mạng',1800000),\n(8,'Ổ cứng SSD 512GB','Linh kiện',1300000);\nCREATE TABLE orders (id INT, customer_id INT, order_date VARCHAR(10), status VARCHAR(15));\nINSERT INTO orders VALUES\n(1,1,'2024-01-05','Hoàn tất'),\n(2,1,'2024-02-10','Hoàn tất'),\n(3,2,'2024-02-15','Đã huỷ'),\n(4,3,'2024-03-01','Hoàn tất'),\n(5,4,'2024-03-12','Đang giao'),\n(6,1,'2024-04-02','Hoàn tất'),\n(7,6,'2024-04-20','Hoàn tất'),\n(8,3,'2024-05-07','Hoàn tất'),\n(9,8,'2024-05-18','Đang giao'),\n(10,2,'2024-06-01','Hoàn tất');\nCREATE TABLE order_items (id INT, order_id INT, product_id INT, qty INT);\nINSERT INTO order_items VALUES\n(1,1,1,2),(2,1,2,5),(3,2,3,3),(4,2,5,2),(5,3,4,1),\n(6,4,2,10),(7,4,3,1),(8,5,7,2),(9,6,1,1),(10,6,8,4),\n(11,7,6,1),(12,7,2,2),(13,8,5,3),(14,9,4,4),(15,10,7,1),(16,10,2,6);",
+  "tasks": [
+   {
+    "id": "sql-01",
+    "title": "SELECT + WHERE",
+    "level": "E",
+    "desc": "Liệt kê tên và lương (name, salary) của các nhân viên có lương từ 25.000.000 trở lên.",
+    "solution": "SELECT name, salary\nFROM employees\nWHERE salary >= 25000000;"
+   },
+   {
+    "id": "sql-02",
+    "title": "ORDER BY + LIMIT",
+    "level": "E",
+    "ordered": true,
+    "desc": "Lấy 3 nhân viên có lương cao nhất (name, salary), sắp xếp lương giảm dần. (MySQL dùng LIMIT, SQL Server dùng TOP, Oracle dùng FETCH FIRST / ROWNUM.)",
+    "solution": "SELECT name, salary\nFROM employees\nORDER BY salary DESC\nLIMIT 3;"
+   },
+   {
+    "id": "sql-03",
+    "title": "INNER JOIN",
+    "level": "E",
+    "desc": "Liệt kê tên nhân viên và tên phòng ban (employee_name, department_name). Chỉ lấy nhân viên có phòng ban.",
+    "solution": "SELECT e.name AS employee_name, d.name AS department_name\nFROM employees e\nINNER JOIN departments d ON e.dept_id = d.id;"
+   },
+   {
+    "id": "sql-04",
+    "title": "LEFT JOIN",
+    "level": "M",
+    "desc": "Liệt kê TẤT CẢ phòng ban kèm số nhân viên (department_name, so_nv), kể cả phòng ban chưa có ai (số nhân viên = 0). Gợi ý: đếm theo cột của bảng bên phải, không dùng COUNT(*).",
+    "solution": "SELECT d.name AS department_name, COUNT(e.id) AS so_nv\nFROM departments d\nLEFT JOIN employees e ON e.dept_id = d.id\nGROUP BY d.name;"
+   },
+   {
+    "id": "sql-05",
+    "title": "Self join (nhân viên - quản lý)",
+    "level": "M",
+    "desc": "Liệt kê tên nhân viên và tên quản lý trực tiếp (employee_name, manager_name). Nhân viên không có quản lý vẫn phải xuất hiện (manager_name = NULL).",
+    "solution": "SELECT e.name AS employee_name, m.name AS manager_name\nFROM employees e\nLEFT JOIN employees m ON e.manager_id = m.id;"
+   },
+   {
+    "id": "sql-06",
+    "title": "GROUP BY + AVG",
+    "level": "M",
+    "desc": "Tính lương trung bình theo phòng ban (department_name, avg_salary). Chỉ tính nhân viên có phòng ban; NULL lương tự bị bỏ qua bởi AVG.",
+    "solution": "SELECT d.name AS department_name, AVG(e.salary) AS avg_salary\nFROM employees e\nINNER JOIN departments d ON e.dept_id = d.id\nGROUP BY d.name;"
+   },
+   {
+    "id": "sql-07",
+    "title": "GROUP BY + HAVING",
+    "level": "M",
+    "desc": "Tìm các phòng ban có NHIỀU HƠN 2 nhân viên (department_name, so_nv).",
+    "solution": "SELECT d.name AS department_name, COUNT(*) AS so_nv\nFROM employees e\nINNER JOIN departments d ON e.dept_id = d.id\nGROUP BY d.name\nHAVING COUNT(*) > 2;"
+   },
+   {
+    "id": "sql-08",
+    "title": "COUNT(*) vs COUNT(cột) với NULL",
+    "level": "M",
+    "desc": "Trả về MỘT dòng gồm 3 cột: tong_dong = COUNT(*), co_luong = số nhân viên có lương (COUNT(salary)), co_phong_ban = số nhân viên có dept_id.",
+    "solution": "SELECT COUNT(*) AS tong_dong,\n       COUNT(salary) AS co_luong,\n       COUNT(dept_id) AS co_phong_ban\nFROM employees;"
+   },
+   {
+    "id": "sql-09",
+    "title": "Subquery: lương trên trung bình",
+    "level": "M",
+    "desc": "Liệt kê nhân viên có lương cao hơn lương trung bình toàn công ty (name, salary).",
+    "solution": "SELECT name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);"
+   },
+   {
+    "id": "sql-10",
+    "title": "Correlated subquery: lương cao nhất mỗi phòng",
+    "level": "H",
+    "desc": "Với mỗi phòng ban, tìm nhân viên có lương cao nhất (name, dept_id, salary). Bỏ qua nhân viên không có phòng ban.",
+    "solution": "SELECT e.name, e.dept_id, e.salary\nFROM employees e\nWHERE e.dept_id IS NOT NULL\n  AND e.salary = (SELECT MAX(x.salary) FROM employees x WHERE x.dept_id = e.dept_id);"
+   },
+   {
+    "id": "sql-11",
+    "title": "NOT EXISTS: khách chưa có đơn hàng",
+    "level": "M",
+    "desc": "Liệt kê khách hàng chưa từng đặt đơn nào (id, name).",
+    "solution": "SELECT c.id, c.name\nFROM customers c\nWHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);"
+   },
+   {
+    "id": "sql-12",
+    "title": "UNION (loại trùng)",
+    "level": "M",
+    "desc": "Lấy danh sách tên các nhân viên thuộc phòng Kinh doanh (dept_id = 2) HOẶC có lương > 28.000.000 bằng UNION của hai truy vấn (cột name). Mỗi người chỉ xuất hiện một lần.",
+    "solution": "SELECT name FROM employees WHERE dept_id = 2\nUNION\nSELECT name FROM employees WHERE salary > 28000000;"
+   },
+   {
+    "id": "sql-13",
+    "title": "UNION ALL (giữ trùng)",
+    "level": "M",
+    "desc": "Cùng hai tập như bài trước (dept_id = 2; lương > 28.000.000) nhưng dùng UNION ALL: ai thoả cả hai điều kiện sẽ xuất hiện 2 lần (cột name).",
+    "solution": "SELECT name FROM employees WHERE dept_id = 2\nUNION ALL\nSELECT name FROM employees WHERE salary > 28000000;"
+   },
+   {
+    "id": "sql-14",
+    "title": "CASE WHEN: phân loại lương",
+    "level": "M",
+    "desc": "Phân loại nhân viên theo lương (name, nhom): \"Cao\" nếu lương >= 30.000.000, \"Trung bình\" nếu >= 20.000.000, \"Thấp\" nếu còn lại có lương, và \"Chưa có\" nếu lương NULL.",
+    "solution": "SELECT name,\n       CASE WHEN salary IS NULL THEN 'Chưa có'\n            WHEN salary >= 30000000 THEN 'Cao'\n            WHEN salary >= 20000000 THEN 'Trung bình'\n            ELSE 'Thấp' END AS nhom\nFROM employees;"
+   },
+   {
+    "id": "sql-15",
+    "title": "Lương cao thứ hai",
+    "level": "H",
+    "desc": "Tìm mức lương cao thứ hai (cột second_salary) trong bảng employees; một dòng duy nhất.",
+    "solution": "SELECT MAX(salary) AS second_salary\nFROM employees\nWHERE salary < (SELECT MAX(salary) FROM employees);"
+   },
+   {
+    "id": "sql-16",
+    "title": "Top-N mỗi nhóm (2 lương cao nhất mỗi phòng)",
+    "level": "H",
+    "desc": "Với mỗi phòng ban, lấy nhân viên nằm trong 2 mức lương cao nhất của phòng đó (name, dept_id, salary), nếu đồng lương thì giữ tất cả. Bỏ qua nhân viên không có phòng hoặc không có lương. Gợi ý: đếm số người cùng phòng có lương cao hơn, phải < 2.",
+    "solution": "SELECT e.name, e.dept_id, e.salary\nFROM employees e\nWHERE e.dept_id IS NOT NULL AND e.salary IS NOT NULL\n  AND (SELECT COUNT(*) FROM employees x\n       WHERE x.dept_id = e.dept_id AND x.salary > e.salary) < 2;"
+   },
+   {
+    "id": "sql-17",
+    "title": "Tìm bản ghi trùng",
+    "level": "M",
+    "desc": "Tìm các email xuất hiện nhiều hơn một lần trong bảng customers (email, so_lan).",
+    "solution": "SELECT email, COUNT(*) AS so_lan\nFROM customers\nGROUP BY email\nHAVING COUNT(*) > 1;"
+   },
+   {
+    "id": "sql-18",
+    "title": "JOIN nhiều bảng + SUM",
+    "level": "H",
+    "ordered": true,
+    "desc": "Tính tổng doanh thu (SUM(qty * price)) của từng khách hàng, chỉ tính đơn trạng thái \"Hoàn tất\" (customer_name, doanh_thu). Sắp xếp doanh thu giảm dần.",
+    "solution": "SELECT c.name AS customer_name, SUM(oi.qty * p.price) AS doanh_thu\nFROM customers c\nINNER JOIN orders o ON o.customer_id = c.id\nINNER JOIN order_items oi ON oi.order_id = o.id\nINNER JOIN products p ON p.id = oi.product_id\nWHERE o.status = 'Hoàn tất'\nGROUP BY c.name\nORDER BY doanh_thu DESC;"
+   }
+  ]
+ }
+}

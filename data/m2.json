@@ -1,0 +1,1722 @@
+[
+  {
+    "id": "M2-001",
+    "m": "M2",
+    "tag": "Tính chất OOP",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Tính chất nào của OOP được thể hiện khi một class đặt field ở mức private và chỉ cho phép truy cập thông qua các phương thức public có kiểm tra dữ liệu?",
+    "opts": [
+      "Inheritance (kế thừa): lớp con dùng lại thuộc tính và phương thức của lớp cha",
+      "Polymorphism (đa hình): cùng một lời gọi cho hành vi khác nhau tuỳ kiểu object",
+      "Encapsulation (đóng gói): che giấu trạng thái nội bộ và kiểm soát cách truy cập",
+      "Abstraction (trừu tượng hoá): chỉ khai báo hợp đồng, bỏ qua phần cài đặt cụ thể"
+    ],
+    "a": 2,
+    "exp": "Encapsulation gói dữ liệu và hành vi trong một đơn vị, đồng thời giới hạn truy cập trực tiếp vào trạng thái bằng access modifier. Nhờ vậy class bảo vệ được tính hợp lệ (invariant) của dữ liệu.",
+    "why": [
+      "Kế thừa là quan hệ giữa các class, không liên quan việc che giấu field.",
+      "Đa hình nói về hành vi theo kiểu runtime, không phải che giấu dữ liệu.",
+      "",
+      "Trừu tượng hoá là ẩn độ phức tạp qua interface/abstract class, khác với việc bảo vệ field."
+    ]
+  },
+  {
+    "id": "M2-002",
+    "m": "M2",
+    "tag": "Tính chất OOP",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Với đoạn mã Animal a = new Dog(); a.speak(); chương trình chạy phương thức speak() của Dog dù biến khai báo kiểu Animal. Đây là biểu hiện của khái niệm nào?",
+    "opts": [
+      "Method overloading (nạp chồng) được quyết định ngay lúc biên dịch",
+      "Encapsulation (đóng gói) của các field private trong class Animal",
+      "Static binding (ràng buộc tĩnh) theo kiểu khai báo của biến",
+      "Runtime polymorphism (đa hình lúc chạy) qua dynamic dispatch"
+    ],
+    "a": 3,
+    "exp": "Khi method được override, lời gọi qua biến kiểu cha sẽ được phân giải theo kiểu thực của object tại runtime. Đó là đa hình lúc chạy (dynamic dispatch).",
+    "why": [
+      "Overloading chọn theo chữ ký tham số tại compile-time, ở đây không có tham số khác nhau.",
+      "Đóng gói liên quan đến che giấu dữ liệu, không quyết định method nào được gọi.",
+      "Static binding sẽ gọi Animal.speak(); với method ảo thì runtime mới chọn.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-003",
+    "m": "M2",
+    "tag": "Tính chất OOP",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Đoạn Java sau in ra gì?",
+    "code": "class A {\n  String name() { return \"A\"; }\n  String hi() { return \"Hi \" + name(); }\n}\nclass B extends A {\n  String name() { return \"B\"; }\n}\n// main:\nA o = new B();\nSystem.out.println(o.hi());",
+    "lang": "java",
+    "opts": [
+      "Hi A",
+      "Hi",
+      "Lỗi biên dịch vì A không có abstract method",
+      "Hi B"
+    ],
+    "a": 3,
+    "exp": "o có kiểu khai báo A nhưng object thật là B. Trong hi() (của A) lời gọi name() được dispatch động tới B.name() nên kết quả là \"Hi B\".",
+    "why": [
+      "Method name() bị override nên lời gọi bên trong hi() dùng phiên bản của B.",
+      "hi() luôn nối chuỗi \"Hi \" với kết quả name() nên có thêm tên lớp.",
+      "A là class thường, B override hợp lệ nên biên dịch bình thường.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-004",
+    "m": "M2",
+    "tag": "Tính chất OOP",
+    "d": "H",
+    "sub": "OOP",
+    "q": "Đoạn JavaScript sau chạy bình thường (code trong class luôn ở strict mode). Kết quả là gì?",
+    "code": "class Dog {\n  constructor(n) { this.name = n; }\n  speak() { return this.name + ' woof'; }\n}\nconst d = new Dog('Rex');\nconst f = d.speak;\nconsole.log(f());",
+    "lang": "js",
+    "opts": [
+      "Ném TypeError vì this là undefined khi gọi hàm rời khỏi object",
+      "In ra \"Rex woof\" vì method vẫn nhớ object đã chứa nó khi được gán sang biến khác",
+      "In ra \"undefined woof\" vì this trỏ tới global object khi gọi hàm rời",
+      "In ra \"woof\" vì this.name bị bỏ qua khi hàm không có object đi kèm"
+    ],
+    "a": 0,
+    "exp": "Method của class bị tách khỏi object (const f = d.speak) rồi gọi trần f(), nên this là undefined trong strict mode và đọc this.name ném TypeError. Cách sửa: d.speak.bind(d) hoặc arrow function.",
+    "why": [
+      "",
+      "JS không tự bind this; gọi f() rời đối tượng làm mất ngữ cảnh.",
+      "Đó là hành vi của hàm non-strict; body của class luôn chạy strict nên this là undefined.",
+      "Truy cập thuộc tính trên undefined không bị bỏ qua mà ném lỗi."
+    ]
+  },
+  {
+    "id": "M2-005",
+    "m": "M2",
+    "tag": "Tính chất OOP",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Class Stack kế thừa ArrayList nên lộ cả các method chèn/xoá tại vị trí bất kỳ, phá vỡ quy tắc LIFO. Cách thiết kế nào phù hợp nhất theo nguyên tắc ưu tiên composition hơn inheritance?",
+    "opts": [
+      "Stack chứa một List private và chỉ công khai push, pop, peek",
+      "Giữ kế thừa và đánh dấu tất cả method của ArrayList là final",
+      "Chuyển các field của ArrayList sang static để dùng chung",
+      "Cho Stack kế thừa thêm một class khác để bổ sung push và pop"
+    ],
+    "a": 0,
+    "exp": "Quan hệ Stack là-một ArrayList là sai về ngữ nghĩa. Dùng composition (has-a) cho phép chỉ expose đúng các thao tác của Stack và dễ đổi cài đặt bên trong.",
+    "why": [
+      "",
+      "final chỉ cấm override, không ẩn được các method public thừa kế.",
+      "static không giải quyết vấn đề lộ API và còn gây chia sẻ dữ liệu giữa các stack.",
+      "Thêm kế thừa làm API càng rối và nhiều ngôn ngữ không cho đa kế thừa class."
+    ]
+  },
+  {
+    "id": "M2-006",
+    "m": "M2",
+    "tag": "Abstract/Interface",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Khác biệt nào sau đây giữa abstract class và interface (C#/Java truyền thống) là ĐÚNG?",
+    "opts": [
+      "Interface được phép khai báo constructor để ép lớp cài đặt khởi tạo field; abstract class thì không",
+      "Abstract class bắt buộc mọi method phải là abstract và không có thân hàm; interface thì được có thân",
+      "Có thể dùng new để tạo trực tiếp object của abstract class khi đã cài hết các method abstract",
+      "Một class chỉ extends được một abstract class nhưng implements được nhiều interface cùng lúc"
+    ],
+    "a": 3,
+    "exp": "Abstract class mô tả quan hệ is-a, có thể chứa state, constructor và method đã cài đặt, nhưng chỉ kế thừa đơn. Interface là hợp đồng hành vi và một class có thể implement nhiều interface.",
+    "why": [
+      "Ngược lại: abstract class có constructor, interface thì không có.",
+      "Abstract class được phép có method đã cài đặt và field.",
+      "Abstract class không thể khởi tạo bằng new, kể cả khi đã cài hết method; chỉ khởi tạo qua lớp con.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-007",
+    "m": "M2",
+    "tag": "Abstract/Interface",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Đoạn PHP sau cho kết quả gì khi chạy?",
+    "code": "<?php\nabstract class Shape {\n    abstract function area();\n}\n$s = new Shape();\necho $s->area();",
+    "lang": "php",
+    "opts": [
+      "In ra 0 vì area() mặc định trả về 0 khi lớp không cài đặt",
+      "Chỉ báo Warning rồi tiếp tục chạy với một object rỗng không có thuộc tính",
+      "Fatal error: Cannot instantiate abstract class Shape",
+      "Tạo được object, chỉ phát sinh lỗi khi gọi area() chưa cài đặt"
+    ],
+    "a": 2,
+    "exp": "Abstract class (PHP, C#, Java) không thể khởi tạo trực tiếp. Muốn dùng phải tạo lớp con cài đặt đầy đủ các abstract method.",
+    "why": [
+      "abstract method không có thân nên không có giá trị mặc định.",
+      "PHP ném Error cứng khi new một abstract class, không phải Warning.",
+      "",
+      "Việc khởi tạo đã bị chặn ngay tại new, không đợi đến lúc gọi method."
+    ]
+  },
+  {
+    "id": "M2-008",
+    "m": "M2",
+    "tag": "Abstract/Interface",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Trong TypeScript, đoạn code dưới đây xử lý thế nào?",
+    "code": "interface Logger {\n  log(msg: string): void;\n}\nfunction f(x: unknown) {\n  if (x instanceof Logger) {\n    x.log('ok');\n  }\n}",
+    "lang": "ts",
+    "opts": [
+      "Chạy được: instanceof kiểm tra object có method log nên trả về true nếu có",
+      "Chạy được nhưng luôn trả về false vì interface không tạo ra prototype nào",
+      "Chạy được vì TypeScript giữ lại interface trong JavaScript sau khi biên dịch",
+      "Lỗi biên dịch: interface chỉ tồn tại ở compile-time, không dùng với instanceof"
+    ],
+    "a": 3,
+    "exp": "Interface trong TypeScript bị xoá khi chuyển sang JavaScript nên không dùng như một giá trị. Muốn kiểm tra lúc chạy cần class, type guard hoặc kiểm tra thuộc tính.",
+    "why": [
+      "instanceof kiểm tra chuỗi prototype, không kiểm tra cấu trúc (duck typing).",
+      "Code không biên dịch được nên không có giá trị runtime nào, kể cả false.",
+      "Interface bị xoá (type erasure) khi biên dịch sang JS.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-009",
+    "m": "M2",
+    "tag": "Abstract/Interface",
+    "d": "H",
+    "sub": "OOP",
+    "q": "Từ C# 8, interface có thể có default implementation. Đoạn code sau cho kết quả nào?",
+    "code": "interface IA {\n    void Hi() { Console.WriteLine(\"IA\"); }\n}\nclass C : IA { }\n\nvar c = new C();\nc.Hi();",
+    "lang": "csharp",
+    "opts": [
+      "In ra \"IA\" vì class C thừa hưởng phương thức Hi() mặc định từ interface IA",
+      "Lỗi biên dịch: Hi() chỉ gọi được qua biến kiểu IA, không gọi trực tiếp qua kiểu C",
+      "Không in gì vì C chưa override Hi nên lời gọi bị bỏ qua mà không báo lỗi",
+      "Ném NotImplementedException lúc chạy vì C không cài đặt thành viên của IA"
+    ],
+    "a": 1,
+    "exp": "Default interface method chỉ truy cập được qua kiểu interface, ví dụ ((IA)c).Hi(). Class C không có member Hi nên c.Hi() là lỗi biên dịch CS1061.",
+    "why": [
+      "Default member không trở thành member public của class C nên C không thừa hưởng được.",
+      "",
+      "Code không biên dịch được nên không có output, cũng không có lời gọi bị bỏ qua.",
+      "Lỗi xảy ra ở compile-time (CS1061), không phải ngoại lệ lúc chạy."
+    ]
+  },
+  {
+    "id": "M2-010",
+    "m": "M2",
+    "tag": "Override/Overload",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Phát biểu nào phân biệt đúng overloading và overriding?",
+    "opts": [
+      "Overload: cùng tên, khác tham số, chọn lúc biên dịch; Override: lớp con viết lại method cha, chọn lúc chạy",
+      "Overload xảy ra giữa lớp cha và lớp con khi cùng chữ ký; Override xảy ra trong cùng một class",
+      "Cả hai đều được chọn tại runtime dựa trên kiểu object thực tế, chỉ khác số lượng tham số",
+      "Override bắt buộc phải đổi danh sách tham số so với method cha để trình biên dịch phân biệt"
+    ],
+    "a": 0,
+    "exp": "Overload (compile-time polymorphism) là nhiều method cùng tên khác chữ ký. Override (runtime polymorphism) là lớp con cung cấp bản cài đặt mới cho method kế thừa với cùng chữ ký.",
+    "why": [
+      "",
+      "Hai khái niệm bị đảo ngược.",
+      "Overload được phân giải tại compile-time theo kiểu tham số.",
+      "Override giữ nguyên chữ ký; đổi tham số mới là overload."
+    ]
+  },
+  {
+    "id": "M2-011",
+    "m": "M2",
+    "tag": "Override/Overload",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Trong C#, đoạn code sau in ra chuỗi nào?",
+    "code": "class A { public virtual string F() => \"A\"; }\nclass B : A { public override string F() => \"B\"; }\nclass C : A { public new string F() => \"C\"; }\n\nA x = new B();\nA y = new C();\nConsole.WriteLine(x.F() + y.F());",
+    "lang": "csharp",
+    "opts": [
+      "BC",
+      "BA",
+      "AA",
+      "AC"
+    ],
+    "a": 1,
+    "exp": "x: A x = new B() với virtual/override nên dispatch động gọi B.F() → \"B\". y: C dùng new (hiding) nên với biến kiểu A vẫn gọi A.F() → \"A\". Kết quả \"BA\".",
+    "why": [
+      "Method F của C dùng new (che giấu), biến y kiểu A nên không gọi bản của C.",
+      "",
+      "x trỏ tới object B có override nên gọi F của B.",
+      "Kết quả đảo ngược: x gọi bản B, y gọi bản A."
+    ]
+  },
+  {
+    "id": "M2-012",
+    "m": "M2",
+    "tag": "Override/Overload",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Đoạn Java sau in ra gì?",
+    "code": "static void p(Object o) { System.out.println(\"Object\"); }\nstatic void p(String s) { System.out.println(\"String\"); }\n\npublic static void main(String[] args) {\n    Object o = \"hi\";\n    p(o);\n    p(\"hi\");\n}",
+    "lang": "java",
+    "opts": [
+      "String rồi String",
+      "Object rồi Object",
+      "String rồi Object",
+      "Object rồi String"
+    ],
+    "a": 3,
+    "exp": "Overload resolution dựa vào kiểu tĩnh (compile-time). Biến o khai báo Object nên gọi p(Object) dù giá trị là String; literal \"hi\" khớp p(String) hơn.",
+    "why": [
+      "Overload chọn theo kiểu khai báo: o có kiểu Object nên gọi p(Object).",
+      "Literal \"hi\" có kiểu String nên chọn p(String) cụ thể hơn.",
+      "Thứ tự bị đảo: lần đầu là biến kiểu Object, lần hai là literal String.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-013",
+    "m": "M2",
+    "tag": "Override/Overload",
+    "d": "H",
+    "sub": "OOP",
+    "q": "Trong Java, field không có tính đa hình. Đoạn code sau in ra gì?",
+    "code": "class P {\n    String n = \"P\";\n    String get() { return n; }\n}\nclass Q extends P {\n    String n = \"Q\";\n}\n// main:\nP p = new Q();\nSystem.out.println(p.n + p.get());",
+    "lang": "java",
+    "opts": [
+      "QQ",
+      "PP",
+      "PQ",
+      "QP"
+    ],
+    "a": 1,
+    "exp": "Field được phân giải tĩnh theo kiểu khai báo. p có kiểu P nên p.n là \"P\". get() không bị override nên chạy mã của P, đọc P.n = \"P\". Kết quả \"PP\".",
+    "why": [
+      "Field n được truy cập theo kiểu khai báo P; get() là code của P dùng n của P.",
+      "",
+      "get() nằm trong P nên cũng đọc P.n, không phải Q.n.",
+      "p.n theo kiểu khai báo P (không phải Q), nên không thể là \"Q\" ở vị trí đầu."
+    ]
+  },
+  {
+    "id": "M2-014",
+    "m": "M2",
+    "tag": "Override/Overload",
+    "d": "M",
+    "sub": "OOP",
+    "q": "JavaScript không hỗ trợ overload theo số tham số như Java. Đoạn code sau in ra gì?",
+    "code": "function add(a) { return 'one'; }\nfunction add(a, b) { return 'two'; }\nconsole.log(add(1));",
+    "lang": "js",
+    "opts": [
+      "one",
+      "undefined",
+      "Lỗi SyntaxError do trùng tên hàm",
+      "two"
+    ],
+    "a": 3,
+    "exp": "Hai function declaration cùng tên: bản khai báo sau thay thế bản trước (hoisting). Số tham số truyền vào không ảnh hưởng nên add(1) chạy bản trả về \"two\".",
+    "why": [
+      "Khai báo function sau ghi đè khai báo trước, nên lời gọi dùng bản add(a, b).",
+      "Cả hai hàm đều trả về chuỗi, không có đường nào trả về undefined.",
+      "JS cho phép khai báo trùng tên function; không báo lỗi.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-015",
+    "m": "M2",
+    "tag": "Static/Constructor",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Thành viên static của một class có đặc điểm nào sau đây?",
+    "opts": [
+      "Thuộc về chính class và được chia sẻ cho mọi instance",
+      "Mỗi instance giữ một bản sao riêng của giá trị static",
+      "Chỉ truy cập được sau khi tạo ít nhất một object",
+      "Không thể được đọc bên trong method của instance"
+    ],
+    "a": 0,
+    "exp": "Static member gắn với class chứ không gắn với object, chỉ có một bản dùng chung. Có thể truy cập qua tên class mà không cần khởi tạo.",
+    "why": [
+      "",
+      "Đó là instance field; static chỉ có một bản duy nhất.",
+      "Static truy cập trực tiếp qua tên class, không cần object.",
+      "Instance method hoàn toàn được đọc static member."
+    ]
+  },
+  {
+    "id": "M2-016",
+    "m": "M2",
+    "tag": "Static/Constructor",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Đoạn C# sau in ra gì?",
+    "code": "class Counter {\n    public static int n = 0;\n    public int id;\n    public Counter() { n++; id = n; }\n}\n\nvar a = new Counter();\nvar b = new Counter();\nvar c = new Counter();\nConsole.WriteLine(a.id + \",\" + Counter.n);",
+    "lang": "csharp",
+    "opts": [
+      "1,3",
+      "3,3",
+      "0,3",
+      "1,1"
+    ],
+    "a": 0,
+    "exp": "n là static dùng chung: sau 3 lần tạo n = 3. a.id được gán lúc n = 1 nên id = 1. In ra \"1,3\".",
+    "why": [
+      "",
+      "Mỗi object gán id = n ngay lúc tạo; a được tạo đầu tiên nên id = 1.",
+      "n++ chạy trước khi gán id nên id không thể là 0.",
+      "n là static, tăng chung qua cả ba lần tạo nên cuối cùng bằng 3."
+    ]
+  },
+  {
+    "id": "M2-017",
+    "m": "M2",
+    "tag": "Static/Constructor",
+    "d": "H",
+    "sub": "OOP",
+    "q": "Đoạn Java sau in ra gì? (field x = 5 chỉ được khởi tạo SAU khi constructor của lớp cha chạy xong)",
+    "code": "class P {\n    P() { show(); }\n    void show() { System.out.print(\"P\"); }\n}\nclass C extends P {\n    int x = 5;\n    C() { super(); show(); }\n    void show() { System.out.print(x); }\n}\n// main:\nnew C();",
+    "lang": "java",
+    "opts": [
+      "55",
+      "P5",
+      "05",
+      "Lỗi biên dịch vì gọi method overridable trong constructor"
+    ],
+    "a": 2,
+    "exp": "new C() chạy constructor P trước; lúc đó x của C chưa khởi tạo (mặc định 0) nhưng show() đã dispatch về C.show() nên in 0. Sau đó field initializer chạy x = 5 và show() thứ hai in 5.",
+    "why": [
+      "Lần gọi show() trong constructor của P xảy ra khi x chưa được gán, nên là 0.",
+      "show() bị override nên bản của P không bao giờ được gọi.",
+      "",
+      "Java cho phép; chỉ là cách làm dễ gây lỗi (code smell)."
+    ]
+  },
+  {
+    "id": "M2-018",
+    "m": "M2",
+    "tag": "Access Modifier",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Trong Java, một thành viên khai báo không có access modifier (default) có phạm vi truy cập nào?",
+    "opts": [
+      "Mọi class ở bất kỳ package nào, kể cả khi không kế thừa",
+      "Chỉ các class nằm trong cùng package với class khai báo nó",
+      "Chỉ chính class khai báo nó, các class khác không được truy cập",
+      "Class cùng package và mọi lớp con ở package khác"
+    ],
+    "a": 1,
+    "exp": "Mức mặc định của Java là package-private: chỉ nhìn thấy trong cùng package. Lớp con ở package khác không truy cập được nếu member chỉ là default.",
+    "why": [
+      "Đó là phạm vi của public.",
+      "",
+      "Đó là phạm vi của private.",
+      "Đó là phạm vi của protected, rộng hơn mức default."
+    ]
+  },
+  {
+    "id": "M2-019",
+    "m": "M2",
+    "tag": "Access Modifier",
+    "d": "H",
+    "sub": "OOP",
+    "q": "Trong C#, đoạn code sau cho kết quả nào?",
+    "code": "class A {\n    protected int v = 1;\n}\nclass B : A {\n    void T(A a) {\n        Console.Write(a.v);\n    }\n}",
+    "lang": "csharp",
+    "opts": [
+      "In ra 1 vì B kế thừa A nên truy cập được mọi member protected của A qua mọi biến",
+      "Biên dịch được nhưng trình biên dịch phát cảnh báo Warning về truy cập protected",
+      "Lỗi biên dịch: protected chỉ truy cập được qua biến kiểu B hoặc lớp dẫn xuất của B",
+      "In ra 0 vì field v chưa được khởi tạo trong phạm vi của lớp dẫn xuất B"
+    ],
+    "a": 2,
+    "exp": "Trong C#, lớp con chỉ được truy cập member protected thông qua instance có kiểu chính nó (hoặc dẫn xuất). Truy cập qua tham số kiểu A là lỗi CS1540.",
+    "why": [
+      "Truy cập protected qua tham chiếu kiểu lớp cha A bị cấm.",
+      "Đây là lỗi biên dịch (CS1540), không phải cảnh báo.",
+      "",
+      "Code không biên dịch nên không có output."
+    ]
+  },
+  {
+    "id": "M2-020",
+    "m": "M2",
+    "tag": "SOLID",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Nguyên tắc Single Responsibility (SRP) phát biểu điều gì?",
+    "opts": [
+      "Một class chỉ được có đúng một method public",
+      "Một class chỉ nên có một lý do để thay đổi",
+      "Một class chỉ được kế thừa từ đúng một class cha",
+      "Mỗi project chỉ nên chứa đúng một class"
+    ],
+    "a": 1,
+    "exp": "SRP: mỗi class chịu trách nhiệm một mảng duy nhất để thay đổi yêu cầu ở một mảng không kéo theo sửa các mảng khác. Ví dụ tách tính toán hoá đơn, lưu DB và in PDF thành các class riêng.",
+    "why": [
+      "SRP nói về lý do thay đổi, không giới hạn số method.",
+      "",
+      "Đó là giới hạn kế thừa đơn, không phải SRP.",
+      "SRP áp dụng ở mức class/module, không giới hạn số class."
+    ]
+  },
+  {
+    "id": "M2-021",
+    "m": "M2",
+    "tag": "SOLID",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Hàm tính diện tích dùng chuỗi if/else kiểm tra kiểu Circle, Rectangle. Mỗi lần thêm hình mới (Triangle) lại phải sửa hàm này. Nguyên tắc nào bị vi phạm và cách sửa phù hợp?",
+    "opts": [
+      "Single Responsibility: tách hàm thành nhiều hàm nhỏ hơn nhưng mỗi hàm vẫn dùng if/else",
+      "Interface Segregation: tách interface Shape thành nhiều interface rất nhỏ cho từng hình",
+      "Liskov Substitution: bắt Triangle kế thừa Rectangle để tái sử dụng công thức tính diện tích",
+      "Open/Closed: tạo abstract Shape có Area(), mỗi hình tự cài đặt, hàm chỉ gọi shape.Area()"
+    ],
+    "a": 3,
+    "exp": "OCP: mở cho mở rộng, đóng cho sửa đổi. Dùng đa hình (abstract class/interface) để thêm hình mới bằng class mới mà không sửa hàm tính diện tích cũ.",
+    "why": [
+      "Chia nhỏ hàm không loại bỏ việc phải sửa mã khi thêm kiểu mới.",
+      "ISP liên quan interface quá to, không phải chuỗi if/else theo kiểu.",
+      "Kế thừa sai quan hệ is-a còn vi phạm LSP, không giải quyết OCP.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-022",
+    "m": "M2",
+    "tag": "SOLID",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Square kế thừa Rectangle và setWidth cũng đặt luôn height. Test: Rectangle r = new Square(); r.setWidth(5); r.setHeight(4); assert r.area() == 20 thất bại (kết quả 16). Nguyên tắc bị vi phạm là gì?",
+    "opts": [
+      "Dependency Inversion: Square (cấp cao) phụ thuộc trực tiếp vào Rectangle (cấp thấp)",
+      "Liskov Substitution: lớp con không thay thế được lớp cha mà không làm sai hành vi",
+      "Single Responsibility: class Rectangle đang gánh nhiều hơn một trách nhiệm cùng lúc",
+      "Open/Closed: phải sửa trực tiếp mã nguồn Rectangle để có thể hỗ trợ thêm Square"
+    ],
+    "a": 1,
+    "exp": "LSP: object lớp con phải dùng thay lớp cha được mà chương trình vẫn đúng. Square ràng buộc width = height nên phá hợp đồng của Rectangle (width và height độc lập).",
+    "why": [
+      "DIP bàn về hướng phụ thuộc giữa các module, không phải hành vi của lớp con.",
+      "",
+      "Lỗi nằm ở hợp đồng hành vi bị phá vỡ, không phải số trách nhiệm.",
+      "Vấn đề không phải việc phải sửa Rectangle mà là hợp đồng hành vi bị phá vỡ khi thay thế, đó là LSP."
+    ]
+  },
+  {
+    "id": "M2-023",
+    "m": "M2",
+    "tag": "SOLID",
+    "d": "M",
+    "sub": "OOP",
+    "q": "interface IWorker có Work() và Eat(). Class Robot implement IWorker và phải viết Eat() ném NotImplementedException. Nguyên tắc nào bị vi phạm và cách khắc phục?",
+    "opts": [
+      "Open/Closed: đổi Eat() thành static method để Robot không phải cài đặt lại từng lần nữa",
+      "Interface Segregation: tách thành IWorkable và IFeedable, Robot chỉ implement IWorkable",
+      "Liskov: cho Robot kế thừa lớp Human để dùng lại nguyên Eat() có sẵn của Human đó",
+      "Single Responsibility: gộp Work() và Eat() vào cùng một method duy nhất để gọn hơn"
+    ],
+    "a": 1,
+    "exp": "ISP: không ép client phụ thuộc vào method nó không dùng. Chia interface thành các interface nhỏ theo vai trò để Robot chỉ implement phần cần thiết.",
+    "why": [
+      "Static không loại bỏ việc interface ép class phụ thuộc method không dùng.",
+      "",
+      "Robot không phải Human; kế thừa này sai quan hệ is-a.",
+      "Gộp lại làm interface càng phình to, đi ngược ISP."
+    ]
+  },
+  {
+    "id": "M2-024",
+    "m": "M2",
+    "tag": "SOLID",
+    "d": "M",
+    "sub": "OOP",
+    "q": "OrderService khai báo private MySqlRepo repo = new MySqlRepo(); bên trong class. Cách sửa nào tuân thủ Dependency Inversion Principle?",
+    "opts": [
+      "Khai báo field kiểu IOrderRepository và nhận qua constructor (inject từ bên ngoài)",
+      "Đổi MySqlRepo thành static class để có thể gọi trực tiếp từ mọi nơi trong toàn bộ dự án",
+      "Đánh dấu MySqlRepo là sealed để không lớp nào khác có thể kế thừa hoặc thay thế nó",
+      "Đổi tên field repo thành một tên có ý nghĩa hơn và bọc truy cập qua một property"
+    ],
+    "a": 0,
+    "exp": "DIP: module cấp cao không phụ thuộc module cấp thấp, cả hai phụ thuộc abstraction. Inject IOrderRepository qua constructor giúp thay MySQL bằng SQL Server hoặc mock khi test mà không sửa OrderService.",
+    "why": [
+      "",
+      "Static làm phụ thuộc vào lớp cụ thể chặt hơn và khó mock.",
+      "sealed không liên quan tới việc phụ thuộc vào abstraction.",
+      "Đổi tên không thay đổi sự phụ thuộc vào lớp cụ thể."
+    ]
+  },
+  {
+    "id": "M2-025",
+    "m": "M2",
+    "tag": "SOLID",
+    "d": "H",
+    "sub": "OOP",
+    "q": "Class Base có Save(string name) chấp nhận mọi chuỗi. Class Child override Save và ném ArgumentException nếu name rỗng hoặc dài hơn 10 ký tự. Code client gọi Save(\"abcdefghijklmn\") qua tham chiếu Base bị lỗi. Phân tích nào đúng?",
+    "opts": [
+      "Vi phạm OCP vì Child đã sửa đổi trực tiếp mã nguồn của Base",
+      "Vi phạm LSP vì lớp con siết chặt precondition so với lớp cha",
+      "Vi phạm ISP vì Base có quá nhiều method không cần thiết",
+      "Không vi phạm vì override cho phép đổi hành vi tuỳ ý"
+    ],
+    "a": 1,
+    "exp": "Theo LSP lớp con không được tăng điều kiện tiền (precondition) hay giảm điều kiện hậu (postcondition). Child từ chối dữ liệu mà Base chấp nhận nên code dùng Base bị hỏng khi nhận Child.",
+    "why": [
+      "Child chỉ mở rộng bằng override, không sửa mã Base.",
+      "",
+      "Chỉ có một method Save; vấn đề là điều kiện đầu vào bị thu hẹp.",
+      "Override vẫn phải tôn trọng hợp đồng của lớp cha (precondition không được chặt hơn)."
+    ]
+  },
+  {
+    "id": "M2-026",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Đoạn Java sau triển khai Singleton lazy. Vấn đề chính khi chạy đa luồng là gì?",
+    "code": "public class Singleton {\n    private static Singleton inst;\n    private Singleton() {}\n    public static Singleton get() {\n        if (inst == null) {\n            inst = new Singleton();\n        }\n        return inst;\n    }\n}",
+    "lang": "java",
+    "opts": [
+      "Instance luôn được tạo sớm khi class load nên tốn bộ nhớ",
+      "Không biên dịch được vì thiếu từ khoá synchronized",
+      "Hai thread có thể cùng thấy inst == null và tạo ra hai instance",
+      "Constructor private khiến việc tạo instance luôn thất bại"
+    ],
+    "a": 2,
+    "exp": "Kiểm tra null rồi gán không atomic nên có race condition. Cách sửa: synchronized, double-checked locking với volatile, holder class hoặc Lazy<T> trong C#.",
+    "why": [
+      "Đó là eager initialization; code này chỉ tạo khi gọi get() lần đầu.",
+      "synchronized không bắt buộc về cú pháp; nó là cách sửa race condition.",
+      "",
+      "Constructor private vẫn gọi được từ bên trong chính class."
+    ]
+  },
+  {
+    "id": "M2-027",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Code gọi INotifier n = NotifierFactory.Create(\"sms\"); trong đó Create trả về SmsNotifier hoặc EmailNotifier tuỳ tham số. Lợi ích chính của Factory (Method) là gì?",
+    "opts": [
+      "Client chỉ phụ thuộc interface INotifier, việc chọn class cụ thể nằm ở một chỗ",
+      "Đảm bảo toàn hệ thống chỉ có đúng một object INotifier được tạo và dùng chung",
+      "Cho phép object tự thông báo tới các đối tượng đã đăng ký mỗi khi trạng thái đổi",
+      "Gói thêm tính năng cho object lúc chạy bằng cách bọc nhiều lớp quanh object gốc"
+    ],
+    "a": 0,
+    "exp": "Factory đóng gói logic khởi tạo, giúp thêm loại notifier mới mà client (chỉ biết INotifier) không đổi, đúng tinh thần OCP và DIP.",
+    "why": [
+      "",
+      "Đó là mục tiêu của Singleton, không phải Factory.",
+      "Đó là Observer, không phải Factory.",
+      "Đó là Decorator, không phải Factory."
+    ]
+  },
+  {
+    "id": "M2-028",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "H",
+    "sub": "OOP",
+    "q": "Khác biệt đúng giữa Factory Method và Abstract Factory là gì?",
+    "opts": [
+      "Factory Method tạo cả một họ sản phẩm liên quan; Abstract Factory chỉ tạo một object duy nhất",
+      "Abstract Factory bắt buộc phải cài đặt bằng Singleton; còn Factory Method thì không cần",
+      "Abstract Factory tạo một họ object liên quan; Factory Method chỉ tạo một loại sản phẩm",
+      "Factory Method chỉ dùng được trong C#, còn Abstract Factory chỉ dùng được trong Java"
+    ],
+    "a": 2,
+    "exp": "Factory Method: một method (thường ở lớp con) tạo một sản phẩm. Abstract Factory: interface tạo nhiều sản phẩm đi cùng nhau, ví dụ bộ widget Windows (Button, Checkbox) hoặc bộ macOS.",
+    "why": [
+      "Hai vai trò bị đảo ngược.",
+      "Không có ràng buộc này giữa hai pattern.",
+      "",
+      "Cả hai là pattern độc lập ngôn ngữ."
+    ]
+  },
+  {
+    "id": "M2-029",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Lớp Customer có constructor 9 tham số, phần lớn là tuỳ chọn, dễ truyền nhầm thứ tự. Pattern nào giúp tạo object rõ ràng hơn?",
+    "opts": [
+      "Singleton: chỉ cho phép một Customer duy nhất",
+      "Adapter: chuyển giao diện Customer sang giao diện khác",
+      "Builder: gán từng thuộc tính theo tên rồi gọi Build()",
+      "Observer: để Customer thông báo cho các lớp khác"
+    ],
+    "a": 2,
+    "exp": "Builder tách quá trình dựng object phức tạp thành các bước có tên (fluent API), tránh telescoping constructor và cho phép tham số tuỳ chọn.",
+    "why": [
+      "Singleton không giải quyết vấn đề nhiều tham số.",
+      "Adapter dùng để tương thích giao diện, không phải để dựng object.",
+      "",
+      "Observer xử lý thông báo sự kiện, không liên quan khởi tạo."
+    ]
+  },
+  {
+    "id": "M2-030",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Đoạn JavaScript sau mô phỏng pattern Observer. Kết quả in ra là gì?",
+    "code": "const subs = [];\nconst on = f => subs.push(f);\nconst emit = v => subs.forEach(f => f(v));\n\non(v => console.log('A' + v));\non(v => console.log('B' + v));\nemit(1);",
+    "lang": "js",
+    "opts": [
+      "B1 rồi A1 (ngược thứ tự đăng ký)",
+      "Chỉ in A1 vì chỉ subscriber đầu nhận được",
+      "Không in gì vì cần gọi on() sau emit()",
+      "A1 rồi B1 (theo thứ tự đăng ký)"
+    ],
+    "a": 3,
+    "exp": "Observer: subject giữ danh sách subscriber và gọi tất cả khi có sự kiện. forEach chạy theo thứ tự đăng ký nên in A1 rồi B1.",
+    "why": [
+      "forEach duyệt theo thứ tự thêm vào mảng, A đăng ký trước.",
+      "emit gọi tất cả subscriber trong mảng.",
+      "Subscriber đã đăng ký trước khi emit nên đều được gọi.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-031",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Hệ thống tính phí vận chuyển có các cách tính Standard, Express, Free và có thể đổi cách tính ngay lúc chạy. Pattern nào phù hợp nhất?",
+    "opts": [
+      "Singleton: chỉ giữ một bảng giá duy nhất cho toàn bộ hệ thống",
+      "Adapter: bọc API vận chuyển bên ngoài thành giao diện mới dùng chung",
+      "Builder: dựng từng phần của đơn hàng qua nhiều bước nối tiếp",
+      "Strategy: đóng gói từng thuật toán sau interface chung và hoán đổi được"
+    ],
+    "a": 3,
+    "exp": "Strategy định nghĩa họ thuật toán có thể thay thế cho nhau thông qua interface, thay cho chuỗi if/else theo loại.",
+    "why": [
+      "Singleton không cho phép hoán đổi thuật toán.",
+      "Adapter xử lý tương thích giao diện, không chọn thuật toán.",
+      "Builder tập trung vào việc tạo object phức tạp.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-032",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Cần thêm nén và mã hoá cho một Stream, có thể kết hợp tuỳ ý (chỉ nén, chỉ mã hoá, cả hai) mà không tạo class cho từng tổ hợp. Pattern phù hợp nhất là gì?",
+    "opts": [
+      "Decorator: bọc stream trong các lớp bổ sung chức năng cùng interface",
+      "Factory Method: tạo sẵn một class con riêng cho mỗi tổ hợp nén và mã hoá",
+      "Singleton: dùng một stream duy nhất để đảm nhận mọi chức năng cùng lúc",
+      "Observer: để stream thông báo cho bộ nén mỗi khi có dữ liệu mới ghi vào"
+    ],
+    "a": 0,
+    "exp": "Decorator bọc object gốc bằng các wrapper có cùng interface (ví dụ GZipStream bọc CryptoStream bọc FileStream), cho phép xếp chồng chức năng lúc chạy thay vì kế thừa.",
+    "why": [
+      "",
+      "Cách này gây bùng nổ số class, đúng vấn đề cần tránh.",
+      "Singleton không cho phép kết hợp chức năng linh hoạt.",
+      "Observer không bọc thêm hành vi vào đối tượng gốc."
+    ]
+  },
+  {
+    "id": "M2-033",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Hệ thống của bạn cần dùng một thư viện thanh toán bên thứ ba có giao diện khác với IPaymentGateway mà code hiện tại đang dùng. Pattern nào giải quyết?",
+    "opts": [
+      "Prototype: sao chép object thanh toán có sẵn rồi chỉnh sửa lại các thuộc tính",
+      "Iterator: duyệt lần lượt từng giao dịch trong tập dữ liệu của thư viện",
+      "Memento: lưu lại trạng thái cũ của giao dịch để có thể khôi phục về sau",
+      "Adapter: viết lớp trung gian chuyển giao diện thư viện sang IPaymentGateway"
+    ],
+    "a": 3,
+    "exp": "Adapter bọc đối tượng có giao diện không tương thích và chuyển đổi lời gọi sang giao diện mà client mong đợi, không phải sửa thư viện gốc.",
+    "why": [
+      "Prototype dùng để nhân bản object, không chuyển đổi giao diện.",
+      "Iterator giải quyết duyệt tập hợp, không giải quyết sai khác giao diện.",
+      "Memento phục vụ undo/restore trạng thái.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-034",
+    "m": "M2",
+    "tag": "Design Pattern",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Phát biểu nào về Repository pattern là ĐÚNG?",
+    "opts": [
+      "Bắt buộc mỗi repository phải chứa toàn bộ logic nghiệp vụ và quy tắc kiểm tra của ứng dụng",
+      "Chỉ áp dụng được khi cơ sở dữ liệu là NoSQL dạng document, không dùng được với SQL hay ORM",
+      "Thay thế hoàn toàn nhu cầu viết unit test vì dữ liệu luôn được truy cập đúng cách",
+      "Cung cấp giao diện giống collection để truy cập dữ liệu, che giấu SQL/ORM khỏi tầng nghiệp vụ"
+    ],
+    "a": 3,
+    "exp": "Repository trung gian giữa domain và data mapping, thường expose Add/GetById/Find. Nhờ interface này, tầng nghiệp vụ độc lập với công nghệ lưu trữ và dễ mock.",
+    "why": [
+      "Logic nghiệp vụ thuộc tầng domain/service, không thuộc repository.",
+      "Repository dùng với mọi nguồn dữ liệu, kể cả SQL.",
+      "Repository giúp dễ mock khi test, chứ không thay thế việc test.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-035",
+    "m": "M2",
+    "tag": "Kiến trúc",
+    "d": "E",
+    "sub": "OOP",
+    "q": "Trong mô hình MVC của một ứng dụng web, thành phần nào nhận request từ người dùng, gọi Model xử lý và chọn View để trả về?",
+    "opts": [
+      "Controller",
+      "Model",
+      "View",
+      "Repository"
+    ],
+    "a": 0,
+    "exp": "Controller là điểm vào: nhận input, gọi Model (hoặc service) và trả về View phù hợp. Cách chia này tách biệt giao diện, dữ liệu và điều khiển.",
+    "why": [
+      "",
+      "Model quản lý dữ liệu và luật nghiệp vụ, không điều phối request.",
+      "View chỉ hiển thị dữ liệu mà Controller cung cấp.",
+      "Repository là tầng truy cập dữ liệu, không phải thành phần cốt lõi của MVC."
+    ]
+  },
+  {
+    "id": "M2-036",
+    "m": "M2",
+    "tag": "Kiến trúc",
+    "d": "M",
+    "sub": "OOP",
+    "q": "So với MVC, điểm đặc trưng của MVVM là gì?",
+    "opts": [
+      "ViewModel expose state và command; View data-binding vào ViewModel, ViewModel không tham chiếu View",
+      "Controller tạo trực tiếp View và gọi các method hiển thị của View để cập nhật giao diện khi dữ liệu đổi",
+      "Model chứa luôn mã giao diện và xử lý sự kiện nhấp chuột của người dùng trên màn hình ứng dụng",
+      "Không có View; ứng dụng chỉ trả về JSON cho client và client tự quyết định cách hiển thị dữ liệu"
+    ],
+    "a": 0,
+    "exp": "MVVM dùng two-way/one-way data binding: View theo dõi thuộc tính của ViewModel. ViewModel không biết View nên dễ unit test (WPF, Angular, Vue).",
+    "why": [
+      "",
+      "Đó là mô hình MVC/MVP truyền thống, không phải MVVM.",
+      "MVVM không đặt UI logic vào Model.",
+      "MVVM vẫn có View, dùng binding để đồng bộ với ViewModel."
+    ]
+  },
+  {
+    "id": "M2-037",
+    "m": "M2",
+    "tag": "Kiến trúc",
+    "d": "M",
+    "sub": "OOP",
+    "q": "Trong ASP.NET Core, đăng ký services.AddScoped<IOrderService, OrderService>() có nghĩa là gì?",
+    "opts": [
+      "Một instance duy nhất được dùng cho toàn bộ vòng đời ứng dụng",
+      "Một instance được tạo mỗi HTTP request và dùng chung trong request đó",
+      "Một instance mới được tạo mỗi lần được inject vào một class",
+      "Instance được tạo lúc build và nhúng cứng vào file DLL của project"
+    ],
+    "a": 1,
+    "exp": "Lifetime của DI container: Transient (mỗi lần yêu cầu), Scoped (mỗi request/scope), Singleton (một cho cả ứng dụng). Scoped phù hợp với service dùng DbContext.",
+    "why": [
+      "Đó là Singleton lifetime.",
+      "",
+      "Đó là Transient lifetime.",
+      "Instance được tạo lúc chạy bởi DI container, không nhúng sẵn trong DLL."
+    ]
+  },
+  {
+    "id": "M2-038",
+    "m": "M2",
+    "tag": "Kiến trúc",
+    "d": "H",
+    "sub": "OOP",
+    "q": "Trong kiến trúc microservices với nguyên tắc mỗi service có database riêng, khi cần dữ liệu từ hai service khác nhau để hiển thị một màn hình, cách tiếp cận nào được khuyến nghị?",
+    "opts": [
+      "Gọi API từng service (hoặc API Gateway/BFF tổng hợp, hay đồng bộ qua event) thay vì JOIN giữa các database",
+      "Cho mọi service dùng chung một schema trong cùng một database để dễ JOIN và đảm bảo nhất quán tức thì",
+      "Mở kết nối trực tiếp từ service này tới database của service kia để đọc dữ liệu rồi tự ghép kết quả",
+      "Gộp tất cả service lại thành một ứng dụng nguyên khối duy nhất ngay lập tức, dùng chung một database"
+    ],
+    "a": 0,
+    "exp": "Mỗi service sở hữu dữ liệu của mình và chỉ lộ ra qua API hay event. Dữ liệu tổng hợp lấy bằng API composition/BFF hoặc replicate dữ liệu cần thiết qua event, chấp nhận eventual consistency.",
+    "why": [
+      "",
+      "Chia sẻ schema tạo coupling chặt, đi ngược ưu điểm của microservices.",
+      "Truy cập thẳng database service khác phá vỡ tính đóng gói của service.",
+      "Đây là quay về monolith, không phải cách xử lý trong kiến trúc microservices."
+    ]
+  },
+  {
+    "id": "M2-039",
+    "m": "M2",
+    "tag": "Big-O",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Độ phức tạp thời gian của đoạn code sau theo n là gì?",
+    "code": "let c = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = 0; j < n; j++) {\n    c++;\n  }\n}",
+    "lang": "js",
+    "opts": [
+      "O(n)",
+      "O(n²)",
+      "O(n log n)",
+      "O(2ⁿ)"
+    ],
+    "a": 1,
+    "exp": "Vòng ngoài lặp n lần, mỗi lần vòng trong lặp n lần nên tổng n² phép đếm: O(n²).",
+    "why": [
+      "Vòng trong chạy n lần cho mỗi lần của vòng ngoài nên là n × n.",
+      "",
+      "Không có phép chia đôi hay chia nhỏ nào ở đây.",
+      "Hai vòng lặp lồng nhau chỉ cho đa thức bậc 2, không phải hàm mũ."
+    ]
+  },
+  {
+    "id": "M2-040",
+    "m": "M2",
+    "tag": "Big-O",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Độ phức tạp thời gian của vòng lặp sau theo n là gì?",
+    "code": "let steps = 0;\nfor (let i = n; i > 1; i = Math.floor(i / 2)) {\n  steps++;\n}",
+    "lang": "js",
+    "opts": [
+      "O(n)",
+      "O(n²)",
+      "O(log n)",
+      "O(1)"
+    ],
+    "a": 2,
+    "exp": "Mỗi vòng i giảm một nửa nên sau khoảng log₂(n) bước thì i ≤ 1. Độ phức tạp O(log n).",
+    "why": [
+      "Biến i giảm một nửa mỗi bước chứ không giảm từng đơn vị.",
+      "Chỉ có một vòng lặp đơn, không lồng nhau.",
+      "",
+      "Số bước phụ thuộc vào n (khoảng log₂ n bước), không cố định."
+    ]
+  },
+  {
+    "id": "M2-041",
+    "m": "M2",
+    "tag": "Big-O",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Với n lớn, độ phức tạp của đoạn code sau là gì (vòng trong có hằng số 1000)?",
+    "code": "let sum = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = 0; j < 1000; j++) {\n    sum += i * j;\n  }\n}",
+    "lang": "js",
+    "opts": [
+      "O(n)",
+      "O(n²)",
+      "O(1000)",
+      "O(n log n)"
+    ],
+    "a": 0,
+    "exp": "Tổng số phép tính là n × 1000. Hằng số bị lược bỏ trong Big-O nên là O(n).",
+    "why": [
+      "",
+      "Vòng trong chạy cố định 1000 lần, không phụ thuộc n.",
+      "Vòng ngoài vẫn phụ thuộc n nên tổng là 1000 × n.",
+      "Không có thao tác chia đôi hay sắp xếp trong code này."
+    ]
+  },
+  {
+    "id": "M2-042",
+    "m": "M2",
+    "tag": "Big-O",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Hàm sắp xếp sau chia mảng làm đôi, gọi đệ quy hai nửa rồi gộp bằng merge (tốn O(n)). Độ phức tạp thời gian là gì?",
+    "code": "function sort(a) {\n  if (a.length <= 1) return a;\n  const m = a.length >> 1;\n  const l = sort(a.slice(0, m));\n  const r = sort(a.slice(m));\n  return merge(l, r); // O(n)\n}",
+    "lang": "js",
+    "opts": [
+      "O(n²)",
+      "O(n)",
+      "O(n log n)",
+      "O(log n)"
+    ],
+    "a": 2,
+    "exp": "T(n) = 2T(n/2) + O(n): cây đệ quy có log₂ n tầng, mỗi tầng tổng chi phí O(n) nên T(n) = O(n log n).",
+    "why": [
+      "Quan hệ T(n) = 2T(n/2) + O(n) cho kết quả n log n, không phải n².",
+      "Có log n tầng đệ quy, mỗi tầng tốn O(n) cho merge.",
+      "",
+      "Phải duyệt mọi phần tử để merge nên không thể chỉ log n."
+    ]
+  },
+  {
+    "id": "M2-043",
+    "m": "M2",
+    "tag": "Big-O",
+    "d": "H",
+    "sub": "DSA",
+    "q": "Độ phức tạp thời gian của đoạn code sau là gì (vòng trong bước nhảy j += i + 1)?",
+    "code": "let c = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = i; j < n; j += i + 1) {\n    c++;\n  }\n}",
+    "lang": "js",
+    "opts": [
+      "O(n²)",
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "a": 1,
+    "exp": "Với mỗi i vòng trong chạy khoảng n/(i+1) lần. Tổng n(1 + 1/2 + 1/3 + ... + 1/n) = n·H(n) ≈ n ln n nên O(n log n).",
+    "why": [
+      "Với i lớn vòng trong chỉ chạy rất ít lần; tổng là chuỗi điều hoà.",
+      "",
+      "Tổng n/(i+1) với i = 0..n−1 là n·(1 + 1/2 + ... + 1/n) ≈ n ln n, lớn hơn n.",
+      "Vòng ngoài đã chạy n lần nên không thể nhỏ hơn O(n)."
+    ]
+  },
+  {
+    "id": "M2-044",
+    "m": "M2",
+    "tag": "Big-O",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Thứ tự nào sắp xếp các độ phức tạp từ nhanh nhất đến chậm nhất (khi n lớn)?",
+    "opts": [
+      "O(1) < O(log n) < O(n) < O(n log n) < O(n²)",
+      "O(1) < O(n) < O(log n) < O(n log n) < O(n²)",
+      "O(log n) < O(1) < O(n) < O(n²) < O(n log n)",
+      "O(1) < O(log n) < O(n log n) < O(n) < O(n²)"
+    ],
+    "a": 0,
+    "exp": "Thứ tự tăng dần phổ biến: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ), O(n!).",
+    "why": [
+      "",
+      "O(log n) tăng chậm hơn O(n) nên phải đứng trước O(n).",
+      "O(1) là hằng số nên nhỏ nhất, và O(n log n) < O(n²).",
+      "O(n) tăng chậm hơn O(n log n) nên đứng trước."
+    ]
+  },
+  {
+    "id": "M2-045",
+    "m": "M2",
+    "tag": "Cấu trúc dữ liệu",
+    "d": "E",
+    "sub": "DSA",
+    "q": "So sánh truy cập phần tử ở vị trí thứ k (theo chỉ số) giữa mảng và singly linked list. Phát biểu nào đúng?",
+    "opts": [
+      "Mảng: O(n) vì phải dịch chuyển; Linked list: O(1) nhờ giữ con trỏ trực tiếp tới mọi node",
+      "Mảng: O(1) nhờ truy cập ngẫu nhiên; Linked list: O(k) vì phải duyệt từ đầu",
+      "Cả hai đều O(1) vì chỉ cần biết chỉ số k là truy cập được ngay phần tử đó",
+      "Cả hai đều O(log n) nhờ có thể chia đôi dãy để tìm ra phần tử thứ k"
+    ],
+    "a": 1,
+    "exp": "Mảng lưu liên tục nên địa chỉ phần tử k = base + k × size, truy cập O(1). Linked list phải đi qua k node bằng con trỏ next nên O(k).",
+    "why": [
+      "Linked list không có truy cập ngẫu nhiên; phải duyệt từng node.",
+      "",
+      "Chỉ mảng (bộ nhớ liên tục) tính được địa chỉ trực tiếp.",
+      "Chia đôi cần dữ liệu có thứ tự và truy cập ngẫu nhiên, linked list không hỗ trợ."
+    ]
+  },
+  {
+    "id": "M2-046",
+    "m": "M2",
+    "tag": "Cấu trúc dữ liệu",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Thao tác nào sau đây của singly linked list nhanh hơn rõ rệt so với mảng (array) động?",
+    "opts": [
+      "Truy cập phần tử bất kỳ theo chỉ số: O(1) so với O(n)",
+      "Tìm kiếm tuần tự một giá trị cụ thể: O(1) so với O(n)",
+      "Duyệt toàn bộ các phần tử của danh sách: O(1) so với O(n)",
+      "Chèn một phần tử vào đầu danh sách: O(1) so với O(n)"
+    ],
+    "a": 3,
+    "exp": "Chèn vào đầu linked list chỉ cần đổi con trỏ head: O(1). Với mảng phải dịch chuyển mọi phần tử sang phải: O(n).",
+    "why": [
+      "Truy cập theo chỉ số là điểm mạnh của mảng, không phải linked list.",
+      "Tìm tuần tự cả hai đều O(n).",
+      "Duyệt toàn bộ luôn là O(n) với cả hai.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-047",
+    "m": "M2",
+    "tag": "Cấu trúc dữ liệu",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Thực hiện lần lượt trên một Stack rỗng: push(1), push(2), push(3), pop(), push(4), pop(), pop(). Giá trị trả về của lệnh pop() cuối cùng là bao nhiêu?",
+    "opts": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "a": 2,
+    "exp": "Stack sau 3 lần push: [1,2,3]. pop → 3 còn [1,2]. push(4) → [1,2,4]. pop → 4 còn [1,2]. pop → 2. Vậy pop cuối trả về 2 (LIFO).",
+    "why": [
+      "Phần tử 1 nằm đáy stack nên chưa bị lấy ra ở lệnh pop cuối.",
+      "3 đã bị pop ở lần pop đầu tiên.",
+      "",
+      "4 bị pop ở lần pop thứ hai."
+    ]
+  },
+  {
+    "id": "M2-048",
+    "m": "M2",
+    "tag": "Cấu trúc dữ liệu",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Bài toán sliding window maximum (tìm giá trị lớn nhất của mỗi cửa sổ k phần tử trượt qua mảng) với độ phức tạp O(n) thường dùng cấu trúc nào?",
+    "opts": [
+      "Deque lưu chỉ số theo thứ tự giá trị giảm dần",
+      "Stack lưu toàn bộ phần tử của cửa sổ hiện tại",
+      "Hash map đếm số lần xuất hiện của từng giá trị",
+      "Mảng phụ được sắp xếp lại ở mỗi cửa sổ"
+    ],
+    "a": 0,
+    "exp": "Monotonic deque: chỉ số ở đầu là max của cửa sổ; thêm phần tử mới từ cuối sau khi bỏ các phần tử nhỏ hơn, bỏ đầu nếu ra khỏi cửa sổ. Mỗi phần tử vào/ra deque tối đa một lần nên O(n).",
+    "why": [
+      "",
+      "Stack chỉ thao tác ở một đầu nên không loại được phần tử cũ ở đầu kia.",
+      "Hash map không tìm được max nhanh khi cửa sổ trượt.",
+      "Sắp xếp mỗi cửa sổ làm tổng thành O(n·k log k)."
+    ]
+  },
+  {
+    "id": "M2-049",
+    "m": "M2",
+    "tag": "Cấu trúc dữ liệu",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Bài toán kiểm tra chuỗi dấu ngoặc \"({[]})\" có cân bằng hay không thường dùng cấu trúc dữ liệu nào?",
+    "opts": [
+      "Queue",
+      "Stack",
+      "Hash table",
+      "Binary heap"
+    ],
+    "a": 1,
+    "exp": "Gặp ngoặc mở thì push, gặp ngoặc đóng thì pop và so khớp. Dấu mở gần nhất phải được đóng trước nên cần LIFO.",
+    "why": [
+      "FIFO không phù hợp: dấu mở gần nhất phải khớp trước (LIFO).",
+      "",
+      "Hash table không giữ thứ tự lồng nhau của các dấu.",
+      "Heap dùng để lấy min/max, không dùng cho khớp ngoặc."
+    ]
+  },
+  {
+    "id": "M2-050",
+    "m": "M2",
+    "tag": "Cấu trúc dữ liệu",
+    "d": "H",
+    "sub": "DSA",
+    "q": "Cài đặt Queue bằng hai Stack (inStack để enqueue, outStack để dequeue; khi outStack rỗng thì đổ toàn bộ inStack sang). Chi phí amortized của dequeue là bao nhiêu?",
+    "opts": [
+      "O(n) cho mọi lần dequeue vì lúc nào cũng phải đổ lại toàn bộ phần tử sang stack kia",
+      "O(log n) vì mỗi lần đổ stack sẽ giảm một nửa số phần tử còn lại cần xử lý",
+      "O(1) amortized: mỗi phần tử được chuyển giữa hai stack tối đa một lần",
+      "O(n²) vì các phần tử phải được đổ qua lại hai chiều liên tục giữa hai stack"
+    ],
+    "a": 2,
+    "exp": "Một lần đổ tốn O(n) nhưng sau đó n lần dequeue tiếp theo đều O(1). Mỗi phần tử được push vào, đổ sang và pop khỏi stack nhiều nhất một lần nên trung bình O(1).",
+    "why": [
+      "Chỉ đổ khi outStack rỗng, chi phí được chia đều cho nhiều lần dequeue.",
+      "Việc đổ không chia đôi; mỗi phần tử chỉ được đổ một lần.",
+      "",
+      "Không đổ ngược lại; phần tử chỉ đi từ inStack sang outStack."
+    ]
+  },
+  {
+    "id": "M2-051",
+    "m": "M2",
+    "tag": "Cấu trúc dữ liệu",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Trong JavaScript, với mảng lớn arr, hai thao tác nào có độ phức tạp tương ứng?",
+    "opts": [
+      "pop() là O(1), shift() là O(n) vì phải dịch chỉ số các phần tử còn lại",
+      "Cả pop() và shift() đều O(1) vì mỗi lần chỉ xoá đúng một phần tử khỏi mảng",
+      "pop() là O(n) vì phải duyệt tới cuối mảng, còn shift() là O(1) vì lấy ngay phần tử đầu",
+      "Cả hai đều O(n) vì mỗi lần xoá đều phải sao chép lại toàn bộ mảng sang vùng mới"
+    ],
+    "a": 0,
+    "exp": "Xoá phần tử cuối (pop) không ảnh hưởng vị trí các phần tử khác: O(1). Xoá phần tử đầu (shift) kéo toàn bộ phần tử còn lại lên một vị trí nên O(n); dùng queue/deque nếu cần thao tác đầu nhiều.",
+    "why": [
+      "",
+      "shift() xoá đầu nên phải dịch các phần tử còn lại.",
+      "pop() xoá cuối, không cần dịch chuyển.",
+      "pop() chỉ giảm độ dài mảng nên là O(1)."
+    ]
+  },
+  {
+    "id": "M2-052",
+    "m": "M2",
+    "tag": "Cấu trúc dữ liệu",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Dynamic array (ArrayList, List<T>, vector) tăng gấp đôi dung lượng khi đầy. Chi phí amortized của một thao tác append là gì?",
+    "opts": [
+      "O(n) cho mọi lần append",
+      "O(log n) vì dung lượng tăng theo luỹ thừa của 2",
+      "O(1) amortized",
+      "O(n log n) cho toàn bộ n lần append"
+    ],
+    "a": 2,
+    "exp": "Sao chép xảy ra ở kích thước 1, 2, 4, ... nên tổng chi phí cho n lần append khoảng 2n. Chia đều ra mỗi lần append là O(1) amortized.",
+    "why": [
+      "Chỉ lần tăng dung lượng mới tốn O(n), hiếm khi xảy ra.",
+      "Tổng chi phí sao chép chia đều cho n lần append là hằng số.",
+      "",
+      "Tổng n lần append chỉ tốn O(n) (chuỗi 1+2+4+...)."
+    ]
+  },
+  {
+    "id": "M2-053",
+    "m": "M2",
+    "tag": "HashMap",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Hash table với hàm băm tốt và load factor hợp lý có độ phức tạp trung bình (average case) của thao tác tra cứu theo key là gì?",
+    "opts": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n log n)"
+    ],
+    "a": 2,
+    "exp": "Hàm băm ánh xạ key vào bucket gần như ngay lập tức; với phân bố đều mỗi bucket có rất ít phần tử nên trung bình O(1).",
+    "why": [
+      "Đó là độ phức tạp của cây cân bằng (TreeMap), không phải hash table.",
+      "O(n) là trường hợp xấu nhất khi mọi key đụng độ, không phải trung bình.",
+      "",
+      "Không có thao tác sắp xếp trong tra cứu hash."
+    ]
+  },
+  {
+    "id": "M2-054",
+    "m": "M2",
+    "tag": "HashMap",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Hash table dùng chaining (mỗi bucket là một linked list). Nếu tất cả key bị băm vào cùng một bucket, tra cứu tốn bao nhiêu?",
+    "opts": [
+      "O(n) trong trường hợp xấu nhất vì phải duyệt hết linked list",
+      "O(1) vì vẫn tính được ngay bucket chứa key rồi lấy phần tử đầu tiên",
+      "O(log n) vì mỗi bucket tự cân bằng như một cây",
+      "O(n²) vì mỗi lần duyệt phải so sánh mọi cặp key"
+    ],
+    "a": 0,
+    "exp": "Khi mọi key đụng độ, bảng băm suy biến thành một linked list dài n phần tử nên tra cứu O(n). Vì thế cần hàm băm phân bố đều.",
+    "why": [
+      "",
+      "Tìm được bucket nhưng vẫn phải duyệt cả danh sách trong bucket.",
+      "Linked list không tự cân bằng (một số cài đặt mới chuyển sang cây khi danh sách dài).",
+      "Chỉ cần duyệt một lần qua danh sách trong bucket."
+    ]
+  },
+  {
+    "id": "M2-055",
+    "m": "M2",
+    "tag": "HashMap",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Đoạn JavaScript sau in ra gì?",
+    "code": "const m = new Map();\nm.set('a', 1);\nm.set('b', 2);\nm.set('a', 3);\nconsole.log(m.size, m.get('a'));",
+    "lang": "js",
+    "opts": [
+      "3 3",
+      "2 1",
+      "3 1",
+      "2 3"
+    ],
+    "a": 3,
+    "exp": "Map giữ key duy nhất: set('a', 3) ghi đè giá trị cũ của 'a'. Còn lại hai key là 'a' và 'b' nên size = 2 và get('a') = 3.",
+    "why": [
+      "Key 'a' bị ghi đè nên size không tăng, size = 2.",
+      "set cùng key 'a' lần hai cập nhật giá trị thành 3.",
+      "Có 2 key khác nhau (a, b) và giá trị a là 3, không phải 1.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-056",
+    "m": "M2",
+    "tag": "HashMap",
+    "d": "H",
+    "sub": "DSA",
+    "q": "Đoạn Java sau in ra gì? (hashCode của List phụ thuộc nội dung)",
+    "code": "List<Integer> k = new ArrayList<>(List.of(1));\nMap<List<Integer>, String> m = new HashMap<>();\nm.put(k, \"v\");\nk.add(2);\nSystem.out.println(m.get(k));",
+    "lang": "java",
+    "opts": [
+      "v",
+      "Ném ConcurrentModificationException",
+      "Lỗi biên dịch vì List không thể làm key",
+      "null"
+    ],
+    "a": 3,
+    "exp": "Key bị thay đổi sau khi put làm hashCode đổi, nên get(k) tìm ở bucket khác và trả về null (entry cũ bị 'mất' trong map). Vì vậy key nên là immutable.",
+    "why": [
+      "Sau khi thêm 2 vào k, hashCode đổi nên HashMap tìm sai bucket.",
+      "Không duyệt map khi sửa nên không có exception này.",
+      "List làm key hoàn toàn hợp lệ về cú pháp.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-057",
+    "m": "M2",
+    "tag": "Tree/Graph",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Cho cây nhị phân: gốc 1; con trái của 1 là 2, con phải là 3; con trái của 2 là 4, con phải của 2 là 5; node 3 chỉ có con phải là 6. Kết quả duyệt preorder (Gốc-Trái-Phải) là gì?",
+    "opts": [
+      "4 2 5 1 3 6",
+      "4 5 2 6 3 1",
+      "1 2 4 5 3 6",
+      "1 2 3 4 5 6"
+    ],
+    "a": 2,
+    "exp": "Preorder: thăm gốc 1, rồi cây con trái (2, 4, 5), rồi cây con phải (3, 6): 1 2 4 5 3 6.",
+    "why": [
+      "Đây là kết quả duyệt inorder.",
+      "Đây là kết quả duyệt postorder.",
+      "",
+      "Đây là kết quả duyệt theo tầng (level order)."
+    ]
+  },
+  {
+    "id": "M2-058",
+    "m": "M2",
+    "tag": "Tree/Graph",
+    "d": "H",
+    "sub": "DSA",
+    "q": "Một cây nhị phân có duyệt preorder là 3 9 20 15 7 và duyệt inorder là 9 3 15 20 7. Kết quả duyệt postorder là gì?",
+    "opts": [
+      "9 3 15 7 20",
+      "9 15 7 20 3",
+      "15 7 20 9 3",
+      "3 9 20 15 7"
+    ],
+    "a": 1,
+    "exp": "Preorder cho gốc 3. Trong inorder, 9 nằm bên trái 3 và 15 20 7 bên phải. Cây con phải có gốc 20 (15 trái, 7 phải). Postorder: 9, 15, 7, 20, 3.",
+    "why": [
+      "Không phải thứ tự trái-phải-gốc của cây dựng lại.",
+      "",
+      "Cây con trái 9 phải đứng trước cây con phải trong postorder.",
+      "Đây là preorder đề bài đã cho."
+    ]
+  },
+  {
+    "id": "M2-059",
+    "m": "M2",
+    "tag": "Tree/Graph",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Duyệt inorder của Binary Search Tree (BST) cho kết quả có tính chất nào?",
+    "opts": [
+      "Dãy giá trị được sắp xếp tăng dần từ nhỏ nhất đến lớn nhất",
+      "Dãy giá trị được sắp xếp giảm dần từ lớn nhất đến nhỏ nhất",
+      "Dãy giá trị theo đúng thứ tự mà chúng được thêm vào cây",
+      "Dãy các giá trị duyệt theo từng tầng từ gốc xuống tới lá"
+    ],
+    "a": 0,
+    "exp": "BST: mọi giá trị ở cây con trái nhỏ hơn gốc và cây con phải lớn hơn gốc. Inorder (Trái, Gốc, Phải) vì vậy cho dãy tăng dần.",
+    "why": [
+      "",
+      "Inorder (Trái-Gốc-Phải) cho thứ tự tăng dần, không giảm dần.",
+      "Cấu trúc BST không lưu thứ tự chèn.",
+      "Đó là kết quả level order, không phải inorder."
+    ]
+  },
+  {
+    "id": "M2-060",
+    "m": "M2",
+    "tag": "Tree/Graph",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Chèn lần lượt các giá trị 1, 2, 3, 4, 5 vào một BST rỗng (không tự cân bằng). Hình dạng cây và độ phức tạp tìm giá trị 5 là gì?",
+    "opts": [
+      "Cây cân bằng hoàn hảo nhờ thứ tự chèn, tìm kiếm O(log n)",
+      "Cây lệch phải giống linked list, tìm kiếm O(n)",
+      "Cây lệch trái, nên tìm kiếm chỉ mất O(1) ở gốc",
+      "Cây đầy đủ ba tầng đều nhau, tìm kiếm O(log n)"
+    ],
+    "a": 1,
+    "exp": "Mỗi giá trị lớn hơn tất cả giá trị trước nên luôn đi sang phải, tạo chuỗi 1→2→3→4→5. Tìm 5 phải duyệt 5 node: O(n). Cần AVL/Red-Black tree để đảm bảo O(log n).",
+    "why": [
+      "BST không tự cân bằng; chèn dãy tăng dần tạo cây lệch.",
+      "",
+      "Giá trị tăng dần đi sang phải, không phải trái; và tìm kiếm không O(1).",
+      "Mỗi node chỉ có một con phải, không đầy đủ."
+    ]
+  },
+  {
+    "id": "M2-061",
+    "m": "M2",
+    "tag": "Tree/Graph",
+    "d": "H",
+    "sub": "DSA",
+    "q": "Max-heap lưu bằng mảng [90, 70, 80, 40, 50]. Sau khi chèn 85 (thêm vào cuối rồi sift-up), mảng trở thành gì?",
+    "opts": [
+      "[90, 85, 80, 40, 50, 70]",
+      "[90, 70, 85, 40, 50, 80]",
+      "[90, 70, 80, 40, 50, 85]",
+      "[85, 90, 80, 40, 50, 70]"
+    ],
+    "a": 1,
+    "exp": "85 thêm vào chỉ số 5, cha là chỉ số (5−1)/2 = 2 (giá trị 80). 85 > 80 nên đổi chỗ: [90,70,85,40,50,80]. Tiếp theo cha của chỉ số 2 là 90 > 85 nên dừng.",
+    "why": [
+      "85 chỉ so với cha trực tiếp (80), không nhảy tới vị trí 1.",
+      "",
+      "Chưa sift-up: 85 lớn hơn cha 80 nên phải đổi chỗ.",
+      "Heap vẫn giữ 90 ở gốc vì 90 > 85."
+    ]
+  },
+  {
+    "id": "M2-062",
+    "m": "M2",
+    "tag": "Tree/Graph",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Muốn tìm đường đi ngắn nhất (ít cạnh nhất) giữa hai đỉnh trong đồ thị vô hướng không trọng số, nên dùng thuật toán và cấu trúc dữ liệu nào?",
+    "opts": [
+      "BFS dùng Queue",
+      "DFS dùng Stack hoặc đệ quy",
+      "DFS dùng Queue",
+      "BFS dùng Stack"
+    ],
+    "a": 0,
+    "exp": "BFS thăm các đỉnh theo từng lớp khoảng cách từ đỉnh nguồn nên lần đầu gặp đích chính là đường có ít cạnh nhất. BFS dùng Queue, độ phức tạp O(V+E).",
+    "why": [
+      "",
+      "DFS đi sâu trước nên không đảm bảo ra đường ngắn nhất.",
+      "DFS dùng stack; dùng queue là BFS.",
+      "BFS cần FIFO (queue) để duyệt theo từng tầng."
+    ]
+  },
+  {
+    "id": "M2-063",
+    "m": "M2",
+    "tag": "Tree/Graph",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Đồ thị có hướng với danh sách kề: A:[B, C], B:[D], C:[D], D:[]. Thực hiện DFS đệ quy từ A, thăm các hàng xóm theo thứ tự trong danh sách. Thứ tự các đỉnh được thăm là gì?",
+    "opts": [
+      "A B C D",
+      "A B D C",
+      "A C D B",
+      "A D B C"
+    ],
+    "a": 1,
+    "exp": "DFS: thăm A, đi sâu vào B, rồi D (hết đường), quay lại A thăm C (D đã thăm). Thứ tự: A B D C.",
+    "why": [
+      "Đây là thứ tự BFS, không phải DFS.",
+      "",
+      "DFS thăm B trước C theo thứ tự danh sách kề.",
+      "D không kề trực tiếp với A nên không thể thăm ngay sau A."
+    ]
+  },
+  {
+    "id": "M2-064",
+    "m": "M2",
+    "tag": "Tree/Graph",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Đồ thị có hướng không chu trình với các cạnh A→B, A→C, B→D, C→D. Thứ tự nào là một thứ tự topological hợp lệ?",
+    "opts": [
+      "D B C A",
+      "B A C D",
+      "A D B C",
+      "A B C D"
+    ],
+    "a": 3,
+    "exp": "Thứ tự topological yêu cầu với mọi cạnh u→v thì u đứng trước v. Chỉ \"A B C D\" thoả mãn cả bốn cạnh.",
+    "why": [
+      "D phải đứng sau B và C vì có cạnh B→D, C→D.",
+      "A phải đứng trước B vì có cạnh A→B.",
+      "D phải đứng sau B và C.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-065",
+    "m": "M2",
+    "tag": "Sort/Search",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Điều kiện bắt buộc để áp dụng binary search trên một mảng là gì?",
+    "opts": [
+      "Mảng không được chứa các phần tử trùng nhau để kết quả tìm kiếm là duy nhất",
+      "Mảng phải có số phần tử là luỹ thừa của 2 để chia đôi chính xác mỗi vòng",
+      "Mảng đã được sắp xếp và có thể truy cập ngẫu nhiên theo chỉ số",
+      "Mảng phải chứa toàn số nguyên dương để phép so sánh luôn cho kết quả đúng"
+    ],
+    "a": 2,
+    "exp": "Binary search loại một nửa khoảng tìm mỗi bước dựa trên so sánh với phần tử giữa, nên dữ liệu phải có thứ tự và truy cập chỉ số giữa trong O(1). Độ phức tạp O(log n).",
+    "why": [
+      "Binary search vẫn chạy với phần tử trùng (chỉ khác ở việc trả về vị trí nào).",
+      "Kích thước tuỳ ý đều được; chia đôi không cần số phần tử là luỹ thừa của 2.",
+      "",
+      "Chỉ cần so sánh được thứ tự, không giới hạn dấu hay kiểu số."
+    ]
+  },
+  {
+    "id": "M2-066",
+    "m": "M2",
+    "tag": "Sort/Search",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Binary search trên mảng đã sắp xếp có 1000 phần tử. Số lần so sánh tối đa xấp xỉ bao nhiêu?",
+    "opts": [
+      "Khoảng 100 lần, vì mỗi bước chỉ loại bỏ khoảng một phần mười số phần tử",
+      "Khoảng 500 lần, vì trung bình phải duyệt qua một nửa số phần tử của mảng",
+      "Khoảng 1000 lần, vì trong trường hợp xấu nhất phải duyệt qua mọi phần tử",
+      "Khoảng 10 lần, vì mỗi bước loại một nửa số phần tử (log₂ 1000 ≈ 10)"
+    ],
+    "a": 3,
+    "exp": "Mỗi bước giảm khoảng tìm còn một nửa: 1000 → 500 → 250 → ... → 1, tối đa ⌊log₂ 1000⌋ + 1 = 10 lần so sánh.",
+    "why": [
+      "Mỗi bước loại một nửa chứ không phải một phần mười, nên số bước là log₂ n.",
+      "Đó là số bước trung bình của tìm tuần tự, không phải binary search.",
+      "Đó là trường hợp xấu nhất của tìm tuần tự.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-067",
+    "m": "M2",
+    "tag": "Sort/Search",
+    "d": "H",
+    "sub": "DSA",
+    "q": "Đoạn code binary search sau (lower bound) trả về giá trị nào với mảng đã sắp xếp [1, 3, 3, 3, 5] và t = 3?",
+    "code": "function f(a, t) {\n  let lo = 0, hi = a.length;\n  while (lo < hi) {\n    const mid = (lo + hi) >> 1;\n    if (a[mid] < t) lo = mid + 1;\n    else hi = mid;\n  }\n  return lo;\n}\nconsole.log(f([1, 3, 3, 3, 5], 3));",
+    "lang": "js",
+    "opts": [
+      "3",
+      "1",
+      "2",
+      "-1"
+    ],
+    "a": 1,
+    "exp": "Lần 1: lo=0, hi=5, mid=2, a[2]=3 không < 3 nên hi=2. Lần 2: mid=1, a[1]=3 nên hi=1. Lần 3: mid=0, a[0]=1 < 3 nên lo=1. Kết thúc, trả về 1: vị trí đầu tiên có giá trị ≥ 3.",
+    "why": [
+      "Hàm trả về vị trí đầu tiên có giá trị ≥ t, không phải vị trí cuối.",
+      "",
+      "Chỉ số 2 vẫn là giá trị 3 nhưng không phải vị trí đầu tiên có giá trị ≥ 3 (a[1] cũng bằng 3).",
+      "Hàm luôn trả về một chỉ số trong [0, n], không có giá trị -1."
+    ]
+  },
+  {
+    "id": "M2-068",
+    "m": "M2",
+    "tag": "Sort/Search",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Trường hợp xấu nhất của QuickSort (chọn pivot là phần tử đầu hoặc cuối) xảy ra khi nào và độ phức tạp là gì?",
+    "opts": [
+      "Mảng có các phần tử ngẫu nhiên; O(n log n)",
+      "Mảng có toàn bộ phần tử khác nhau; O(n)",
+      "Mảng đã sắp xếp (hoặc ngược); O(n²)",
+      "Mảng có đúng hai phần tử; O(log n)"
+    ],
+    "a": 2,
+    "exp": "Khi pivot luôn là min hoặc max, phân hoạch chỉ tách ra 1 phần tử và n−1 phần tử còn lại nên T(n) = T(n−1) + O(n) = O(n²). Cách giảm thiểu: chọn pivot ngẫu nhiên hoặc median-of-three.",
+    "why": [
+      "Dữ liệu ngẫu nhiên là trường hợp trung bình.",
+      "Phần tử khác nhau không làm QuickSort thành O(n).",
+      "",
+      "Mảng nhỏ không phải trường hợp xấu nhất tiêu biểu."
+    ]
+  },
+  {
+    "id": "M2-069",
+    "m": "M2",
+    "tag": "Sort/Search",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Phát biểu nào về Merge Sort là ĐÚNG?",
+    "opts": [
+      "Không ổn định, O(n log n), sắp xếp tại chỗ (in-place) không cần mảng phụ",
+      "Ổn định, nhưng suy biến thành O(n²) khi mảng đầu vào đã được sắp xếp sẵn",
+      "Ổn định, O(n log n), và chỉ cần bộ nhớ phụ O(1) nhờ merge ngay trong mảng gốc",
+      "Ổn định (stable), luôn O(n log n) nhưng cần thêm O(n) bộ nhớ phụ"
+    ],
+    "a": 3,
+    "exp": "Merge sort chia đôi đệ quy rồi gộp hai nửa đã sắp xếp: luôn O(n log n) cho mọi trường hợp, giữ nguyên thứ tự tương đối của phần tử bằng nhau (stable) nhưng cần mảng phụ O(n).",
+    "why": [
+      "Merge sort ổn định và dùng bộ nhớ phụ.",
+      "Merge sort luôn O(n log n) bất kể dữ liệu.",
+      "Bước merge cần mảng phụ kích thước O(n).",
+      ""
+    ]
+  },
+  {
+    "id": "M2-070",
+    "m": "M2",
+    "tag": "Sort/Search",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Cặp thuật toán sắp xếp nào sau đây đều là stable (giữ thứ tự tương đối của các phần tử bằng nhau)?",
+    "opts": [
+      "Quick Sort và Heap Sort",
+      "Heap Sort và Selection Sort",
+      "Quick Sort và Selection Sort",
+      "Merge Sort và Insertion Sort"
+    ],
+    "a": 3,
+    "exp": "Merge Sort và Insertion Sort (cũng như Bubble Sort, Counting Sort) giữ thứ tự tương đối của khoá bằng nhau. Quick Sort, Heap Sort, Selection Sort thông thường không ổn định.",
+    "why": [
+      "Cả hai thường cài đặt không ổn định.",
+      "Cả hai thường cài đặt không ổn định.",
+      "Cả hai thường cài đặt không ổn định.",
+      ""
+    ]
+  },
+  {
+    "id": "M2-071",
+    "m": "M2",
+    "tag": "Sort/Search",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Mảng gần như đã được sắp xếp (chỉ vài phần tử lệch vị trí nhỏ). Thuật toán nào thường chạy nhanh nhất, gần O(n)?",
+    "opts": [
+      "Selection Sort",
+      "Heap Sort",
+      "Insertion Sort",
+      "Quick Sort với pivot là phần tử đầu tiên"
+    ],
+    "a": 2,
+    "exp": "Insertion Sort chỉ dịch chuyển phần tử đúng số lần nghịch thế (inversion), nên với dữ liệu gần có thứ tự độ phức tạp tiến gần O(n).",
+    "why": [
+      "Selection Sort luôn O(n²) vì phải tìm min ở mỗi bước.",
+      "Heap Sort luôn O(n log n) bất kể dữ liệu.",
+      "",
+      "Pivot đầu trên dữ liệu gần có thứ tự dễ suy biến thành O(n²)."
+    ]
+  },
+  {
+    "id": "M2-072",
+    "m": "M2",
+    "tag": "Recursion/DP",
+    "d": "E",
+    "sub": "DSA",
+    "q": "Hàm đệ quy sau với n = 4 trả về giá trị nào?",
+    "code": "function f(n) {\n  if (n === 0) return 0;\n  return n + f(n - 1);\n}\nconsole.log(f(4));",
+    "lang": "js",
+    "opts": [
+      "4",
+      "6",
+      "10",
+      "24"
+    ],
+    "a": 2,
+    "exp": "f(4) = 4 + f(3) = 4 + 3 + f(2) = 4 + 3 + 2 + f(1) = 4 + 3 + 2 + 1 + f(0) = 10.",
+    "why": [
+      "Hàm cộng dồn n + (n−1) + ... chứ không chỉ trả về n.",
+      "Phép tính này là 3+2+1, thiếu số 4.",
+      "",
+      "Đây là giai thừa (4!), không phải tổng."
+    ]
+  },
+  {
+    "id": "M2-073",
+    "m": "M2",
+    "tag": "Recursion/DP",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Lời gọi g(2) trong đoạn code sau in ra dãy nào theo thứ tự?",
+    "code": "function g(n) {\n  if (n === 0) return;\n  console.log(n);\n  g(n - 1);\n  console.log(n);\n}\ng(2);",
+    "lang": "js",
+    "opts": [
+      "2 1 1 2",
+      "2 1",
+      "1 2 2 1",
+      "2 2 1 1"
+    ],
+    "a": 0,
+    "exp": "g(2) in 2, gọi g(1) in 1, gọi g(0) quay lại ngay; g(1) quay lui in 1; g(2) quay lui in 2. Dãy: 2 1 1 2.",
+    "why": [
+      "",
+      "Còn lệnh in thứ hai sau lời gọi đệ quy cũng chạy khi quay lui.",
+      "In đầu tiên xảy ra trước khi đi sâu nên bắt đầu bằng 2.",
+      "Các lệnh in sau chạy khi quay lui, tức là 1 trước rồi mới tới 2."
+    ]
+  },
+  {
+    "id": "M2-074",
+    "m": "M2",
+    "tag": "Recursion/DP",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Hàm fib(n) = fib(n−1) + fib(n−2) dạng đệ quy thuần có độ phức tạp O(2ⁿ). Sau khi thêm memoization (lưu kết quả đã tính vào cache), độ phức tạp thời gian là gì?",
+    "opts": [
+      "O(log n)",
+      "O(n²)",
+      "O(n)",
+      "O(2ⁿ)"
+    ],
+    "a": 2,
+    "exp": "Có n+1 bài toán con duy nhất, mỗi bài chỉ tính một lần rồi tra cache (O(1)), nên tổng O(n) thời gian và O(n) bộ nhớ.",
+    "why": [
+      "Vẫn phải tính lần lượt các giá trị fib(0..n).",
+      "Mỗi giá trị chỉ được tính một lần với phép cộng O(1).",
+      "",
+      "Memoization chính là để loại bỏ các lời gọi lặp của cây đệ quy."
+    ]
+  },
+  {
+    "id": "M2-075",
+    "m": "M2",
+    "tag": "Recursion/DP",
+    "d": "H",
+    "sub": "DSA",
+    "q": "Một người leo cầu thang n bậc, mỗi bước leo được 1, 2 hoặc 3 bậc. Có bao nhiêu cách leo lên đúng 5 bậc (thứ tự bước khác nhau tính là cách khác nhau)?",
+    "opts": [
+      "8",
+      "13",
+      "10",
+      "15"
+    ],
+    "a": 1,
+    "exp": "f(0)=1, f(1)=1, f(2)=2, f(3)=f(2)+f(1)+f(0)=4, f(4)=f(3)+f(2)+f(1)=7, f(5)=f(4)+f(3)+f(2)=13.",
+    "why": [
+      "8 là đáp án khi chỉ được bước 1 hoặc 2 bậc.",
+      "",
+      "Không đúng: f(5) = f(4) + f(3) + f(2) = 7 + 4 + 2.",
+      "Không đúng: f(5) = f(4) + f(3) + f(2) = 7 + 4 + 2."
+    ]
+  },
+  {
+    "id": "M2-076",
+    "m": "M2",
+    "tag": "Recursion/DP",
+    "d": "M",
+    "sub": "DSA",
+    "q": "Cho mảng đã sắp xếp tăng dần, tìm hai phần tử có tổng bằng target. Kỹ thuật two-pointer (một con trỏ đầu, một con trỏ cuối) cho độ phức tạp thời gian và bộ nhớ là gì?",
+    "opts": [
+      "O(n²) thời gian, O(1) bộ nhớ phụ",
+      "O(n log n) thời gian, O(n) bộ nhớ phụ",
+      "O(log n) thời gian, O(1) bộ nhớ phụ",
+      "O(n) thời gian, O(1) bộ nhớ phụ"
+    ],
+    "a": 3,
+    "exp": "Tổng nhỏ hơn target thì tăng con trỏ trái, lớn hơn thì giảm con trỏ phải. Mỗi bước loại một phần tử nên tối đa n bước: O(n) thời gian, O(1) bộ nhớ.",
+    "why": [
+      "O(n²) là cách brute force thử mọi cặp.",
+      "Không cần sắp xếp lại hay bộ nhớ phụ.",
+      "Vẫn có thể phải duyệt gần hết mảng nên không thể log n.",
+      ""
+    ]
+  }
+]

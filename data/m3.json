@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "M3-001",
+    "m": "M3",
+    "tag": "HTTP Method",
+    "d": "E",
+    "q": "Phương thức HTTP nào vừa safe vừa idempotent?",
+    "opts": [
+      "POST — tạo tài nguyên mới, mỗi lần gọi có thể sinh thêm bản ghi",
+      "PATCH — cập nhật một phần tài nguyên và không làm đổi dữ liệu",
+      "DELETE — xoá tài nguyên chỉ định, gọi lặp lại vẫn cho cùng kết quả",
+      "GET — chỉ đọc dữ liệu, không làm đổi trạng thái server"
+    ],
+    "a": 3,
+    "exp": "Safe nghĩa là không làm thay đổi trạng thái server (GET, HEAD, OPTIONS). Idempotent nghĩa là gọi nhiều lần cho kết quả trạng thái như một lần. GET thoả cả hai.",
+    "why": [
+      "POST không safe và không idempotent: mỗi lần gọi có thể tạo thêm một bản ghi.",
+      "PATCH làm thay đổi dữ liệu nên không safe, và không được đảm bảo idempotent.",
+      "DELETE idempotent nhưng làm thay đổi dữ liệu nên không safe.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-002",
+    "m": "M3",
+    "tag": "HTTP Method",
+    "d": "M",
+    "q": "Client gửi PUT /api/users/5 với cùng một body JSON ba lần liên tiếp. Theo ngữ nghĩa HTTP, điều nào đúng?",
+    "opts": [
+      "Hệ thống tạo ra ba user mới, mỗi user nhận một id khác nhau",
+      "Từ lần thứ hai trở đi server luôn trả 409 Conflict vì dữ liệu trùng",
+      "Trạng thái của user 5 sau ba lần giống hệt sau một lần",
+      "Mỗi lần gọi cộng dồn thêm dữ liệu vào user 5 như phép append"
+    ],
+    "a": 2,
+    "exp": "PUT thay thế toàn bộ tài nguyên tại URI đích bằng body gửi lên nên idempotent: gọi lặp lại không đổi kết quả cuối cùng.",
+    "why": [
+      "PUT vào URI xác định chỉ ghi đè tài nguyên đó, không tạo thêm bản ghi (đó là hành vi của POST).",
+      "409 chỉ trả khi có xung đột trạng thái; ghi đè cùng dữ liệu không phải xung đột.",
+      "",
+      "PUT là thay thế chứ không cộng dồn dữ liệu."
+    ]
+  },
+  {
+    "id": "M3-003",
+    "m": "M3",
+    "tag": "HTTP Method",
+    "d": "M",
+    "q": "Chỉ cần đổi email của user mà không muốn gửi lại toàn bộ đối tượng. Cách nào đúng ngữ nghĩa HTTP/REST nhất?",
+    "opts": [
+      "PUT /users/5 với body chỉ chứa trường email",
+      "POST /users/5/delete rồi tạo lại user mới",
+      "PATCH /users/5 với body chỉ chứa trường email",
+      "GET /users/5?email=moi để cập nhật"
+    ],
+    "a": 2,
+    "exp": "PATCH dùng cho cập nhật một phần tài nguyên. PUT mang nghĩa thay thế toàn bộ nên nếu gửi thiếu trường, các trường còn lại có thể bị mất.",
+    "why": [
+      "PUT yêu cầu body đại diện cho toàn bộ tài nguyên; body thiếu trường sẽ làm mất các trường khác.",
+      "Xoá rồi tạo lại làm mất id, lịch sử và gây rủi ro dữ liệu; đây không phải cập nhật.",
+      "",
+      "GET phải là safe, không được dùng để thay đổi dữ liệu."
+    ]
+  },
+  {
+    "id": "M3-004",
+    "m": "M3",
+    "tag": "HTTP Method",
+    "d": "H",
+    "q": "Vì sao DELETE /orders/9 vẫn được coi là idempotent dù lần gọi thứ hai thường trả 404?",
+    "opts": [
+      "Vì DELETE luôn trả về cùng một status code ở mọi lần gọi, dù gọi bao nhiêu lần",
+      "Vì DELETE là phương thức safe nên không làm thay đổi dữ liệu trên server, giống GET",
+      "Vì server bắt buộc phải bỏ qua mọi yêu cầu DELETE lặp lại của cùng client",
+      "Idempotent xét trên trạng thái server: sau một hay nhiều lần đều không còn đơn 9"
+    ],
+    "a": 3,
+    "exp": "Idempotency nói về tác động lên trạng thái server chứ không phải response. Lần 1 xoá (204), lần 2 không còn gì để xoá (404), nhưng trạng thái cuối giống nhau.",
+    "why": [
+      "Idempotent không yêu cầu response giống nhau; thường lần 1 là 204 còn lần 2 là 404.",
+      "DELETE không safe vì nó thay đổi dữ liệu; safe và idempotent là hai khái niệm khác nhau.",
+      "Không có quy định bỏ qua; server vẫn xử lý và trả lời (thường 404) cho lần lặp.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-005",
+    "m": "M3",
+    "tag": "HTTP Status",
+    "d": "E",
+    "q": "Server tạo tài nguyên mới thành công sau yêu cầu POST. Mã trạng thái chuẩn nhất để trả về là gì?",
+    "opts": [
+      "201 Created",
+      "204 No Content",
+      "202 Accepted",
+      "302 Found"
+    ],
+    "a": 0,
+    "exp": "201 Created báo tài nguyên mới đã được tạo, thường kèm header Location trỏ tới URI của tài nguyên.",
+    "why": [
+      "",
+      "204 báo thành công nhưng không có nội dung trả về, không nói lên việc đã tạo mới.",
+      "202 nghĩa là yêu cầu được chấp nhận để xử lý bất đồng bộ, chưa chắc đã tạo xong.",
+      "302 là chuyển hướng tạm thời, không phải kết quả tạo tài nguyên."
+    ]
+  },
+  {
+    "id": "M3-006",
+    "m": "M3",
+    "tag": "HTTP Status",
+    "d": "E",
+    "q": "Người dùng đã đăng nhập hợp lệ nhưng gọi API chỉ dành cho admin. Mã trạng thái phù hợp nhất là gì?",
+    "opts": [
+      "403 Forbidden",
+      "401 Unauthorized",
+      "404 Not Found",
+      "400 Bad Request"
+    ],
+    "a": 0,
+    "exp": "403 nghĩa là server hiểu yêu cầu và biết danh tính người gọi nhưng từ chối vì không đủ quyền. 401 dành cho trường hợp chưa xác thực hoặc token không hợp lệ.",
+    "why": [
+      "",
+      "401 dùng khi chưa xác thực hoặc thông tin xác thực sai; ở đây người dùng đã được xác thực.",
+      "404 nghĩa là không tìm thấy tài nguyên, không phản ánh việc thiếu quyền.",
+      "400 dùng cho yêu cầu sai cú pháp hoặc dữ liệu không hợp lệ, không phải thiếu quyền."
+    ]
+  },
+  {
+    "id": "M3-007",
+    "m": "M3",
+    "tag": "HTTP Status",
+    "d": "M",
+    "q": "Công ty chuyển website sang tên miền mới vĩnh viễn và muốn giữ thứ hạng SEO của URL cũ. Nên trả mã nào?",
+    "opts": [
+      "302 Found kèm header Location trỏ tới tên miền mới",
+      "304 Not Modified kèm header ETag của tài nguyên cũ",
+      "410 Gone kèm trang thông báo đã ngừng phục vụ",
+      "301 Moved Permanently kèm Location trỏ tới URL mới"
+    ],
+    "a": 3,
+    "exp": "301 báo tài nguyên đã chuyển vĩnh viễn; trình duyệt và công cụ tìm kiếm cập nhật URL mới và chuyển phần lớn giá trị SEO sang đó.",
+    "why": [
+      "302 là chuyển hướng tạm thời, công cụ tìm kiếm vẫn giữ URL cũ.",
+      "304 chỉ dùng cho cache có điều kiện, không dùng để chuyển hướng.",
+      "410 báo tài nguyên đã bị xoá hẳn, người dùng không được dẫn sang địa chỉ mới.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-008",
+    "m": "M3",
+    "tag": "HTTP Status",
+    "d": "M",
+    "q": "Nginx làm reverse proxy; ứng dụng backend bị treo và không phản hồi trong thời gian proxy_read_timeout. Client nhận mã nào?",
+    "opts": [
+      "504 Gateway Timeout",
+      "502 Bad Gateway",
+      "503 Service Unavailable",
+      "500 Internal Server Error"
+    ],
+    "a": 0,
+    "exp": "504 là proxy/gateway không nhận được phản hồi kịp thời từ upstream. 502 là upstream trả phản hồi không hợp lệ hoặc từ chối kết nối.",
+    "why": [
+      "",
+      "502 xuất hiện khi upstream trả phản hồi lỗi hoặc không kết nối được, không phải hết thời gian chờ.",
+      "503 nghĩa là dịch vụ tạm thời quá tải hoặc bảo trì và do chính server trả về.",
+      "500 là lỗi nội bộ do chính ứng dụng gặp ngoại lệ, không phải lỗi proxy chờ upstream."
+    ]
+  },
+  {
+    "id": "M3-009",
+    "m": "M3",
+    "tag": "HTTP Status",
+    "d": "H",
+    "q": "POST /users với username đã tồn tại (ràng buộc UNIQUE). Mã trạng thái thể hiện chính xác nhất tình huống này là gì?",
+    "opts": [
+      "409 Conflict",
+      "404 Not Found",
+      "405 Method Not Allowed",
+      "412 Precondition Failed"
+    ],
+    "a": 0,
+    "exp": "409 Conflict biểu thị yêu cầu xung đột với trạng thái hiện tại của tài nguyên, ví dụ trùng khoá duy nhất.",
+    "why": [
+      "",
+      "404 nghĩa là không tìm thấy tài nguyên, trong khi vấn đề ở đây là trùng dữ liệu.",
+      "405 dùng khi phương thức không được hỗ trợ trên endpoint; POST /users vẫn được hỗ trợ.",
+      "412 dùng khi điều kiện trong header (If-Match, If-Unmodified-Since) không thoả."
+    ]
+  },
+  {
+    "id": "M3-010",
+    "m": "M3",
+    "tag": "HTTP Status",
+    "d": "H",
+    "q": "Client gửi GET kèm header If-None-Match: \"abc\" và ETag hiện tại của tài nguyên vẫn là \"abc\". Server nên làm gì?",
+    "opts": [
+      "Trả 200 OK kèm toàn bộ body để client luôn nhận được dữ liệu mới nhất",
+      "Trả 304 Not Modified không kèm body để client dùng lại bản cache",
+      "Trả 412 Precondition Failed vì ETag trùng với giá trị client đã gửi lên",
+      "Trả 204 No Content và yêu cầu client xoá bản cache đang lưu cho URL này"
+    ],
+    "a": 1,
+    "exp": "Cache có điều kiện: nếu ETag khớp, server trả 304 và không gửi lại body, giúp tiết kiệm băng thông.",
+    "why": [
+      "Gửi lại toàn bộ body làm mất tác dụng của cache có điều kiện.",
+      "",
+      "412 áp dụng cho If-Match không thoả; với If-None-Match trên GET, ETag khớp dẫn tới 304.",
+      "204 không liên quan đến cache; client không bị yêu cầu xoá bản lưu."
+    ]
+  },
+  {
+    "id": "M3-011",
+    "m": "M3",
+    "tag": "HTTP Status",
+    "d": "E",
+    "q": "Client bị giới hạn tần suất vì gọi API quá nhiều trong một phút. Mã trạng thái phù hợp nhất là gì?",
+    "opts": [
+      "408 Request Timeout",
+      "423 Locked",
+      "429 Too Many Requests",
+      "507 Insufficient Storage"
+    ],
+    "a": 2,
+    "exp": "429 báo client đã gửi quá nhiều yêu cầu trong khoảng thời gian cho phép (rate limiting), thường kèm header Retry-After.",
+    "why": [
+      "408 báo server chờ quá lâu mới nhận được yêu cầu từ client.",
+      "423 dùng trong WebDAV khi tài nguyên bị khoá.",
+      "",
+      "507 nói về server hết dung lượng lưu trữ, không liên quan tới tần suất gọi."
+    ]
+  },
+  {
+    "id": "M3-012",
+    "m": "M3",
+    "tag": "REST",
+    "d": "E",
+    "q": "Cách đặt URI theo chuẩn RESTful để lấy danh sách đơn hàng của khách hàng có id 12 là gì?",
+    "opts": [
+      "GET /getOrdersOfCustomer/12",
+      "POST /customers/12/fetchOrders",
+      "GET /customers/orders/list/all/12",
+      "GET /customers/12/orders"
+    ],
+    "a": 3,
+    "exp": "REST đặt tên URI bằng danh từ (tài nguyên), số nhiều, phân cấp quan hệ; hành động được thể hiện qua phương thức HTTP chứ không qua động từ trong URI.",
+    "why": [
+      "Động từ get trong URI không theo chuẩn REST; phương thức GET đã biểu thị hành động đọc.",
+      "POST không dành cho việc đọc dữ liệu và fetchOrders là động từ trong URI.",
+      "URI này không thể hiện rõ quan hệ cha-con giữa khách hàng và đơn hàng, lại thêm các từ thừa.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-013",
+    "m": "M3",
+    "tag": "REST",
+    "d": "M",
+    "q": "Tính stateless của REST có nghĩa là gì?",
+    "opts": [
+      "Mỗi request tự chứa đủ thông tin; server không lưu trạng thái phiên giữa các lần gọi",
+      "Server không được lưu bất kỳ dữ liệu nào vào cơ sở dữ liệu trong mọi trường hợp xử lý",
+      "Client không được gửi lại cùng một request hai lần để tránh trùng lặp dữ liệu trên server",
+      "API chỉ được trả về dữ liệu tĩnh không thay đổi theo thời gian giữa các lần gọi của client"
+    ],
+    "a": 0,
+    "exp": "Stateless nghĩa là server không lưu ngữ cảnh phiên của client giữa các request. Nhờ vậy dễ scale ngang vì request nào cũng có thể được xử lý bởi bất kỳ server nào.",
+    "why": [
+      "",
+      "Stateless không cấm dùng database; dữ liệu của tài nguyên vẫn được lưu bình thường.",
+      "Việc gửi lại request (retry) vẫn hợp lệ, đặc biệt với phương thức idempotent.",
+      "Dữ liệu tài nguyên vẫn có thể đổi; stateless chỉ nói về trạng thái phiên của client."
+    ]
+  },
+  {
+    "id": "M3-014",
+    "m": "M3",
+    "tag": "REST",
+    "d": "M",
+    "q": "Cách nào giúp versioning API mà không phá vỡ client cũ?",
+    "opts": [
+      "Ghi đè trực tiếp endpoint v1 rồi yêu cầu mọi client cập nhật ngay lập tức",
+      "Đổi ngẫu nhiên tên các trường JSON ở mỗi lần phát hành để tránh lộ cấu trúc",
+      "Dùng một endpoint duy nhất rồi đổi phương thức HTTP theo từng phiên bản API",
+      "Đặt version trong URL (/api/v2/users) hoặc header, giữ v1 chạy song song"
+    ],
+    "a": 3,
+    "exp": "Versioning cho phép phát hành thay đổi không tương thích ngược mà vẫn phục vụ client cũ; phổ biến là version trong URI, header hoặc media type.",
+    "why": [
+      "Ghi đè v1 làm hỏng ngay các client chưa kịp nâng cấp.",
+      "Đổi tên trường tuỳ ý phá vỡ hợp đồng API và không phải cơ chế versioning.",
+      "Đổi phương thức HTTP không phải cách phân biệt phiên bản và làm sai ngữ nghĩa HTTP.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-015",
+    "m": "M3",
+    "tag": "REST",
+    "d": "H",
+    "q": "Ý tưởng HATEOAS (mức 3 trong mô hình trưởng thành Richardson) của REST là gì?",
+    "opts": [
+      "Mã hoá toàn bộ nội dung response bằng HTTPS để chống nghe lén trên đường truyền",
+      "Response chứa các liên kết (links) mô tả hành động tiếp theo client có thể thực hiện",
+      "Cache mọi response ở phía server theo ETag để giảm tải cho cơ sở dữ liệu",
+      "Tự động sinh tài liệu Swagger từ mã nguồn để client biết cách gọi API"
+    ],
+    "a": 1,
+    "exp": "HATEOAS (Hypermedia As The Engine Of Application State): server trả kèm các link để client khám phá hành động hợp lệ tiếp theo, thay vì hard-code URI.",
+    "why": [
+      "Mã hoá đường truyền là việc của TLS/HTTPS, không liên quan đến HATEOAS.",
+      "",
+      "Cache theo ETag là cơ chế cache có điều kiện, khác với HATEOAS.",
+      "Sinh tài liệu Swagger/OpenAPI là công cụ mô tả API, không phải ràng buộc hypermedia."
+    ]
+  },
+  {
+    "id": "M3-016",
+    "m": "M3",
+    "tag": "Cookie/JWT",
+    "d": "E",
+    "q": "JSON Web Token (JWT) gồm ba phần được nối bằng dấu chấm theo thứ tự nào?",
+    "opts": [
+      "Payload.Header.Signature",
+      "Header.Payload.Signature",
+      "Header.Signature.Payload",
+      "Signature.Header.Payload"
+    ],
+    "a": 1,
+    "exp": "JWT có dạng xxxxx.yyyyy.zzzzz tương ứng Header (thuật toán, loại token), Payload (claims) và Signature (chữ ký xác thực toàn vẹn).",
+    "why": [
+      "Header luôn đứng đầu rồi mới tới Payload.",
+      "",
+      "Signature luôn đứng cuối vì được tính từ Header và Payload.",
+      "Signature được tính từ hai phần trước nên không thể đứng đầu."
+    ]
+  },
+  {
+    "id": "M3-017",
+    "m": "M3",
+    "tag": "Cookie/JWT",
+    "d": "M",
+    "q": "Để giảm nguy cơ XSS đánh cắp session cookie và hạn chế CSRF, nên đặt thuộc tính nào cho cookie?",
+    "opts": [
+      "Chỉ đặt Path=/ và Domain rộng nhất có thể cho cả site",
+      "Expires đặt xa trong tương lai để khỏi đăng nhập lại",
+      "HttpOnly, Secure và SameSite=Lax (hoặc Strict)",
+      "SameSite=None mà không cần Secure, để dùng được cross-site"
+    ],
+    "a": 2,
+    "exp": "HttpOnly chặn JavaScript đọc cookie (giảm tác hại XSS), Secure chỉ gửi qua HTTPS, SameSite hạn chế gửi cookie trong request cross-site (giảm CSRF).",
+    "why": [
+      "Path/Domain rộng chỉ làm cookie bị gửi đi nhiều hơn, không tăng bảo mật.",
+      "Thời hạn dài làm tăng thời gian cookie có thể bị lợi dụng.",
+      "",
+      "SameSite=None bắt buộc phải đi cùng Secure và lại cho phép gửi cross-site, không giúp chống CSRF."
+    ]
+  },
+  {
+    "id": "M3-018",
+    "m": "M3",
+    "tag": "Cookie/JWT",
+    "d": "M",
+    "q": "Điểm khác biệt cốt lõi giữa Session (phía server) và JWT là gì?",
+    "opts": [
+      "Session luôn được mã hoá toàn bộ nội dung phía server còn JWT thì không bao giờ được ký số",
+      "Session lưu trạng thái ở server, client giữ id; JWT tự chứa claims, kiểm tra bằng chữ ký",
+      "JWT bắt buộc phải lưu trong database của server còn session thì không cần lưu gì cả",
+      "Session chỉ hoạt động trên giao thức HTTPS còn JWT chỉ hoạt động trên HTTP thuần"
+    ],
+    "a": 1,
+    "exp": "Session là stateful phía server (tra cứu theo session id). JWT là token tự chứa, server xác thực bằng chữ ký nên dễ scale nhưng khó thu hồi trước hạn.",
+    "why": [
+      "JWT được ký (hoặc mã hoá với JWE); session id chỉ là chuỗi định danh, không mặc định mã hoá.",
+      "",
+      "JWT không bắt buộc lưu DB; lợi thế của nó là tự chứa thông tin.",
+      "Cả hai đều có thể chạy trên HTTP hoặc HTTPS; nên dùng HTTPS cho cả hai."
+    ]
+  },
+  {
+    "id": "M3-019",
+    "m": "M3",
+    "tag": "Cookie/JWT",
+    "d": "H",
+    "q": "Payload của một JWT dạng JWS (đã ký) có thể được đọc bởi ai?",
+    "opts": [
+      "Chỉ server mới đọc được, vì payload luôn được mã hoá bằng secret key của server đó",
+      "Bất kỳ ai có token, vì payload chỉ được Base64URL encode, chữ ký chỉ bảo đảm toàn vẹn",
+      "Chỉ người dùng đang giữ refresh token hợp lệ của phiên đăng nhập đó mới đọc được",
+      "Không ai đọc được, vì chữ ký HMAC đã che giấu hoàn toàn nội dung của payload token"
+    ],
+    "a": 1,
+    "exp": "JWS chỉ ký chứ không mã hoá. Ai cũng giải mã Base64URL để đọc claims, vì vậy không đặt mật khẩu hay dữ liệu nhạy cảm vào payload.",
+    "why": [
+      "Secret key dùng để ký/xác thực, không dùng để mã hoá payload (trừ JWE).",
+      "",
+      "Refresh token không liên quan tới khả năng đọc payload.",
+      "Chữ ký đảm bảo không bị sửa đổi, nó không che giấu nội dung."
+    ]
+  },
+  {
+    "id": "M3-020",
+    "m": "M3",
+    "tag": "OAuth",
+    "d": "E",
+    "q": "OAuth 2.0 chủ yếu giải quyết bài toán nào?",
+    "opts": [
+      "Mã hoá toàn bộ dữ liệu đang lưu trong cơ sở dữ liệu của hệ thống backend",
+      "Nén dữ liệu truyền qua HTTP để giảm băng thông giữa client và server",
+      "Uỷ quyền truy cập tài nguyên cho ứng dụng bên thứ ba mà không lộ mật khẩu",
+      "Cân bằng tải các request giữa nhiều máy chủ ứng dụng phía sau proxy"
+    ],
+    "a": 2,
+    "exp": "OAuth 2.0 là framework uỷ quyền (authorization): ứng dụng nhận access token có phạm vi (scope) giới hạn thay vì biết mật khẩu người dùng.",
+    "why": [
+      "Mã hoá dữ liệu ở database không phải mục tiêu của OAuth.",
+      "Nén dữ liệu HTTP là việc của gzip/brotli.",
+      "",
+      "Cân bằng tải do load balancer đảm nhiệm."
+    ]
+  },
+  {
+    "id": "M3-021",
+    "m": "M3",
+    "tag": "OAuth",
+    "d": "M",
+    "q": "Trong luồng Authorization Code của OAuth 2.0, client dùng gì để đổi lấy access token?",
+    "opts": [
+      "Mật khẩu của người dùng do chính client thu thập trực tiếp từ form",
+      "Session cookie của trang resource server mà người dùng đang đăng nhập",
+      "Authorization code nhận từ authorization server sau khi người dùng đồng ý",
+      "Refresh token do trình duyệt của người dùng tự sinh ra ở phía client"
+    ],
+    "a": 2,
+    "exp": "Người dùng đăng nhập và cấp quyền tại authorization server, client nhận authorization code rồi gửi code (kèm client credentials/PKCE) để lấy access token.",
+    "why": [
+      "OAuth sinh ra để client không phải biết mật khẩu người dùng.",
+      "Cookie của resource server không tham gia việc phát hành token.",
+      "",
+      "Refresh token do authorization server cấp, trình duyệt không tự sinh."
+    ]
+  },
+  {
+    "id": "M3-022",
+    "m": "M3",
+    "tag": "CORS",
+    "d": "E",
+    "q": "CORS (Cross-Origin Resource Sharing) được thực thi bởi thành phần nào?",
+    "opts": [
+      "Hệ điều hành của máy khách, dựa trên cấu hình mạng của thiết bị người dùng",
+      "Firewall ở tầng mạng, dựa trên địa chỉ IP nguồn và đích của gói tin",
+      "Hệ quản trị cơ sở dữ liệu, dựa trên tài khoản đăng nhập của ứng dụng",
+      "Trình duyệt, dựa trên header như Access-Control-Allow-Origin"
+    ],
+    "a": 3,
+    "exp": "Same-Origin Policy và CORS do trình duyệt thực thi: server khai báo origin được phép bằng header, trình duyệt quyết định cho hay chặn JavaScript đọc phản hồi.",
+    "why": [
+      "Hệ điều hành không biết gì về origin của trang web.",
+      "Firewall tầng mạng không đọc được ngữ cảnh origin của trình duyệt.",
+      "CORS không liên quan tới cơ sở dữ liệu.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-023",
+    "m": "M3",
+    "tag": "CORS",
+    "d": "M",
+    "q": "Preflight request trong CORS là gì?",
+    "opts": [
+      "Request OPTIONS trình duyệt gửi trước để hỏi server có cho phép request thật không",
+      "Request HEAD gửi sau đó để kiểm tra dung lượng của phản hồi từ server",
+      "Request GET gửi trước để tải sẵn dữ liệu vào bộ nhớ cache của trình duyệt",
+      "Request POST kèm token để xác thực danh tính của máy chủ với client"
+    ],
+    "a": 0,
+    "exp": "Với request không đơn giản (ví dụ PUT/DELETE, header tuỳ chỉnh, JSON Content-Type), trình duyệt gửi OPTIONS kèm Access-Control-Request-Method/Headers và chỉ gửi request thật nếu server cho phép.",
+    "why": [
+      "",
+      "Preflight được gửi trước chứ không phải sau và dùng OPTIONS, không phải HEAD.",
+      "Preflight là OPTIONS và không dùng để tải sẵn dữ liệu.",
+      "Preflight không phải POST và không dùng để xác thực server."
+    ]
+  },
+  {
+    "id": "M3-024",
+    "m": "M3",
+    "tag": "CORS",
+    "d": "H",
+    "q": "SPA ở https://app.example.com gọi API https://api.example.com kèm cookie (credentials: 'include'). Cấu hình CORS nào hợp lệ?",
+    "opts": [
+      "Access-Control-Allow-Origin: https://app.example.com kèm Allow-Credentials: true",
+      "Access-Control-Allow-Origin: * kèm Access-Control-Allow-Credentials: true",
+      "Chỉ cần Access-Control-Allow-Methods: * kèm Allow-Headers: * là đủ cho mọi trường hợp",
+      "Access-Control-Allow-Origin: null kèm Access-Control-Allow-Credentials: false"
+    ],
+    "a": 0,
+    "exp": "Khi request có credentials, server phải trả origin cụ thể (không phải wildcard *) và Allow-Credentials: true.",
+    "why": [
+      "",
+      "Wildcard * không được chấp nhận khi dùng credentials; trình duyệt sẽ chặn.",
+      "Allow-Methods không thay thế được Allow-Origin; thiếu Allow-Origin thì vẫn bị chặn.",
+      "Origin null và credentials false không cho phép gửi cookie từ app.example.com."
+    ]
+  },
+  {
+    "id": "M3-025",
+    "m": "M3",
+    "tag": "Web Security",
+    "d": "E",
+    "q": "Biện pháp chính để chống SQL Injection là gì?",
+    "opts": [
+      "Mã hoá Base64 chuỗi người dùng nhập trước khi ghép vào câu SQL",
+      "Dùng parameterized query (prepared statement) tách dữ liệu khỏi lệnh SQL",
+      "Ẩn thông báo lỗi chi tiết của database và trang lỗi trên website",
+      "Chỉ cho phép truy cập website qua HTTPS với chứng chỉ hợp lệ"
+    ],
+    "a": 1,
+    "exp": "Parameterized query tách dữ liệu khỏi câu lệnh SQL nên đầu vào không bao giờ được hiểu là mã SQL.",
+    "why": [
+      "Base64 chỉ là encoding và có thể giải mã, không vô hiệu hoá được SQL.",
+      "",
+      "Ẩn lỗi chỉ che bớt thông tin, lỗ hổng vẫn còn.",
+      "HTTPS bảo vệ đường truyền, không ngăn dữ liệu độc hại được gửi qua ứng dụng."
+    ]
+  },
+  {
+    "id": "M3-026",
+    "m": "M3",
+    "tag": "Web Security",
+    "d": "M",
+    "q": "Với đoạn code bên dưới, nếu req.query.name = ' OR '1'='1 thì điều gì xảy ra?",
+    "code": "const sql = \"SELECT * FROM users WHERE name = '\"\n  + req.query.name + \"'\";\ndb.query(sql);",
+    "lang": "js",
+    "opts": [
+      "Truy vấn báo lỗi cú pháp nên không trả về dữ liệu nào của bảng users",
+      "WHERE luôn đúng nên truy vấn trả về toàn bộ bảng users (SQL Injection)",
+      "Chỉ trả về những user có tên rỗng vì chuỗi đầu vào bị cắt ở dấu nháy",
+      "Chỉ trả về đúng một dòng đầu tiên của bảng users theo thứ tự khoá chính"
+    ],
+    "a": 1,
+    "exp": "Chuỗi sau khi nối là WHERE name = '' OR '1'='1' nên mệnh đề OR luôn đúng và trả mọi dòng; cần dùng tham số hoá thay vì nối chuỗi.",
+    "why": [
+      "Sau khi nối, cú pháp vẫn hợp lệ nên không phát sinh lỗi.",
+      "",
+      "Điều kiện OR '1'='1' luôn đúng nên không chỉ giới hạn ở tên rỗng.",
+      "Truy vấn không có LIMIT nên trả mọi dòng thoả điều kiện, không chỉ một dòng."
+    ]
+  },
+  {
+    "id": "M3-027",
+    "m": "M3",
+    "tag": "Web Security",
+    "d": "M",
+    "q": "Khác biệt giữa Stored XSS và Reflected XSS là gì?",
+    "opts": [
+      "Stored chỉ xảy ra trên thiết bị di động còn Reflected chỉ xảy ra trên máy tính để bàn cũ",
+      "Stored: mã độc được chạy ngay trên server còn Reflected: mã độc chạy bên trong database",
+      "Stored chỉ khai thác được qua HTTP POST còn Reflected bắt buộc phải dùng HTTP DELETE",
+      "Stored: mã độc lưu trên server, ai xem cũng dính; Reflected: nằm trong request, phản chiếu vào response"
+    ],
+    "a": 3,
+    "exp": "Stored XSS lưu payload lâu dài (DB, bình luận) nên ảnh hưởng nhiều nạn nhân. Reflected XSS cần nạn nhân bấm liên kết có payload và response phản chiếu lại nó.",
+    "why": [
+      "Hai loại XSS không phụ thuộc vào thiết bị.",
+      "XSS chạy trên trình duyệt của nạn nhân chứ không phải trên server hay trong database.",
+      "Cách gửi payload không bị giới hạn bởi POST hay DELETE.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-028",
+    "m": "M3",
+    "tag": "Web Security",
+    "d": "M",
+    "q": "Biện pháp chính để chống XSS là gì?",
+    "opts": [
+      "Chặn toàn bộ các request POST đi từ trình duyệt tới máy chủ ứng dụng",
+      "Băm mật khẩu của người dùng bằng bcrypt trước khi lưu vào cơ sở dữ liệu",
+      "Output encoding theo ngữ cảnh kết hợp Content-Security-Policy",
+      "Tắt hoàn toàn cookie trên trình duyệt của mọi người dùng truy cập"
+    ],
+    "a": 2,
+    "exp": "Mã hoá đầu ra làm dữ liệu người dùng chỉ được hiển thị như văn bản; CSP giới hạn nguồn script được chạy, giảm tác hại nếu còn lỗ hổng.",
+    "why": [
+      "Chặn POST không ngăn được XSS (payload có thể đến từ URL hoặc dữ liệu đã lưu).",
+      "Băm mật khẩu bảo vệ thông tin đăng nhập, không liên quan XSS.",
+      "",
+      "Tắt cookie phá hỏng ứng dụng mà vẫn không ngăn được chèn script."
+    ]
+  },
+  {
+    "id": "M3-029",
+    "m": "M3",
+    "tag": "Web Security",
+    "d": "M",
+    "q": "Kẻ tấn công lừa người dùng đang đăng nhập ngân hàng mở trang evil.com, trang này ngầm gửi request chuyển tiền tới ngân hàng. Đây là tấn công gì và chống bằng gì?",
+    "opts": [
+      "XSS — dùng prepared statement cho mọi câu SQL",
+      "SQL Injection — dùng Content-Security-Policy",
+      "CSRF — dùng CSRF token và cookie SameSite",
+      "Brute force — dùng mã hoá Base64 cho mật khẩu"
+    ],
+    "a": 2,
+    "exp": "CSRF lợi dụng việc trình duyệt tự gửi cookie đăng nhập. Phòng chống bằng CSRF token (kẻ tấn công không biết), SameSite cookie và kiểm tra Origin/Referer.",
+    "why": [
+      "XSS là chèn script vào trang nạn nhân; prepared statement phòng SQLi, không phải XSS.",
+      "SQL Injection tấn công câu lệnh SQL; CSP phòng chống XSS, không phải SQLi.",
+      "",
+      "Brute force là dò mật khẩu; Base64 không bảo mật được gì."
+    ]
+  },
+  {
+    "id": "M3-030",
+    "m": "M3",
+    "tag": "Web Security",
+    "d": "H",
+    "q": "Ứng dụng gán bình luận của người dùng vào trang bằng element.innerHTML = comment. Cách sửa an toàn nhất ở phía client là gì?",
+    "opts": [
+      "Dùng element.textContent = comment để chuỗi được coi là văn bản thuần",
+      "Dùng element.outerHTML thay cho innerHTML khi gán nội dung bình luận",
+      "Gán qua document.write để trình duyệt tự động lọc các thẻ độc hại",
+      "Chỉ gọi comment.trim() để loại bỏ khoảng trắng trước khi gán vào trang"
+    ],
+    "a": 0,
+    "exp": "innerHTML phân tích chuỗi thành HTML nên có thể thực thi payload (DOM XSS). textContent chỉ chèn văn bản thuần, không phân tích thành thẻ.",
+    "why": [
+      "",
+      "outerHTML cũng phân tích chuỗi thành HTML nên vẫn dính XSS.",
+      "document.write không lọc gì và còn nguy hiểm hơn.",
+      "trim() chỉ cắt khoảng trắng đầu cuối, không loại bỏ mã độc."
+    ]
+  },
+  {
+    "id": "M3-031",
+    "m": "M3",
+    "tag": "Crypto",
+    "d": "E",
+    "q": "Base64 thuộc nhóm nào dưới đây?",
+    "opts": [
+      "Hashing một chiều — không thể khôi phục lại dữ liệu ban đầu từ chuỗi kết quả",
+      "Encoding — chuyển đổi định dạng, giải ngược được không cần khoá",
+      "Mã hoá đối xứng — dùng chung một khoá bí mật cho cả hai chiều xử lý",
+      "Mã hoá bất đối xứng — dùng cặp khoá công khai và khoá riêng tư"
+    ],
+    "a": 1,
+    "exp": "Base64 chỉ biến dữ liệu nhị phân thành chuỗi ký tự in được; ai cũng giải mã được nên không cung cấp bảo mật.",
+    "why": [
+      "Hashing là một chiều, trong khi Base64 giải mã được.",
+      "",
+      "Mã hoá đối xứng cần khoá bí mật, Base64 không dùng khoá.",
+      "Mã hoá bất đối xứng dùng cặp khoá, Base64 không dùng khoá."
+    ]
+  },
+  {
+    "id": "M3-032",
+    "m": "M3",
+    "tag": "Crypto",
+    "d": "M",
+    "q": "Cách lưu mật khẩu người dùng nào là đúng nhất?",
+    "opts": [
+      "Mã hoá AES-256 bằng một khoá chung đặt cố định trong mã nguồn",
+      "Băm SHA-256 không salt để tra cứu và so sánh nhanh theo từng chuỗi",
+      "Mã hoá Base64 để dễ giải mã lại khi người dùng quên mật khẩu",
+      "Băm bằng bcrypt hoặc argon2 với salt riêng và cost factor đủ lớn"
+    ],
+    "a": 3,
+    "exp": "Mật khẩu phải băm một chiều bằng thuật toán chậm có salt (bcrypt, argon2, scrypt) để chống rainbow table và brute force.",
+    "why": [
+      "Mã hoá giải ngược được; lộ khoá là lộ toàn bộ mật khẩu.",
+      "SHA-256 không salt rất nhanh nên dễ bị dò và tra bảng rainbow.",
+      "Base64 không phải bảo mật, ai cũng đọc được.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-033",
+    "m": "M3",
+    "tag": "Crypto",
+    "d": "M",
+    "q": "Điểm khác nhau giữa AES và RSA là gì?",
+    "opts": [
+      "AES là bất đối xứng dùng cặp khoá công khai/riêng tư; RSA là đối xứng dùng một khoá",
+      "Cả AES và RSA đều là hàm băm một chiều, không thể giải ngược về dữ liệu gốc",
+      "AES là đối xứng (một khoá, nhanh); RSA là bất đối xứng (cặp khoá công khai/riêng tư)",
+      "AES chỉ dùng để tạo chữ ký số còn RSA chỉ dùng để nén dữ liệu truyền đi"
+    ],
+    "a": 2,
+    "exp": "AES (đối xứng) mã hoá/giải mã cùng một khoá, phù hợp dữ liệu lớn. RSA (bất đối xứng) dùng khoá công khai/riêng tư, hay dùng để trao đổi khoá hoặc ký số.",
+    "why": [
+      "Đảo ngược vai trò: AES là đối xứng, RSA mới là bất đối xứng.",
+      "Cả hai là mã hoá giải ngược được; hàm băm mới là một chiều.",
+      "",
+      "AES dùng để mã hoá dữ liệu, RSA dùng cho trao đổi khoá/ký số; không bên nào dùng để nén."
+    ]
+  },
+  {
+    "id": "M3-034",
+    "m": "M3",
+    "tag": "Crypto",
+    "d": "H",
+    "q": "HTTPS/TLS bảo đảm điều nào sau đây?",
+    "opts": [
+      "Ngăn chặn hoàn toàn các lỗ hổng SQL Injection và XSS ngay cả khi mã nguồn viết sai",
+      "Mã hoá đường truyền, xác thực server, toàn vẹn dữ liệu; không chặn được SQLi và XSS",
+      "Chỉ có tác dụng nén dữ liệu để trang web được tải nhanh hơn trên mạng di động",
+      "Mã hoá toàn bộ dữ liệu đang được lưu trữ bên trong cơ sở dữ liệu của server"
+    ],
+    "a": 1,
+    "exp": "TLS bảo vệ dữ liệu khi truyền (bảo mật, xác thực server, toàn vẹn). Lỗ hổng ở tầng ứng dụng vẫn cần được xử lý bằng code an toàn.",
+    "why": [
+      "Dữ liệu độc hại vẫn đi qua kênh mã hoá nên SQLi và XSS vẫn có thể xảy ra.",
+      "",
+      "Mục tiêu của TLS là bảo mật và xác thực, không phải nén.",
+      "TLS bảo vệ dữ liệu đang truyền, không phải dữ liệu lưu trữ."
+    ]
+  },
+  {
+    "id": "M3-035",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "M",
+    "q": "Thứ tự in ra của đoạn Node.js dưới đây là gì?",
+    "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nprocess.nextTick(() => console.log('D'));\nconsole.log('E');",
+    "lang": "js",
+    "opts": [
+      "A, E, B, C, D",
+      "A, D, E, C, B",
+      "A, E, C, D, B",
+      "A, E, D, C, B"
+    ],
+    "a": 3,
+    "exp": "Code đồng bộ chạy trước (A, E). Sau đó process.nextTick (D) được xử lý trước hàng đợi microtask của Promise (C), cuối cùng mới tới callback setTimeout (B) ở pha timers.",
+    "why": [
+      "setTimeout là macrotask nên chạy sau cả nextTick và Promise.",
+      "nextTick chỉ chạy sau khi code đồng bộ hiện tại kết thúc, nên E in trước D.",
+      "nextTick có ưu tiên cao hơn microtask của Promise nên D đứng trước C.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-036",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "H",
+    "q": "Thứ tự in ra của đoạn Node.js dưới đây là gì?",
+    "code": "setTimeout(() => console.log(1), 0);\nPromise.resolve().then(() => {\n  console.log(2);\n  process.nextTick(() => console.log(3));\n}).then(() => console.log(4));\nprocess.nextTick(() => console.log(5));\nconsole.log(6);",
+    "lang": "js",
+    "opts": [
+      "6, 2, 4, 5, 3, 1",
+      "6, 5, 2, 4, 3, 1",
+      "6, 5, 2, 3, 4, 1",
+      "1, 6, 5, 2, 4, 3"
+    ],
+    "a": 1,
+    "exp": "Code đồng bộ in 6. Hàng đợi nextTick chạy trước (5), rồi microtask Promise: in 2. Microtask kế tiếp (then in 4) được xử lý ngay trong cùng lượt dọn microtask, sau đó nextTick mới thêm (3) chạy, cuối cùng là setTimeout (1).",
+    "why": [
+      "nextTick được xử lý trước microtask Promise nên 5 đứng trước 2.",
+      "",
+      "Callback nextTick đăng ký bên trong microtask chỉ chạy sau khi hàng đợi microtask hiện tại (gồm then in 4) được dọn xong.",
+      "setTimeout là macrotask nên chạy sau khi các nextTick và microtask đã xong."
+    ]
+  },
+  {
+    "id": "M3-037",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "E",
+    "q": "Kết quả của đoạn code dưới đây là gì?",
+    "code": "console.log(0 == '0', 0 === '0',\n  null == undefined, null === undefined);",
+    "lang": "js",
+    "opts": [
+      "true true true false",
+      "false false true false",
+      "true false true false",
+      "true false false false"
+    ],
+    "a": 2,
+    "exp": "== ép kiểu nên 0 == '0' là true; === so sánh cả kiểu nên false. null == undefined là true nhưng null === undefined là false.",
+    "why": [
+      "0 === '0' là false vì khác kiểu (number và string).",
+      "0 == '0' là true sau khi ép kiểu nên giá trị đầu không thể là false.",
+      "",
+      "null == undefined là true theo quy tắc ép kiểu đặc biệt của ==."
+    ]
+  },
+  {
+    "id": "M3-038",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "M",
+    "q": "Kết quả của đoạn code dưới đây là gì (hai dòng in ra theo thứ tự)?",
+    "code": "console.log(a);\nvar a = 1;\ntry { console.log(b); } catch (e) { console.log(e.name); }\nlet b = 2;",
+    "lang": "js",
+    "opts": [
+      "undefined rồi undefined",
+      "undefined rồi ReferenceError",
+      "undefined rồi TypeError",
+      "ReferenceError ở cả hai dòng"
+    ],
+    "a": 1,
+    "exp": "var được hoist và khởi tạo undefined nên in undefined. let cũng được hoist nhưng nằm trong Temporal Dead Zone tới dòng khai báo, truy cập trước đó ném ReferenceError.",
+    "why": [
+      "let không có giá trị undefined trước khi khai báo; nó ở TDZ nên ném lỗi.",
+      "",
+      "Truy cập biến let trước khi khai báo ném ReferenceError (TDZ), không phải TypeError.",
+      "var được hoist nên dòng đầu in undefined chứ không ném lỗi; lỗi của b đã được try/catch bắt."
+    ]
+  },
+  {
+    "id": "M3-039",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "M",
+    "q": "Hai dòng in ra của đoạn code dưới đây lần lượt là gì?",
+    "code": "const fns = [];\nfor (var i = 0; i < 3; i++) fns.push(() => i);\nconsole.log(fns.map(f => f()).join());\nconst gs = [];\nfor (let j = 0; j < 3; j++) gs.push(() => j);\nconsole.log(gs.map(f => f()).join());",
+    "lang": "js",
+    "opts": [
+      "0,1,2 rồi 0,1,2",
+      "3,3,3 rồi 3,3,3",
+      "3,3,3 rồi 0,1,2",
+      "0,1,2 rồi 3,3,3"
+    ],
+    "a": 2,
+    "exp": "var có phạm vi hàm nên mọi closure dùng chung một i (sau vòng lặp là 3). let tạo binding mới cho mỗi lần lặp nên mỗi closure giữ giá trị riêng 0,1,2.",
+    "why": [
+      "Với var, mọi closure cùng đọc một biến i nên dòng đầu không thể là 0,1,2.",
+      "Với let, mỗi vòng có biến riêng nên dòng hai không thể là 3,3,3.",
+      "",
+      "Đảo ngược: var cho 3,3,3 còn let cho 0,1,2."
+    ]
+  },
+  {
+    "id": "M3-040",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "M",
+    "q": "Ba dòng in ra của đoạn code dưới đây lần lượt là gì?",
+    "code": "const user = {\n  name: 'An',\n  hello() { return this.name; }\n};\nconst h = user.hello;\nconsole.log(user.hello());\nconsole.log(h.call({ name: 'Binh' }));\nconst b = h.bind(user);\nconsole.log(b.call({ name: 'Cuong' }));",
+    "lang": "js",
+    "opts": [
+      "An, Binh, An",
+      "An, Binh, Cuong",
+      "An, An, An",
+      "undefined, Binh, Cuong"
+    ],
+    "a": 0,
+    "exp": "this phụ thuộc cách gọi. call gán this = { name: 'Binh' }. Hàm đã bind(user) có this cố định, nên call tiếp theo không đổi được và vẫn trả 'An'.",
+    "why": [
+      "",
+      "Hàm được bind có this cố định, call không ghi đè được nên dòng 3 không phải Cuong.",
+      "call gán this cho object mới nên dòng 2 là Binh chứ không phải An.",
+      "Dòng 1 gọi user.hello() nên this là user và trả 'An', không phải undefined."
+    ]
+  },
+  {
+    "id": "M3-041",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "E",
+    "q": "Kết quả của dòng code dưới đây là gì?",
+    "code": "console.log(typeof null, typeof undefined,\n  typeof [], typeof function () {});",
+    "lang": "js",
+    "opts": [
+      "object undefined object function",
+      "null undefined array function",
+      "object undefined array function",
+      "null undefined object object"
+    ],
+    "a": 0,
+    "exp": "typeof null trả 'object' (lỗi lịch sử của JavaScript); mảng cũng là 'object'; hàm trả 'function'.",
+    "why": [
+      "",
+      "typeof null là 'object' chứ không phải 'null', và typeof [] cũng là 'object'.",
+      "typeof [] là 'object' vì typeof không có kết quả 'array'.",
+      "typeof null là 'object' chứ không phải 'null', và typeof một hàm là 'function'."
+    ]
+  },
+  {
+    "id": "M3-042",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "M",
+    "q": "Giá trị in ra của đoạn code dưới đây là bao nhiêu?",
+    "code": "const a = [1, 2, 3, 4, 5];\nconst r = a.filter(x => x % 2)\n  .map(x => x * 2)\n  .reduce((s, x) => s + x, 0);\nconsole.log(r);",
+    "lang": "js",
+    "opts": [
+      "9",
+      "12",
+      "18",
+      "30"
+    ],
+    "a": 2,
+    "exp": "filter(x => x % 2) giữ 1, 3, 5. map nhân đôi thành 2, 6, 10. reduce cộng lại được 18.",
+    "why": [
+      "9 là tổng các số lẻ trước khi nhân đôi, bỏ qua bước map.",
+      "12 là tổng của các số chẵn gốc (2 + 4) nhân đôi, nhưng filter giữ số lẻ.",
+      "",
+      "30 là tổng 1..5 nhân đôi, bỏ qua bước filter."
+    ]
+  },
+  {
+    "id": "M3-043",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "H",
+    "q": "Đoạn code async/await dưới đây in ra những gì (theo thứ tự)?",
+    "code": "async function f() { throw new Error('x'); }\nasync function main() {\n  try { await f(); console.log('A'); } catch (e) { console.log('B'); }\n  const r = await f().catch(() => 'C');\n  console.log(r);\n  try { return f(); } catch (e) { console.log('D'); }\n}\nmain().catch(() => console.log('E'));",
+    "lang": "js",
+    "opts": [
+      "B, C, E",
+      "B, C, D",
+      "A, C, E",
+      "B, C, D, E"
+    ],
+    "a": 0,
+    "exp": "await f() ném lỗi nên vào catch in B. f().catch(...) trả 'C'. Trong try cuối, return f() không có await nên Promise bị reject thoát khỏi try, catch bên trong không bắt được; lỗi lan ra main().catch và in E.",
+    "why": [
+      "",
+      "return f() không await nên catch D không chạy; lỗi được bắt ở main().catch.",
+      "Dòng đầu f() ném lỗi trước console.log('A') nên A không bao giờ được in.",
+      "return f() không có await nên khối catch quanh nó không chạy, D không được in; lỗi được bắt ở main().catch nên E mới in."
+    ]
+  },
+  {
+    "id": "M3-044",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "M",
+    "q": "Node.js xử lý đồng thời nhiều request I/O như thế nào?",
+    "opts": [
+      "Mỗi request tạo một thread riêng chạy mã JavaScript song song với các request khác trên server",
+      "Mỗi request được tự động fork thành một process con độc lập để xử lý riêng rồi trả kết quả",
+      "Một luồng chính chạy event loop; libuv giao I/O cho OS hoặc thread pool, callback quay về sau",
+      "Luồng chính bị chặn cho tới khi mỗi truy vấn I/O hoàn tất rồi mới nhận request tiếp theo"
+    ],
+    "a": 2,
+    "exp": "Node.js chạy JavaScript trên một luồng và dùng libuv (event loop, thread pool) để thực hiện I/O không chặn; kết quả trả về qua callback/Promise.",
+    "why": [
+      "Code JavaScript của Node chạy trên một luồng chính, không tạo thread cho mỗi request.",
+      "Node không tự fork process cho từng request (cần cluster/worker nếu muốn).",
+      "",
+      "I/O không chặn là lý do Node xử lý nhiều kết nối bằng một luồng."
+    ]
+  },
+  {
+    "id": "M3-045",
+    "m": "M3",
+    "tag": "JavaScript",
+    "d": "M",
+    "q": "Hai giá trị in ra của đoạn code dưới đây là gì?",
+    "code": "const a = { x: 1, n: { y: 1 } };\nconst b = { ...a };\nb.x = 2;\nb.n.y = 2;\nconsole.log(a.x, a.n.y);",
+    "lang": "js",
+    "opts": [
+      "1 1",
+      "2 2",
+      "1 2",
+      "2 1"
+    ],
+    "a": 2,
+    "exp": "Spread chỉ sao chép nông (shallow copy). b.x là bản sao giá trị nên a.x vẫn 1; b.n và a.n cùng tham chiếu một object nên a.n.y bị đổi thành 2.",
+    "why": [
+      "Object lồng nhau được chia sẻ tham chiếu nên a.n.y bị đổi theo.",
+      "a.x không đổi vì thuộc tính nguyên thủy được sao chép giá trị.",
+      "",
+      "a.x không đổi nên không thể là 2, và a.n.y bị đổi nên không thể là 1."
+    ]
+  },
+  {
+    "id": "M3-046",
+    "m": "M3",
+    "tag": "C#",
+    "d": "M",
+    "q": "Đoạn C# dưới đây in ra gì?",
+    "code": "struct P { public int X; }\nclass Q { public int X; }\n// trong Main:\nvar p1 = new P { X = 1 }; var p2 = p1; p2.X = 9;\nvar q1 = new Q { X = 1 }; var q2 = q1; q2.X = 9;\nConsole.WriteLine($\"{p1.X} {q1.X}\");",
+    "lang": "csharp",
+    "opts": [
+      "9 9",
+      "1 1",
+      "9 1",
+      "1 9"
+    ],
+    "a": 3,
+    "exp": "struct là value type nên gán p2 = p1 sao chép giá trị; sửa p2 không ảnh hưởng p1 (1). class là reference type nên q1 và q2 cùng trỏ một object; sửa q2 làm q1.X cũng thành 9.",
+    "why": [
+      "p1 là struct được sao chép nên p1.X vẫn là 1, không thể là 9.",
+      "q1 và q2 cùng tham chiếu một object nên q1.X đổi thành 9, không còn là 1.",
+      "Kết quả đảo ngược: struct mới là kiểu không bị ảnh hưởng, class thì có.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-047",
+    "m": "M3",
+    "tag": "C#",
+    "d": "E",
+    "q": "Đoạn C# dưới đây in ra gì?",
+    "code": "string s = \"abc\";\nstring t = s;\ns += \"d\";\nConsole.WriteLine(t + \" \" + s);",
+    "lang": "csharp",
+    "opts": [
+      "abc abcd",
+      "abcd abcd",
+      "abc abc",
+      "abcd abc"
+    ],
+    "a": 0,
+    "exp": "string là immutable: s += \"d\" tạo ra một chuỗi mới và gán lại cho s, còn t vẫn trỏ tới chuỗi cũ \"abc\".",
+    "why": [
+      "",
+      "t vẫn trỏ tới chuỗi cũ nên không thể là abcd.",
+      "s đã được gán chuỗi mới nên không còn là abc.",
+      "Đảo ngược: t không thể là abcd còn s không thể là abc."
+    ]
+  },
+  {
+    "id": "M3-048",
+    "m": "M3",
+    "tag": "C#",
+    "d": "H",
+    "q": "Đoạn C# dưới đây (dùng System.Linq) in ra hai số nào?",
+    "code": "var list = new List<int> { 1, 2, 3 };\nvar q = list.Where(x => x > 1);\nlist.Add(4);\nConsole.WriteLine(q.Count());\nvar r = list.Where(x => x > 1).ToList();\nlist.Add(5);\nConsole.WriteLine(r.Count);",
+    "lang": "csharp",
+    "opts": [
+      "2 rồi 3",
+      "3 rồi 3",
+      "3 rồi 4",
+      "2 rồi 2"
+    ],
+    "a": 1,
+    "exp": "Where trì hoãn thực thi (deferred execution): q chỉ được duyệt khi gọi Count(), lúc này list là 1,2,3,4 nên có 3 phần tử lớn hơn 1. ToList() thực thi ngay lập tức nên r là bản chụp [2,3,4], Add(5) sau đó không ảnh hưởng.",
+    "why": [
+      "Số đầu là 3, không phải 2, vì q được tính tại thời điểm Count() sau khi đã Add(4).",
+      "",
+      "r đã được ToList() thực thi ngay nên không thấy phần tử 5 thêm sau.",
+      "Cả hai số đều sai: q cho 3 vì Count() chạy sau Add(4), và r cũng là 3 nhờ ToList()."
+    ]
+  },
+  {
+    "id": "M3-049",
+    "m": "M3",
+    "tag": "C#",
+    "d": "M",
+    "q": "Câu lệnh using trong C# (ví dụ using var conn = new SqlConnection(...)) đảm bảo điều gì?",
+    "opts": [
+      "Gọi Dispose() khi ra khỏi phạm vi, kể cả khi có exception",
+      "Ép Garbage Collector chạy ngay để giải phóng bộ nhớ managed",
+      "Chuyển đối tượng từ reference type sang kiểu value type",
+      "Ngăn đối tượng bị các biến khác cùng tham chiếu tới"
+    ],
+    "a": 0,
+    "exp": "using áp dụng cho IDisposable: trình biên dịch sinh khối try/finally để gọi Dispose() giải phóng tài nguyên không được quản lý như kết nối, file, socket.",
+    "why": [
+      "",
+      "using không ép GC chạy; nó chỉ gọi Dispose() để giải phóng tài nguyên.",
+      "using không thay đổi kiểu của đối tượng.",
+      "using không ngăn tham chiếu khác; nó chỉ lo việc dọn tài nguyên."
+    ]
+  },
+  {
+    "id": "M3-050",
+    "m": "M3",
+    "tag": "C#",
+    "d": "E",
+    "q": "Garbage Collector (GC) trong .NET làm nhiệm vụ gì?",
+    "opts": [
+      "Giải phóng file handle và socket ngay lập tức khi biến ra khỏi phạm vi sử dụng",
+      "Biên dịch mã IL sang mã máy trước khi chương trình bắt đầu thực thi",
+      "Kiểm tra cú pháp của mã nguồn C# ngay tại thời điểm build ứng dụng",
+      "Tự động thu hồi bộ nhớ managed heap của các đối tượng không còn được tham chiếu"
+    ],
+    "a": 3,
+    "exp": "GC của CLR quản lý managed heap, tự dọn các object không còn đường tham chiếu. Tài nguyên không quản lý (file, socket) vẫn cần Dispose/using.",
+    "why": [
+      "File handle, socket không được GC giải phóng đúng lúc; cần IDisposable/using.",
+      "Biên dịch IL sang mã máy là việc của JIT compiler, không phải GC.",
+      "Kiểm tra cú pháp là việc của compiler lúc build.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-051",
+    "m": "M3",
+    "tag": "C#",
+    "d": "M",
+    "q": "Đoạn C# dưới đây in ra gì?",
+    "code": "int i = 10;\nobject o = i;\ni = 20;\nConsole.WriteLine((int)o + \" \" + i);",
+    "lang": "csharp",
+    "opts": [
+      "20 20",
+      "10 10",
+      "20 10",
+      "10 20"
+    ],
+    "a": 3,
+    "exp": "Gán object o = i thực hiện boxing: giá trị 10 được sao chép vào một đối tượng trên heap. Đổi i sau đó không ảnh hưởng bản đã boxing, nên (int)o là 10 còn i là 20.",
+    "why": [
+      "Bản đã boxing là một bản sao nên không đổi theo i; (int)o không thể là 20.",
+      "i đã được gán 20 nên i không còn là 10.",
+      "Đảo ngược: (int)o giữ nguyên 10 còn i mới là 20.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-052",
+    "m": "M3",
+    "tag": "C#",
+    "d": "M",
+    "q": "Từ khoá await trong phương thức async của C# thực hiện điều gì khi gặp Task chưa hoàn thành?",
+    "opts": [
+      "Luôn tạo một thread mới chạy song song cho mỗi lần gặp await trong phương thức",
+      "Chặn thread hiện tại cho đến khi Task hoàn thành rồi mới chạy tiếp phần mã phía sau",
+      "Trả thread hiện tại về cho việc khác, phần sau await chạy tiếp khi Task hoàn thành",
+      "Chạy ngay phần mã sau await trước khi Task kịp hoàn thành công việc của nó"
+    ],
+    "a": 2,
+    "exp": "await không chặn thread: phương thức tạm dừng và trả quyền điều khiển cho caller, phần còn lại được đăng ký làm continuation chạy khi Task hoàn thành.",
+    "why": [
+      "await không bắt buộc tạo thread mới; với I/O thường không cần thread nào chờ.",
+      "Chặn thread là hành vi của .Result hoặc .Wait(), không phải await.",
+      "",
+      "Phần sau await chỉ chạy sau khi Task hoàn thành."
+    ]
+  },
+  {
+    "id": "M3-053",
+    "m": "M3",
+    "tag": "PHP",
+    "d": "H",
+    "q": "Trong PHP 8.x, bốn lệnh var_dump dưới đây in ra theo thứ tự nào?",
+    "code": "var_dump(0 == \"a\");\nvar_dump(\"1\" == \"01\");\nvar_dump(\"10\" == \"1e1\");\nvar_dump(100 == \"1e2\");",
+    "lang": "php",
+    "opts": [
+      "true, true, true, true",
+      "false, true, true, true",
+      "false, false, true, true",
+      "false, true, false, true"
+    ],
+    "a": 1,
+    "exp": "PHP 8 so sánh số với chuỗi không phải số theo kiểu chuỗi nên 0 == \"a\" là false. Hai chuỗi số \"1\" và \"01\" được so sánh dạng số nên true; \"10\" == \"1e1\" và 100 == \"1e2\" cũng là true.",
+    "why": [
+      "true cho 0 == \"a\" là hành vi của PHP 7; PHP 8 đã thay đổi thành false.",
+      "",
+      "\"1\" == \"01\" là so sánh hai chuỗi số nên bằng nhau (true).",
+      "\"10\" == \"1e1\" đều là chuỗi số, được so sánh theo giá trị 10 = 10.0 nên true."
+    ]
+  },
+  {
+    "id": "M3-054",
+    "m": "M3",
+    "tag": "PHP",
+    "d": "M",
+    "q": "Với PHP 7.3 trở lên, đoạn code dưới đây in ra gì?",
+    "code": "$a = [3 => 'x', 'k' => 'y'];\n$a[] = 'z';\necho count($a) . ' ' . array_key_last($a);",
+    "lang": "php",
+    "opts": [
+      "3 3",
+      "2 4",
+      "3 k",
+      "3 4"
+    ],
+    "a": 3,
+    "exp": "Mảng PHP là ordered map. Khi dùng $a[] PHP lấy khoá nguyên lớn nhất hiện có (3) cộng 1 nên khoá mới là 4. Mảng có 3 phần tử và array_key_last trả khoá 4. Toán tử . nối chuỗi.",
+    "why": [
+      "Khoá mới là 4 chứ không phải 3 vì 3 đã tồn tại.",
+      "Mảng có 3 phần tử sau khi thêm, không phải 2.",
+      "Phần tử cuối là 'z' với khoá 4; khoá 'k' nằm ở giữa.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-055",
+    "m": "M3",
+    "tag": "PHP",
+    "d": "E",
+    "q": "Trong PHP, $this được dùng ở đâu và để làm gì?",
+    "opts": [
+      "Trong phương thức static của class để truy cập các thuộc tính của lớp",
+      "Ở phạm vi toàn cục để tham chiếu tới script PHP đang được thực thi",
+      "Chỉ trong hàm khởi tạo constructor để tham chiếu tới lớp cha của đối tượng",
+      "Trong phương thức non-static của class, tham chiếu tới đối tượng hiện tại"
+    ],
+    "a": 3,
+    "exp": "$this là tham chiếu tới instance hiện tại trong phương thức không static; phương thức static không có $this và dùng self:: hoặc static::.",
+    "why": [
+      "Phương thức static không có $this vì không gắn với instance nào.",
+      "Ở phạm vi toàn cục không có đối tượng hiện tại nên không có $this.",
+      "Lớp cha được truy cập bằng parent::, còn $this là instance hiện tại.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-056",
+    "m": "M3",
+    "tag": "PHP",
+    "d": "M",
+    "q": "Cách dùng PDO nào chống SQL Injection đúng?",
+    "opts": [
+      "$stmt = $pdo->query(\"SELECT * FROM users WHERE id = \" . $id); $stmt->fetch();",
+      "$s = $pdo->prepare('SELECT * FROM users WHERE id = ?'); $s->execute([$id]);",
+      "$pdo->query('SELECT * FROM users WHERE id = ' . addslashes($id) . ' LIMIT 1');",
+      "$s = $pdo->prepare(\"SELECT * FROM users WHERE id = $id\"); $s->execute([]);"
+    ],
+    "a": 1,
+    "exp": "Prepared statement gửi câu SQL và dữ liệu tách biệt; giá trị bind không bao giờ được hiểu là mã SQL.",
+    "why": [
+      "Nối trực tiếp biến vào chuỗi SQL cho phép chèn mã độc.",
+      "",
+      "addslashes không đủ an toàn (ví dụ với charset đa byte hoặc số) và vẫn là nối chuỗi.",
+      "prepare() nhưng vẫn nội suy $id vào chuỗi SQL nên vẫn bị SQL Injection; phải dùng placeholder và truyền giá trị qua execute()."
+    ]
+  },
+  {
+    "id": "M3-057",
+    "m": "M3",
+    "tag": "PHP",
+    "d": "E",
+    "q": "Cách nào đúng để dùng $_SESSION trong PHP?",
+    "opts": [
+      "Chỉ cần gán $_SESSION['k'] = $v ở bất kỳ file nào, PHP tự khởi tạo session cho mỗi request",
+      "Gọi session_start() sau khi đã in HTML ra trình duyệt thì vẫn luôn chạy bình thường",
+      "Lưu toàn bộ nội dung $_SESSION trực tiếp trong cookie phía trình duyệt người dùng",
+      "Gọi session_start() trước mọi output; dữ liệu nằm ở server, cookie chỉ giữ session id"
+    ],
+    "a": 3,
+    "exp": "session_start() khởi tạo hoặc nối tiếp phiên; nó gửi cookie nên phải chạy trước mọi output. Dữ liệu session nằm trên server, cookie chỉ chứa session id.",
+    "why": [
+      "Không gọi session_start() thì $_SESSION không được nạp/lưu.",
+      "Nếu đã có output, header Set-Cookie không gửi được và PHP báo cảnh báo headers already sent.",
+      "Cookie chỉ chứa session id; dữ liệu session lưu ở server.",
+      ""
+    ]
+  },
+  {
+    "id": "M3-058",
+    "m": "M3",
+    "tag": "Java",
+    "d": "M",
+    "q": "Đoạn Java dưới đây in ra gì?",
+    "code": "String a = \"hi\";\nString b = \"hi\";\nString c = new String(\"hi\");\nSystem.out.println((a == b) + \" \"\n  + (a == c) + \" \" + a.equals(c));",
+    "lang": "java",
+    "opts": [
+      "true false true",
+      "true true true",
+      "false false true",
+      "true false false"
+    ],
+    "a": 0,
+    "exp": "Literal \"hi\" nằm trong String pool nên a == b là true. new String(\"hi\") tạo object mới trên heap nên a == c là false. equals so sánh nội dung nên true.",
+    "why": [
+      "",
+      "a == c so sánh tham chiếu, và c là object mới nên không bằng a.",
+      "a và b cùng trỏ một chuỗi trong pool nên a == b là true, không phải false.",
+      "equals so sánh nội dung nên a.equals(c) là true."
+    ]
+  },
+  {
+    "id": "M3-059",
+    "m": "M3",
+    "tag": "Java",
+    "d": "E",
+    "q": "Mối quan hệ đúng giữa JVM, JRE và JDK là gì?",
+    "opts": [
+      "JRE gồm JDK và trình biên dịch javac; JVM chỉ là một thư viện hỗ trợ",
+      "JDK gồm JRE cùng công cụ phát triển (javac); JRE gồm JVM và thư viện chạy",
+      "JVM gồm JDK và JRE, đồng thời chạy trực tiếp mã nguồn .java không biên dịch",
+      "JDK chỉ dùng để chạy ứng dụng, còn JRE dùng để biên dịch mã nguồn"
+    ],
+    "a": 1,
+    "exp": "JVM thực thi bytecode; JRE = JVM + thư viện lớp cần để chạy; JDK = JRE + công cụ phát triển (javac, jar, debugger).",
+    "why": [
+      "JRE nằm trong JDK, không phải ngược lại; JVM là máy ảo chứ không phải thư viện.",
+      "",
+      "JVM chạy bytecode (.class), không chạy trực tiếp mã nguồn .java.",
+      "JRE dùng để chạy còn JDK dùng để phát triển và biên dịch."
+    ]
+  },
+  {
+    "id": "M3-060",
+    "m": "M3",
+    "tag": "Java",
+    "d": "H",
+    "q": "Đoạn Java dưới đây in ra gì?",
+    "code": "String s = \"a\";\nString t = s + \"b\";\nString u = \"ab\";\nfinal String f = \"a\";\nString v = f + \"b\";\nSystem.out.println((t == u) + \" \" + (v == u));",
+    "lang": "java",
+    "opts": [
+      "false true",
+      "true true",
+      "true false",
+      "false false"
+    ],
+    "a": 0,
+    "exp": "t = s + \"b\" với s không phải hằng được nối lúc chạy nên tạo object mới, t == u là false. f là biến final khởi tạo bằng hằng nên f + \"b\" là constant expression, được trình biên dịch gộp thành \"ab\" và dùng chuỗi trong pool, nên v == u là true.",
+    "why": [
+      "",
+      "t được nối lúc chạy từ biến không phải hằng nên là object mới, t == u là false.",
+      "Đảo ngược: biến thường cho false, còn biến final hằng cho true.",
+      "f + \"b\" là constant expression được gộp lúc biên dịch nên v == u là true."
+    ]
+  }
+]

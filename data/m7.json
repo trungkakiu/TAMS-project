@@ -1,0 +1,1060 @@
+[
+ {
+  "id": "M7-001",
+  "m": "M7",
+  "tag": "Thuật ngữ",
+  "d": "E",
+  "q": "Which statement correctly defines \"latency\" of a web service?",
+  "opts": [
+   "The number of requests the service can process in one second under load.",
+   "The percentage of time the service stays up during a month.",
+   "The time one request needs, from being sent until its response arrives.",
+   "The amount of data stored in the service database."
+  ],
+  "a": 2,
+  "exp": "Latency (độ trễ) là thời gian chờ của MỘT yêu cầu từ lúc gửi đến lúc nhận phản hồi, tính bằng ms. Throughput (thông lượng) là số yêu cầu xử lý được trong một đơn vị thời gian.",
+  "why": [
+   "Đó là throughput (thông lượng), không phải latency.",
+   "Đó là availability/uptime (độ sẵn sàng).",
+   "",
+   "Đó là dung lượng lưu trữ (storage), không liên quan đến độ trễ."
+  ]
+ },
+ {
+  "id": "M7-002",
+  "m": "M7",
+  "tag": "Thuật ngữ",
+  "d": "E",
+  "q": "The release notes say: \"The getUser() method is deprecated.\" What does this mean?",
+  "opts": [
+   "It still works for now, but you should switch to a newer method.",
+   "It was introduced recently and is the method that developers recommend now.",
+   "It was already deleted and always throws an exception.",
+   "It can only be called by users with administrator rights."
+  ],
+  "a": 0,
+  "exp": "Deprecated (lỗi thời, không khuyến khích dùng) nghĩa là tính năng vẫn hoạt động nhưng sẽ bị gỡ ở phiên bản sau, nên cần chuyển sang cách thay thế.",
+  "why": [
+   "",
+   "Method mới và được khuyến nghị thì không gọi là deprecated.",
+   "Deprecated chưa phải đã bị xoá; nó vẫn chạy, chỉ sắp bị loại bỏ.",
+   "Deprecated nói về vòng đời của API, không liên quan đến quyền admin."
+  ]
+ },
+ {
+  "id": "M7-003",
+  "m": "M7",
+  "tag": "Thuật ngữ",
+  "d": "E",
+  "q": "A developer says: \"I will refactor this class this afternoon.\" What will the developer do?",
+  "opts": [
+   "Add a new feature that users have requested for a long time.",
+   "Delete the class together with all of its unit tests.",
+   "Deploy the class to the production servers today.",
+   "Restructure the code to improve its design without changing its behavior."
+  ],
+  "a": 3,
+  "exp": "Refactor (tái cấu trúc mã) là cải thiện cấu trúc, dễ đọc, dễ bảo trì mà KHÔNG đổi hành vi bên ngoài. Test hiện có giúp chắc chắn hành vi không đổi.",
+  "why": [
+   "Thêm tính năng mới là phát triển feature, không phải refactor.",
+   "Xoá code và test không phải refactor; refactor vẫn giữ test để kiểm chứng.",
+   "Deploy là triển khai; refactor chỉ là cải tổ cấu trúc code.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-004",
+  "m": "M7",
+  "tag": "Thuật ngữ",
+  "d": "M",
+  "q": "An HTTP operation is described as \"idempotent\". What does this guarantee?",
+  "opts": [
+   "The request body is encrypted so nobody can read it in transit.",
+   "Repeating the same request leaves the server in the same state as one call.",
+   "The request can be sent only once; a second call is always rejected by the server.",
+   "The response body is always identical, even if the data was changed."
+  ],
+  "a": 1,
+  "exp": "Idempotent (luỹ đẳng) nghĩa là gọi lặp N lần cho kết quả trạng thái giống gọi 1 lần. Ví dụ PUT, DELETE là idempotent; POST thường không. Nhờ vậy client có thể retry (thử lại) an toàn.",
+  "why": [
+   "Mã hoá liên quan HTTPS/TLS, không phải tính idempotent.",
+   "",
+   "Idempotent cho phép gọi lặp lại an toàn, không cấm gọi lại.",
+   "Idempotent nói về trạng thái server, không phải nội dung phản hồi luôn giống nhau."
+  ]
+ },
+ {
+  "id": "M7-005",
+  "m": "M7",
+  "tag": "Thuật ngữ",
+  "d": "M",
+  "q": "Which sentence describes \"redundancy\" in a system architecture?",
+  "opts": [
+   "More servers are added so the system can serve a growing number of users.",
+   "Duplicate components exist, so the system keeps working when one of them fails.",
+   "Frequently used results are kept in memory to answer requests faster.",
+   "Unused code and old files are removed to make the project smaller."
+  ],
+  "a": 1,
+  "exp": "Redundancy (dự phòng, nhân bản) là có thêm thành phần dự phòng, ví dụ 2 database chạy song song, để tránh single point of failure (điểm lỗi duy nhất).",
+  "why": [
+   "Đó là scalability (khả năng mở rộng), không phải redundancy.",
+   "",
+   "Đó là caching (lưu đệm), mục tiêu là tốc độ.",
+   "Đó là dọn dẹp mã (cleanup); redundancy là dự phòng phần cứng/phần mềm."
+  ]
+ },
+ {
+  "id": "M7-006",
+  "m": "M7",
+  "tag": "Thuật ngữ",
+  "d": "M",
+  "q": "Which pair of definitions is correct?",
+  "opts": [
+   "Authentication checks what you may do, and authorization checks who you are.",
+   "Authentication encrypts your data; authorization compresses your data.",
+   "Authentication lists your files; authorization deletes your old files.",
+   "Authentication checks who you are; authorization checks what you may do."
+  ],
+  "a": 3,
+  "exp": "Authentication (xác thực) trả lời \"bạn là ai\" (đăng nhập). Authorization (phân quyền) trả lời \"bạn được làm gì\". Lỗi 401 liên quan xác thực, 403 liên quan phân quyền.",
+  "why": [
+   "Hai khái niệm bị đảo ngược.",
+   "Cả hai đều không phải là mã hoá hay nén dữ liệu.",
+   "Không liên quan đến thao tác với tệp.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-007",
+  "m": "M7",
+  "tag": "Thuật ngữ",
+  "d": "H",
+  "q": "Two threads read the same counter, add 1 to it, and write it back, sometimes losing an update. What is this bug called?",
+  "opts": [
+   "A race condition",
+   "A memory leak",
+   "A deadlock",
+   "A stack overflow"
+  ],
+  "a": 0,
+  "exp": "Race condition (tình trạng tranh chấp) xảy ra khi kết quả phụ thuộc thứ tự/thời điểm thực thi của nhiều luồng trên dữ liệu chung. Cách tránh: lock, atomic operation, transaction.",
+  "why": [
+   "",
+   "Memory leak là bộ nhớ không được giải phóng, không làm mất cập nhật như vậy.",
+   "Deadlock là các luồng chờ nhau vĩnh viễn; ở đây chương trình vẫn chạy nhưng sai kết quả.",
+   "Stack overflow do đệ quy/gọi hàm quá sâu, không phải do tranh chấp dữ liệu."
+  ]
+ },
+ {
+  "id": "M7-008",
+  "m": "M7",
+  "tag": "Thuật ngữ",
+  "d": "H",
+  "q": "Version 3.2 of a library is described as \"backward compatible\" with 3.1. What can you expect?",
+  "opts": [
+   "Only brand-new projects can use the library, older projects cannot.",
+   "Every method from 3.1 was renamed, so all existing calls must be updated by hand.",
+   "Code written against 3.1 keeps working after upgrading, without changes.",
+   "The library runs only on old operating systems released before 3.1."
+  ],
+  "a": 2,
+  "exp": "Backward compatible (tương thích ngược) nghĩa là bản mới vẫn chạy được với mã/dữ liệu viết cho bản cũ. Ngược lại, breaking change (thay đổi phá vỡ tương thích) buộc người dùng sửa mã.",
+  "why": [
+   "Backward compatible là tương thích với phiên bản cũ, không loại bỏ dự án cũ.",
+   "Đổi tên hàng loạt là breaking change, trái với backward compatible.",
+   "",
+   "Khái niệm này nói về API/hành vi, không giới hạn hệ điều hành cũ."
+  ]
+ },
+ {
+  "id": "M7-009",
+  "m": "M7",
+  "tag": "Đọc hiểu API",
+  "d": "E",
+  "q": "What does this request do?",
+  "code": "GET /api/v1/orders?status=paid&page=2&limit=20",
+  "lang": "text",
+  "opts": [
+   "Creates 20 new orders with the status \"paid\" and stores them on page number 2.",
+   "Deletes every paid order that is older than 20 days.",
+   "Returns all orders in the system; the query parameters are ignored.",
+   "Retrieves the second page of paid orders, with up to 20 orders on that page."
+  ],
+  "a": 3,
+  "exp": "GET = lấy dữ liệu. status=paid lọc đơn đã thanh toán, page=2 là trang thứ hai, limit=20 là tối đa 20 bản ghi mỗi trang (pagination - phân trang).",
+  "why": [
+   "GET là đọc dữ liệu; tạo mới phải dùng POST.",
+   "GET không xoá dữ liệu và \"limit\" không phải số ngày.",
+   "Các tham số status, page, limit dùng để lọc và phân trang, không bị bỏ qua.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-010",
+  "m": "M7",
+  "tag": "Đọc hiểu API",
+  "d": "E",
+  "q": "A client receives the response below. What should it do next?",
+  "code": "HTTP/1.1 429 Too Many Requests\nRetry-After: 30\nX-RateLimit-Limit: 100\nX-RateLimit-Remaining: 0",
+  "lang": "text",
+  "opts": [
+   "Resend the same request immediately until it succeeds.",
+   "Wait about 30 minutes, because the header value is in minutes.",
+   "Wait about 30 seconds before sending the next request.",
+   "Stop using the API forever, because the account has been deleted."
+  ],
+  "a": 2,
+  "exp": "429 Too Many Requests: vượt rate limit (giới hạn số lần gọi). Header Retry-After: 30 cho biết cần chờ 30 giây; X-RateLimit-Remaining: 0 nghĩa là hết lượt trong chu kỳ này.",
+  "why": [
+   "Gửi lại ngay sẽ tiếp tục bị 429 và có thể bị chặn lâu hơn.",
+   "Retry-After tính bằng giây, không phải phút.",
+   "",
+   "429 chỉ là giới hạn tần suất (rate limit), tài khoản không bị xoá."
+  ]
+ },
+ {
+  "id": "M7-011",
+  "m": "M7",
+  "tag": "Đọc hiểu API",
+  "d": "M",
+  "q": "According to the documentation below, which request body is valid?",
+  "code": "POST /api/v1/users\nBody (JSON):\n  name   string  required\n  email  string  required, unique\n  phone  string  optional",
+  "lang": "text",
+  "opts": [
+   "{\"name\":\"Lan\",\"phone\":\"0901234567\"}",
+   "{\"name\":\"Lan\",\"email\":\"lan@mail.vn\"}",
+   "{\"email\":\"lan@mail.vn\",\"phone\":\"0901234567\"}",
+   "{\"phone\":\"0901234567\"}"
+  ],
+  "a": 1,
+  "exp": "Required (bắt buộc) phải có đủ; optional (tuỳ chọn) có thể bỏ. Body hợp lệ tối thiểu gồm name và email. phone có thể thêm hoặc không.",
+  "why": [
+   "Thiếu trường bắt buộc email.",
+   "",
+   "Thiếu trường bắt buộc name.",
+   "Thiếu cả name và email, hai trường bắt buộc."
+  ]
+ },
+ {
+  "id": "M7-012",
+  "m": "M7",
+  "tag": "Đọc hiểu API",
+  "d": "M",
+  "q": "The API returns the response below. How do you get the next page of results?",
+  "code": "{\n  \"data\": [ ... ],\n  \"next_cursor\": \"eyJpZCI6NDJ9\",\n  \"has_more\": true\n}",
+  "lang": "text",
+  "opts": [
+   "Send the next request with cursor=eyJpZCI6NDJ9, as given.",
+   "Add 1 to a page number, because the response uses offset paging.",
+   "Send the same request again with no parameters at all.",
+   "Wait until has_more becomes false and then fetch everything."
+  ],
+  "a": 0,
+  "exp": "Cursor-based pagination (phân trang theo con trỏ): lấy giá trị next_cursor và gửi lại trong yêu cầu kế tiếp; has_more = true nghĩa là còn dữ liệu. Không nên tự giải mã hay sửa cursor.",
+  "why": [
+   "",
+   "Phản hồi dùng cursor (con trỏ), không có số trang để tăng.",
+   "Không có cursor thì API trả lại trang đầu, dữ liệu bị lặp.",
+   "has_more là cờ cho biết còn dữ liệu; nó sẽ không tự đổi thành false."
+  ]
+ },
+ {
+  "id": "M7-013",
+  "m": "M7",
+  "tag": "Đọc hiểu API",
+  "d": "M",
+  "q": "The documentation says: \"201 Created on success; 409 Conflict if the email already exists; 422 if validation fails.\" A client sends a valid email that is already registered. What does the API return?",
+  "code": "POST /api/v1/users\nBody: {\"name\":\"An\",\"email\":\"an@mail.vn\"}\n(an@mail.vn is already registered)",
+  "lang": "text",
+  "opts": [
+   "409 Conflict",
+   "201 Created",
+   "404 Not Found",
+   "422 Unprocessable Entity"
+  ],
+  "a": 0,
+  "exp": "Đọc đúng tài liệu: email đã tồn tại (xung đột với dữ liệu hiện có) trả 409 Conflict (xung đột). 422 dùng khi dữ liệu không hợp lệ (validation).",
+  "why": [
+   "",
+   "201 chỉ trả khi tạo thành công, nhưng email đã tồn tại.",
+   "404 nghĩa là không tìm thấy tài nguyên/URL; endpoint này tồn tại.",
+   "Theo tài liệu 422 dành cho lỗi validate; email trùng được tài liệu gán cho 409."
+  ]
+ },
+ {
+  "id": "M7-014",
+  "m": "M7",
+  "tag": "Đọc hiểu API",
+  "d": "M",
+  "q": "Read the documentation and request. What is the effect?",
+  "code": "PATCH updates part of a resource; fields you do not send stay unchanged.\nPUT replaces the whole resource.\n\nPATCH /api/v1/users/42\n{\"phone\":\"0912345678\"}",
+  "lang": "text",
+  "opts": [
+   "The whole user 42 is replaced, so every other field is cleared and set to null.",
+   "Only the phone of user 42 changes; the other fields keep their values.",
+   "A new user with id 42 is created with only a phone number.",
+   "User 42 is deleted and a phone record is stored in its place."
+  ],
+  "a": 1,
+  "exp": "PATCH = cập nhật một phần (partial update); PUT = thay thế toàn bộ. Chỉ phone của user 42 được cập nhật.",
+  "why": [
+   "Đó là hành vi của PUT, không phải PATCH.",
+   "",
+   "PATCH tác động lên tài nguyên đã có, không tạo mới.",
+   "Xoá tài nguyên phải dùng DELETE."
+  ]
+ },
+ {
+  "id": "M7-015",
+  "m": "M7",
+  "tag": "Đọc hiểu API",
+  "d": "H",
+  "q": "Documentation: \"Access tokens expire after 3600 seconds. Use POST /oauth/token with grant_type=refresh_token to get a new access token.\" After two hours the client receives the response below. What is the best next step?",
+  "code": "HTTP/1.1 401 Unauthorized\n{\"error\":\"invalid_token\",\"error_description\":\"The access token expired\"}",
+  "lang": "text",
+  "opts": [
+   "Retry the same request every second until the server accepts it.",
+   "Change the method to POST so the server treats the call as new.",
+   "Request a new access token with the refresh token, then retry the call.",
+   "Remove the Authorization header, because public access is allowed."
+  ],
+  "a": 2,
+  "exp": "Access token hết hạn sau 3600 giây (1 giờ). Dùng refresh token (token làm mới) gọi /oauth/token để lấy access token mới, sau đó gửi lại yêu cầu ban đầu.",
+  "why": [
+   "Token đã hết hạn thì gửi lại cùng token vẫn bị 401.",
+   "Đổi method không làm token hết hạn hợp lệ trở lại.",
+   "",
+   "API yêu cầu token; bỏ header chỉ khiến lỗi 401 tiếp tục."
+  ]
+ },
+ {
+  "id": "M7-016",
+  "m": "M7",
+  "tag": "Đọc hiểu API",
+  "d": "H",
+  "q": "Documentation: \"On POST /payments you may send an Idempotency-Key header. If the same key is received again within 24 hours, the server returns the original response and does not create a second payment.\" A request times out, and the client retries with the same key after 1 hour. What happens?",
+  "code": "POST /payments\nIdempotency-Key: 7f3a-91c2\n{\"amount\": 150000, \"currency\": \"VND\"}",
+  "lang": "text",
+  "opts": [
+   "A second payment is created, because a timeout resets the key.",
+   "The first payment is cancelled and replaced by the new request.",
+   "The key has expired after 1 hour, so the request is processed again.",
+   "No second payment is created; the original response is returned."
+  ],
+  "a": 3,
+  "exp": "Idempotency key (khoá chống trùng lặp) cho phép retry an toàn: cùng key trong 24 giờ trả lại kết quả cũ, tránh trừ tiền hai lần. 1 giờ nằm trong 24 giờ.",
+  "why": [
+   "Theo tài liệu, cùng key trong 24 giờ sẽ không tạo giao dịch thứ hai.",
+   "Tài liệu không nói hủy giao dịch cũ; chỉ trả phản hồi ban đầu.",
+   "Key có hiệu lực 24 giờ, 1 giờ vẫn còn hạn.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-017",
+  "m": "M7",
+  "tag": "Đọc hiểu lỗi/log",
+  "d": "E",
+  "q": "What is the most likely cause of this error?",
+  "code": "ERROR 1062 (23000): Duplicate entry 'lan@mail.vn' for key 'users.email'",
+  "lang": "text",
+  "opts": [
+   "The table users does not exist in the selected database.",
+   "The SQL statement has a syntax error near the keyword VALUES in the query.",
+   "The INSERT used an email value that already exists in a unique column.",
+   "The database user has no permission to read the table."
+  ],
+  "a": 2,
+  "exp": "Duplicate entry (giá trị trùng) kèm key users.email: cột email có ràng buộc UNIQUE (duy nhất) và giá trị lan@mail.vn đã tồn tại.",
+  "why": [
+   "Thiếu bảng báo lỗi 1146 \"doesn't exist\", không phải 1062.",
+   "Lỗi cú pháp (1064) có thông báo khác.",
+   "",
+   "Lỗi quyền truy cập báo \"denied\", không phải \"Duplicate entry\"."
+  ]
+ },
+ {
+  "id": "M7-018",
+  "m": "M7",
+  "tag": "Đọc hiểu lỗi/log",
+  "d": "E",
+  "q": "You run ./deploy.sh and see the message below. How do you fix it?",
+  "code": "bash: ./deploy.sh: Permission denied",
+  "lang": "text",
+  "opts": [
+   "Install the bash program again using the package manager.",
+   "Delete deploy.sh and create an empty file with the same name.",
+   "Restart the network service so the script can be downloaded.",
+   "Make the file executable, for example with chmod +x deploy.sh."
+  ],
+  "a": 3,
+  "exp": "Permission denied (bị từ chối quyền): tệp thiếu quyền execute (thực thi). Lệnh chmod +x cấp quyền chạy cho tệp.",
+  "why": [
+   "Bash đã chạy được (thông báo do bash đưa ra), vấn đề là quyền của tệp.",
+   "Tệp rỗng cũng không có quyền thực thi.",
+   "Lỗi này là quyền thực thi cục bộ, không liên quan mạng.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-019",
+  "m": "M7",
+  "tag": "Đọc hiểu lỗi/log",
+  "d": "M",
+  "q": "What does this error mean?",
+  "code": "TypeError: Cannot read properties of undefined (reading 'length')\n    at getTotal (cart.js:8:21)",
+  "lang": "text",
+  "opts": [
+   "A variable was undefined at line 8 of cart.js when the code read its length.",
+   "The file cart.js cannot be found, so the function getTotal was never loaded at all.",
+   "The function getTotal was called with too many arguments.",
+   "The property length is not allowed on arrays in this runtime."
+  ],
+  "a": 0,
+  "exp": "Cannot read properties of undefined (reading ...) nghĩa là đang đọc thuộc tính của một giá trị undefined (chưa gán/không tồn tại). Stack trace cho biết vị trí cart.js dòng 8, cột 21.",
+  "why": [
+   "",
+   "Nếu thiếu tệp sẽ báo Cannot find module; ở đây tệp đã chạy tới dòng 8.",
+   "Truyền thừa đối số trong JavaScript không gây lỗi này.",
+   "Mảng luôn có length; lỗi nói giá trị đọc là undefined."
+  ]
+ },
+ {
+  "id": "M7-020",
+  "m": "M7",
+  "tag": "Đọc hiểu lỗi/log",
+  "d": "M",
+  "q": "What does this Python error mean?",
+  "code": "Traceback (most recent call last):\n  File \"app.py\", line 12, in <module>\n    print(user[\"name\"])\nKeyError: 'name'",
+  "lang": "text",
+  "opts": [
+   "The variable user was never defined anywhere in the program.",
+   "The dictionary user has no key called \"name\".",
+   "The file app.py is missing from the current folder.",
+   "The value of user is a number, which cannot be printed."
+  ],
+  "a": 1,
+  "exp": "KeyError (lỗi khoá không tồn tại) xảy ra khi truy cập dictionary bằng khoá không có. Traceback (vết gọi hàm) cho thấy lỗi ở app.py dòng 12.",
+  "why": [
+   "Biến chưa định nghĩa sẽ báo NameError, không phải KeyError.",
+   "",
+   "Tệp thiếu báo FileNotFoundError; traceback đã chạy đến dòng 12.",
+   "Giá trị là số sẽ gây TypeError (not subscriptable), không phải KeyError; KeyError liên quan khoá của dictionary."
+  ]
+ },
+ {
+  "id": "M7-021",
+  "m": "M7",
+  "tag": "Đọc hiểu lỗi/log",
+  "d": "M",
+  "q": "What should the developer do after seeing this message?",
+  "code": "! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to 'origin'\nhint: Updates were rejected because the remote contains work that\nhint: you do not have locally.",
+  "lang": "text",
+  "opts": [
+   "Delete the local repository and clone it again from scratch.",
+   "Pull (fetch and integrate) the remote commits first, then push again.",
+   "Change the remote URL because the credentials were rejected.",
+   "Rename the branch main to master so that Git accepts the push."
+  ],
+  "a": 1,
+  "exp": "Push bị rejected (từ chối) vì remote có commit mà máy bạn chưa có. Cần git pull (hoặc fetch + merge/rebase) để đồng bộ rồi mới push.",
+  "why": [
+   "Quá mức cần thiết và có thể mất commit chưa đẩy.",
+   "",
+   "Thông báo nói remote có commit mới, không phải sai thông tin đăng nhập.",
+   "Tên nhánh đã khớp (main -> main), đổi tên không giải quyết."
+  ]
+ },
+ {
+  "id": "M7-022",
+  "m": "M7",
+  "tag": "Đọc hiểu lỗi/log",
+  "d": "M",
+  "q": "Users see \"502 Bad Gateway\" and the web server log contains the line below. What is the most likely cause?",
+  "code": "[error] connect() failed (111: Connection refused) while connecting to upstream, upstream: \"http://127.0.0.1:3000/\"",
+  "lang": "text",
+  "opts": [
+   "The backend application is not running or not listening on port 3000.",
+   "The SSL certificate of the website has expired.",
+   "The client uploaded a request body that is larger than the size the server allows.",
+   "The domain name cannot be resolved by the DNS server."
+  ],
+  "a": 0,
+  "exp": "Connection refused (kết nối bị từ chối) tới upstream 127.0.0.1:3000 nghĩa là không có tiến trình lắng nghe cổng đó. Reverse proxy (máy chủ trung gian) nhận lỗi và trả 502 Bad Gateway.",
+  "why": [
+   "",
+   "Chứng chỉ hết hạn gây lỗi trình duyệt/TLS, không phải connection refused tới upstream.",
+   "Body quá lớn trả 413, không phải 502.",
+   "Upstream là 127.0.0.1, không cần phân giải DNS."
+  ]
+ },
+ {
+  "id": "M7-023",
+  "m": "M7",
+  "tag": "Đọc hiểu lỗi/log",
+  "d": "H",
+  "q": "What does this Java error indicate?",
+  "code": "java.sql.SQLException: Lock wait timeout exceeded; try restarting transaction",
+  "lang": "text",
+  "opts": [
+   "The username or password for the database connection is wrong.",
+   "The query returned more rows than the application memory allows.",
+   "The table has no primary key, so the query cannot be executed.",
+   "Another transaction holds a lock that this transaction needed for too long."
+  ],
+  "a": 3,
+  "exp": "Lock wait timeout exceeded (hết thời gian chờ khoá): transaction khác giữ khoá (lock) trên các hàng cần dùng quá lâu. Cần commit sớm, rút ngắn transaction, kiểm tra deadlock/giao dịch treo.",
+  "why": [
+   "Sai mật khẩu báo Access denied, không phải lock wait timeout.",
+   "Hết bộ nhớ báo OutOfMemoryError, không phải lỗi lock.",
+   "Thiếu primary key không gây lỗi chờ khoá này.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-024",
+  "m": "M7",
+  "tag": "Đọc hiểu lỗi/log",
+  "d": "H",
+  "q": "What is the cause of this SQL Server error?",
+  "code": "Msg 547: The INSERT statement conflicted with the FOREIGN KEY constraint \"FK_Orders_Customers\". The conflict occurred in table \"dbo.Customers\", column 'id'.",
+  "lang": "text",
+  "opts": [
+   "The Customers table already contains two different rows that have the very same id.",
+   "The login has no INSERT permission on the Orders table.",
+   "The new order references a customer id that does not exist in Customers.",
+   "The id column of Customers was created with the wrong data type."
+  ],
+  "a": 2,
+  "exp": "Vi phạm FOREIGN KEY (khoá ngoại): giá trị customer_id của đơn hàng không tồn tại trong bảng cha Customers. Cần thêm khách hàng trước hoặc dùng id đúng.",
+  "why": [
+   "Trùng id là lỗi PRIMARY KEY/UNIQUE (Msg 2627), không phải FOREIGN KEY.",
+   "Thiếu quyền báo Msg 229 (permission denied).",
+   "",
+   "Lỗi kiểu dữ liệu báo conversion error; ở đây là vi phạm khoá ngoại."
+  ]
+ },
+ {
+  "id": "M7-025",
+  "m": "M7",
+  "tag": "Tài liệu & Release",
+  "d": "E",
+  "q": "Read the requirements, which follow RFC 2119 wording. Which feature is truly optional?",
+  "code": "R1. The system must encrypt all stored passwords.\nR2. The system should send a confirmation email.\nR3. The system may offer a dark theme.",
+  "lang": "text",
+  "opts": [
+   "Password encryption",
+   "The confirmation email",
+   "None; all three are mandatory",
+   "The dark theme"
+  ],
+  "a": 3,
+  "exp": "Trong đặc tả: must = bắt buộc (shall), should = nên làm/khuyến nghị, may = tuỳ chọn (optional). Chỉ giao diện tối dùng \"may\".",
+  "why": [
+   "\"must\" là bắt buộc.",
+   "\"should\" là nên làm (khuyến nghị), chưa phải tuỳ chọn hoàn toàn.",
+   "\"may\" cho phép bỏ qua nên không phải bắt buộc.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-026",
+  "m": "M7",
+  "tag": "Tài liệu & Release",
+  "d": "E",
+  "q": "Which commit message follows good practice?",
+  "opts": [
+   "fixed some stuff and updated several different things in the code",
+   "fix: prevent duplicate orders when Pay is clicked twice",
+   "update",
+   "asdf final version really final change now please work"
+  ],
+  "a": 1,
+  "exp": "Commit message tốt (thông điệp commit) nên ngắn, rõ, dùng động từ mô tả điều đã đổi và lý do, thường có tiền tố như fix:, feat:. Thông điệp mơ hồ làm khó truy vết lịch sử.",
+  "why": [
+   "Mơ hồ, không nói rõ thay đổi.",
+   "",
+   "Quá ngắn, không cho biết gì.",
+   "Vô nghĩa, không mô tả thay đổi."
+  ]
+ },
+ {
+  "id": "M7-027",
+  "m": "M7",
+  "tag": "Tài liệu & Release",
+  "d": "M",
+  "q": "Read the changelog. What must a team do before upgrading from 2.3 if its application calls /api/v1/export?",
+  "code": "## 3.0.0 (2026-12-10)\n### Added\n- Export report to PDF\n### Fixed\n- Login failed when the password contains \"&\"\n### Breaking changes\n- Removed the legacy /api/v1/export endpoint",
+  "lang": "text",
+  "opts": [
+   "Nothing, because the changelog only mentions a login fix for passwords with \"&\".",
+   "Nothing, because the endpoint now also exports PDF reports.",
+   "Change the application to use another export method, because the endpoint was removed.",
+   "Wait for 3.0.1, because Breaking changes only affects new users."
+  ],
+  "a": 2,
+  "exp": "Mục Breaking changes cảnh báo thay đổi không tương thích: endpoint /api/v1/export bị gỡ (removed). Ứng dụng đang gọi nó phải đổi sang cách khác trước khi nâng cấp.",
+  "why": [
+   "Bản sửa lỗi đăng nhập không liên quan; mục Breaking nói endpoint bị gỡ.",
+   "PDF là tính năng mới, endpoint cũ vẫn bị loại bỏ.",
+   "",
+   "Breaking changes (thay đổi phá vỡ) ảnh hưởng ngay người dùng hiện có."
+  ]
+ },
+ {
+  "id": "M7-028",
+  "m": "M7",
+  "tag": "Tài liệu & Release",
+  "d": "M",
+  "q": "Release notes: \"Hotfix 2.4.1 fixes a regression introduced in 2.4.0.\" What does \"regression\" mean here?",
+  "code": "Hotfix 2.4.1\n- Fixed a regression introduced in 2.4.0:\n  invoices could not be exported to Excel.",
+  "lang": "text",
+  "opts": [
+   "Something that worked in an earlier version stopped working after a change.",
+   "A new feature that was added together with the release 2.4.0 for all customers.",
+   "A planned speed improvement for exporting invoices.",
+   "The deliberate removal of an old feature that nobody used."
+  ],
+  "a": 0,
+  "exp": "Regression (lỗi hồi quy) là chức năng từng chạy đúng nhưng hỏng sau thay đổi mới. Hotfix (bản vá nóng) là bản sửa khẩn cấp phát hành nhanh cho môi trường đang chạy.",
+  "why": [
+   "",
+   "Tính năng mới là \"feature\", không phải regression.",
+   "Cải thiện hiệu năng là \"performance improvement\".",
+   "Chủ động gỡ bỏ là \"removal/deprecation\"."
+  ]
+ },
+ {
+  "id": "M7-029",
+  "m": "M7",
+  "tag": "Tài liệu & Release",
+  "d": "M",
+  "q": "A library changes from version 2.4.1 to 3.0.0. Under semantic versioning (MAJOR.MINOR.PATCH), what does this usually mean?",
+  "opts": [
+   "The release contains breaking changes that may require code updates.",
+   "The release only fixes small bugs and keeps every behavior.",
+   "The release adds new features and remains fully compatible.",
+   "The release changed only the documentation and nothing else."
+  ],
+  "a": 0,
+  "exp": "Semantic versioning (đánh số phiên bản ngữ nghĩa): MAJOR tăng khi có breaking change, MINOR khi thêm tính năng tương thích, PATCH khi sửa lỗi. 2.4.1 lên 3.0.0 là tăng MAJOR.",
+  "why": [
+   "",
+   "Chỉ sửa lỗi nhỏ là tăng PATCH (2.4.2).",
+   "Thêm tính năng tương thích là tăng MINOR (2.5.0).",
+   "Semantic versioning không dành cho thay đổi tài liệu như vậy; MAJOR báo hiệu thay đổi API."
+  ]
+ },
+ {
+  "id": "M7-030",
+  "m": "M7",
+  "tag": "Tài liệu & Release",
+  "d": "M",
+  "q": "Read this issue report. Which statement matches it?",
+  "code": "Title: Cannot upload files larger than 5 MB\nSteps to reproduce:\n1. Open Profile > Avatar\n2. Select a 7 MB JPG file\n3. Click Upload\nExpected: The image is uploaded\nActual: Error \"Request Entity Too Large\"",
+  "lang": "text",
+  "opts": [
+   "The user asks for a new feature to crop the avatar before the upload starts.",
+   "The upload succeeds but shows a warning that the image is slow.",
+   "A 7 MB image makes the upload fail, and the steps reproduce the bug.",
+   "The error appears for every file, even a tiny one."
+  ],
+  "a": 2,
+  "exp": "Issue report (báo cáo lỗi) tốt có: steps to reproduce (các bước tái hiện), expected (kết quả mong đợi), actual (kết quả thực tế). Ở đây lỗi xảy ra với tệp 7 MB.",
+  "why": [
+   "Báo cáo mô tả lỗi, không yêu cầu tính năng mới.",
+   "\"Actual\" ghi rõ là lỗi, không phải thành công.",
+   "",
+   "Tiêu đề nói chỉ tệp lớn hơn 5 MB bị lỗi."
+  ]
+ },
+ {
+  "id": "M7-031",
+  "m": "M7",
+  "tag": "Tài liệu & Release",
+  "d": "H",
+  "q": "Read this pull-request description. What should a reviewer know before approving the merge?",
+  "code": "## Summary\nAdd retry (max 3, exponential backoff) to the payment webhook handler.\n## Testing\n- Unit tests added for the retry logic\n- Not tested against staging yet (waiting for credentials)\n## Notes\nDepends on #231 being merged first.",
+  "lang": "text",
+  "opts": [
+   "It was fully tested on staging and has no dependencies.",
+   "It depends on #231 and has not been verified on staging yet.",
+   "It changes only documentation, so no testing is needed.",
+   "It allows an unlimited number of retries for each webhook."
+  ],
+  "a": 1,
+  "exp": "Pull request (yêu cầu hợp nhất mã) cần đọc kỹ Testing và Notes: chưa kiểm thử trên staging (môi trường thử nghiệm) và phụ thuộc (depends on) #231, nên phải merge #231 trước. Exponential backoff = thời gian chờ tăng dần giữa các lần retry.",
+  "why": [
+   "Mô tả ghi rõ chưa test trên staging và phụ thuộc #231.",
+   "",
+   "Mô tả nói đây là thay đổi logic retry.",
+   "Tối đa 3 lần retry (max 3)."
+  ]
+ },
+ {
+  "id": "M7-032",
+  "m": "M7",
+  "tag": "Tài liệu & Release",
+  "d": "H",
+  "q": "Which type of requirement is this sentence?",
+  "code": "The API shall respond within 200 ms for 95% of requests under a load of 500 concurrent users.",
+  "lang": "text",
+  "opts": [
+   "A functional requirement that describes a business rule",
+   "A security requirement that describes access control",
+   "A user story that describes a user and a goal",
+   "A non-functional (performance) requirement"
+  ],
+  "a": 3,
+  "exp": "Non-functional requirement (yêu cầu phi chức năng) mô tả chất lượng: hiệu năng, bảo mật, độ tin cậy. \"200 ms cho 95% yêu cầu với 500 người dùng đồng thời\" là chỉ tiêu hiệu năng (performance).",
+  "why": [
+   "Yêu cầu chức năng mô tả hệ thống làm gì, ở đây là mức hiệu năng.",
+   "Câu không nói về xác thực hay phân quyền.",
+   "User story có dạng \"As a ... I want ...\", không phải câu này.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-033",
+  "m": "M7",
+  "tag": "Git & CI/CD",
+  "d": "E",
+  "q": "What is a pull request (PR)?",
+  "opts": [
+   "A command that downloads the newest commits from the server to your computer.",
+   "A request to review and merge changes from one branch into another.",
+   "A backup copy of the repository stored on a USB drive.",
+   "A command that deletes a branch after it was merged."
+  ],
+  "a": 1,
+  "exp": "Pull request (yêu cầu kéo/hợp nhất) là cơ chế trên GitHub/GitLab để đề nghị review và merge (hợp nhất) nhánh. Khác với lệnh git pull.",
+  "why": [
+   "Đó là git pull, không phải pull request.",
+   "",
+   "PR không phải bản sao lưu.",
+   "Xoá nhánh là thao tác khác (git branch -d)."
+  ]
+ },
+ {
+  "id": "M7-034",
+  "m": "M7",
+  "tag": "Git & CI/CD",
+  "d": "E",
+  "q": "What is the main purpose of a \"staging\" environment?",
+  "opts": [
+   "To serve real customers with the most stable version of the software every day.",
+   "To store each developer's unfinished local experiments.",
+   "To test a release in a production-like setup before real users see it.",
+   "To keep long-term backups of all production databases."
+  ],
+  "a": 2,
+  "exp": "Staging (môi trường thử nghiệm trước khi phát hành) giống production nhất có thể để kiểm tra lần cuối. Production là môi trường người dùng thật sử dụng.",
+  "why": [
+   "Đó là production (môi trường chạy thật).",
+   "Đó là máy local/nhánh cá nhân.",
+   "",
+   "Đó là hệ thống backup, không phải staging."
+  ]
+ },
+ {
+  "id": "M7-035",
+  "m": "M7",
+  "tag": "Git & CI/CD",
+  "d": "E",
+  "q": "Version 1.8 causes errors, so the team deploys version 1.7 again. What is this action called?",
+  "opts": [
+   "A refactoring",
+   "A code review",
+   "A feature flag",
+   "A rollback"
+  ],
+  "a": 3,
+  "exp": "Rollback (quay lui về phiên bản trước) là triển khai lại bản ổn định cũ khi bản mới lỗi, giúp khôi phục dịch vụ nhanh.",
+  "why": [
+   "Refactoring là cải tổ code, không phải triển khai lại bản cũ.",
+   "Code review là đọc và nhận xét mã trước khi merge.",
+   "Feature flag là công tắc bật/tắt tính năng, khác với quay lại phiên bản.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-036",
+  "m": "M7",
+  "tag": "Git & CI/CD",
+  "d": "M",
+  "q": "Which statement about \"git rebase\" is correct?",
+  "opts": [
+   "It replays your commits on top of another branch for a linear history.",
+   "It creates a merge commit that has two parent commits.",
+   "It copies a whole repository into another user account on the hosting server.",
+   "It deletes the remote branch after the commits are pushed."
+  ],
+  "a": 0,
+  "exp": "Rebase (đặt lại nền) áp lại các commit của bạn lên đầu nhánh khác, lịch sử thẳng (linear). Không nên rebase nhánh đã chia sẻ vì viết lại lịch sử.",
+  "why": [
+   "",
+   "Đó là git merge (không fast-forward).",
+   "Đó là fork.",
+   "Rebase không xoá nhánh remote."
+  ]
+ },
+ {
+  "id": "M7-037",
+  "m": "M7",
+  "tag": "Git & CI/CD",
+  "d": "M",
+  "q": "A developer pushes to the branch feature/login and all tests pass. Which jobs run in this pipeline?",
+  "code": "stages: build, test, deploy\n\nbuild:  npm ci && npm run build\ntest:   npm test\ndeploy: ./deploy.sh\n        only: main",
+  "lang": "text",
+  "opts": [
+   "All three jobs run in this pipeline, because the tests passed on the branch.",
+   "Only build runs, and test is skipped until a merge happens.",
+   "No job runs, because feature branches are ignored by CI.",
+   "build and test run, while deploy runs only for the main branch."
+  ],
+  "a": 3,
+  "exp": "Pipeline (chuỗi tự động build-test-deploy) chạy các stage theo thứ tự. \"only: main\" giới hạn job deploy cho nhánh main; nhánh feature chỉ build và test.",
+  "why": [
+   "deploy bị giới hạn only: main nên không chạy trên feature/login.",
+   "test không có điều kiện nhánh nên vẫn chạy.",
+   "Không có quy tắc bỏ qua nhánh feature; build và test chạy.",
+   ""
+  ]
+ },
+ {
+  "id": "M7-038",
+  "m": "M7",
+  "tag": "Git & CI/CD",
+  "d": "M",
+  "q": "In a CI/CD pipeline, what is an \"artifact\"?",
+  "opts": [
+   "A file produced by a build job, such as a package, stored for later stages.",
+   "A bug report that the testers attach to a failed test in the issue tracker system.",
+   "A comment that reviewers write on a pull request.",
+   "The name of the branch that triggers the pipeline."
+  ],
+  "a": 0,
+  "exp": "Artifact (sản phẩm đầu ra của build) như file .jar, .zip, thư mục dist được lưu lại để các stage sau (test, deploy) dùng lại, không cần build lại.",
+  "why": [
+   "",
+   "Đó là issue/bug report.",
+   "Đó là review comment.",
+   "Đó là tên nhánh (branch ref)."
+  ]
+ },
+ {
+  "id": "M7-039",
+  "m": "M7",
+  "tag": "Git & CI/CD",
+  "d": "M",
+  "q": "What does this text in a file show?",
+  "code": "<<<<<<< HEAD\ntimeout = 30\n=======\ntimeout = 60\n>>>>>>> feature/retry",
+  "lang": "text",
+  "opts": [
+   "The file was deleted on the branch feature/retry.",
+   "Git merged both values automatically and kept the value timeout = 60 in the file for you.",
+   "Both branches changed the same line; choose or combine, then remove the markers.",
+   "The file is locked by another developer who is editing it."
+  ],
+  "a": 2,
+  "exp": "Merge conflict (xung đột hợp nhất): HEAD là nhánh hiện tại, phần sau ======= là nhánh được merge. Lập trình viên phải sửa tay, xoá các dấu <<<<<<<, =======, >>>>>>> rồi commit.",
+  "why": [
+   "Xung đột do xoá file hiển thị khác; ở đây hai dòng cùng bị sửa.",
+   "Nếu gộp tự động sẽ không để lại các dấu hiệu xung đột.",
+   "",
+   "Git không khoá file kiểu này; đây là merge conflict."
+  ]
+ },
+ {
+  "id": "M7-040",
+  "m": "M7",
+  "tag": "Git & CI/CD",
+  "d": "H",
+  "q": "Which statement correctly compares continuous delivery and continuous deployment?",
+  "opts": [
+   "Delivery releases every change to production automatically; deployment needs manual approval.",
+   "Deployment releases every passing change automatically; delivery needs manual approval.",
+   "Both release only once per year, after the quarter ends.",
+   "Delivery only compiles the code; deployment only runs unit tests."
+  ],
+  "a": 1,
+  "exp": "Continuous delivery (phân phối liên tục): luôn sẵn sàng phát hành nhưng cần người duyệt trước khi lên production. Continuous deployment (triển khai liên tục): mọi thay đổi qua pipeline đều tự động lên production.",
+  "why": [
+   "Hai khái niệm bị đảo.",
+   "",
+   "Cả hai đều hướng tới phát hành thường xuyên.",
+   "Biên dịch và test là các bước của CI, không phân biệt hai khái niệm này."
+  ]
+ },
+ {
+  "id": "M7-041",
+  "m": "M7",
+  "tag": "CSDL & Mạng",
+  "d": "E",
+  "q": "What does a foreign key do in a relational database?",
+  "opts": [
+   "It links a column to a key of another table and requires the referenced row to exist.",
+   "It makes every value in that column unique inside its own table without any exception at all.",
+   "It stores a faster copy of the table to speed up all queries.",
+   "It encrypts the column so that only administrators can read it."
+  ],
+  "a": 0,
+  "exp": "Foreign key (khoá ngoại) tham chiếu tới khoá chính của bảng khác, bảo đảm tính toàn vẹn tham chiếu (referential integrity): không thể có đơn hàng của khách không tồn tại.",
+  "why": [
+   "",
+   "Đó là ràng buộc UNIQUE/PRIMARY KEY.",
+   "Đó là index hoặc cache, không phải khoá ngoại.",
+   "Khoá ngoại không liên quan mã hoá."
+  ]
+ },
+ {
+  "id": "M7-042",
+  "m": "M7",
+  "tag": "CSDL & Mạng",
+  "d": "E",
+  "q": "Which sentence describes \"bandwidth\" of a network link?",
+  "opts": [
+   "The time one packet needs to travel from sender to receiver.",
+   "The number of users who have an account registered on the network.",
+   "The software that blocks unwanted traffic from outside.",
+   "The maximum amount of data the link can carry per unit of time."
+  ],
+  "a": 3,
+  "exp": "Bandwidth (băng thông) là dung lượng tối đa của đường truyền, đơn vị Mbps/Gbps. Latency là độ trễ; throughput là lượng dữ liệu thực tế truyền được.",
+  "why": [
+   "Đó là latency (độ trễ).",
+   "Băng thông không đo số tài khoản.",
+   "Đó là firewall (tường lửa).",
+   ""
+  ]
+ },
+ {
+  "id": "M7-043",
+  "m": "M7",
+  "tag": "CSDL & Mạng",
+  "d": "M",
+  "q": "A firewall rule set contains: \"allow inbound TCP 443; deny all other inbound traffic\". Which connection is allowed?",
+  "opts": [
+   "An administrator connecting by SSH on TCP port 22",
+   "A browser opening https://example.com on port 443",
+   "A user opening http://example.com on TCP port 80",
+   "A remote user connecting by Telnet on TCP port 23"
+  ],
+  "a": 1,
+  "exp": "Firewall (tường lửa) lọc lưu lượng theo quy tắc. Chỉ HTTPS (TCP 443) được cho phép đi vào; SSH (22), HTTP (80), Telnet (23) bị chặn theo \"deny all other\".",
+  "why": [
+   "Cổng 22 không nằm trong rule allow nên bị deny.",
+   "",
+   "HTTP cổng 80 bị từ chối bởi rule deny còn lại.",
+   "Cổng 23 bị deny."
+  ]
+ },
+ {
+  "id": "M7-044",
+  "m": "M7",
+  "tag": "CSDL & Mạng",
+  "d": "M",
+  "q": "The query below is slow on a table with 10 million rows. What is the most direct improvement?",
+  "code": "SELECT * FROM orders WHERE customer_id = 7;",
+  "lang": "text",
+  "opts": [
+   "Add a new column named customer_id_copy to the table.",
+   "Increase the network bandwidth between client and server.",
+   "Create an index on orders(customer_id).",
+   "Drop the foreign key that references the customers table."
+  ],
+  "a": 2,
+  "exp": "Index (chỉ mục) giúp DB tìm hàng theo customer_id mà không phải quét toàn bộ bảng (full table scan). Đổi lại index tốn thêm bộ nhớ và làm INSERT/UPDATE chậm hơn một chút.",
+  "why": [
+   "Thêm cột không giúp tìm nhanh hơn.",
+   "Chậm do quét toàn bảng (full scan), không phải do băng thông.",
+   "",
+   "Bỏ khoá ngoại không làm tìm kiếm theo customer_id nhanh hơn."
+  ]
+ },
+ {
+  "id": "M7-045",
+  "m": "M7",
+  "tag": "CSDL & Mạng",
+  "d": "M",
+  "q": "A money transfer debits account A, but the following credit to account B fails. Which transaction property makes the database undo the debit?",
+  "opts": [
+   "Durability: committed data survives a server crash.",
+   "Isolation: concurrent transactions do not see each other's changes.",
+   "Atomicity: the transaction succeeds or fails as one single unit.",
+   "Redundancy: data is copied to several disks for safety."
+  ],
+  "a": 2,
+  "exp": "Atomicity (tính nguyên tử) trong ACID: tất cả hoặc không gì cả. Khi bước credit lỗi, transaction rollback (quay lui) và khoản debit bị huỷ.",
+  "why": [
+   "Durability (bền vững) bảo vệ dữ liệu đã commit, không hoàn tác bước trước.",
+   "Isolation (cô lập) xử lý giao dịch đồng thời, không phải hoàn tác khi lỗi.",
+   "",
+   "Redundancy là sao lưu/dự phòng, không phải thuộc tính ACID."
+  ]
+ },
+ {
+  "id": "M7-046",
+  "m": "M7",
+  "tag": "CSDL & Mạng",
+  "d": "M",
+  "q": "What does a load balancer do?",
+  "opts": [
+   "It translates domain names such as example.com into the matching IP addresses for clients.",
+   "It spreads incoming requests across several servers to increase availability and capacity.",
+   "It blocks unauthorized traffic by checking ports and addresses.",
+   "It stores every database table in a compressed binary format."
+  ],
+  "a": 1,
+  "exp": "Load balancer (bộ cân bằng tải) phân phối yêu cầu đến nhiều server, giúp chịu tải lớn (scalability) và vẫn chạy khi một server lỗi (availability).",
+  "why": [
+   "Đó là DNS.",
+   "",
+   "Đó là firewall.",
+   "Không phải chức năng của load balancer."
+  ]
+ },
+ {
+  "id": "M7-047",
+  "m": "M7",
+  "tag": "CSDL & Mạng",
+  "d": "M",
+  "q": "Monitoring shows CPU at 20% and memory at 30%, but the database connection pool is 100% full and requests wait in a queue. What is the bottleneck?",
+  "opts": [
+   "The database connection pool",
+   "The CPU of the application server",
+   "The memory of the application server",
+   "The browser cache of the clients"
+  ],
+  "a": 0,
+  "exp": "Bottleneck (điểm nghẽn cổ chai) là tài nguyên giới hạn tốc độ toàn hệ thống. Pool kết nối DB đầy 100% khiến yêu cầu phải xếp hàng, nên tăng pool hoặc tối ưu truy vấn.",
+  "why": [
+   "",
+   "CPU mới 20%, vẫn còn dư.",
+   "Bộ nhớ mới 30%, vẫn còn dư.",
+   "Bộ nhớ đệm trình duyệt không gây hàng đợi phía server."
+  ]
+ },
+ {
+  "id": "M7-048",
+  "m": "M7",
+  "tag": "CSDL & Mạng",
+  "d": "H",
+  "q": "A DNS record has TTL = 300. You change its IP address at 10:00. What should you expect?",
+  "opts": [
+   "All users see the new IP at exactly 10:00, because DNS records are never cached anywhere.",
+   "The record will be deleted from all DNS servers after 300 seconds.",
+   "Users see the new IP only after 300 minutes have passed.",
+   "Some resolvers may still return the old IP from cache for up to 300 seconds."
+  ],
+  "a": 3,
+  "exp": "TTL (Time To Live - thời gian sống) quy định resolver được lưu bản ghi trong bao nhiêu giây. Với TTL 300, thay đổi IP có thể mất tới khoảng 5 phút để lan truyền.",
+  "why": [
+   "DNS có cache theo TTL nên không đổi ngay lập tức.",
+   "TTL là thời gian lưu cache, không phải thời gian xoá bản ghi.",
+   "TTL tính bằng giây, 300 giây = 5 phút.",
+   ""
+  ]
+ }
+]

@@ -1,0 +1,651 @@
+[
+ {
+  "id": "M1-901",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "E",
+  "q": "(Câu mẫu M1/JOIN #1) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M1-902",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "E",
+  "q": "(Câu mẫu M1/NULL #2) Chọn phương án mẫu được đánh dấu đúng.",
+  "code": "SELECT d.name, COUNT(e.id)\nFROM departments d\nLEFT JOIN employees e ON e.dept_id = d.id\nGROUP BY d.name;",
+  "lang": "sql",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M1-903",
+  "m": "M1",
+  "tag": "Index",
+  "d": "M",
+  "q": "(Câu mẫu M1/Index #3) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M1-904",
+  "m": "M1",
+  "tag": "JOIN",
+  "d": "M",
+  "q": "(Câu mẫu M1/JOIN #4) Chọn phương án mẫu được đánh dấu đúng.",
+  "code": "SELECT d.name, COUNT(e.id)\nFROM departments d\nLEFT JOIN employees e ON e.dept_id = d.id\nGROUP BY d.name;",
+  "lang": "sql",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M1-905",
+  "m": "M1",
+  "tag": "NULL",
+  "d": "M",
+  "q": "(Câu mẫu M1/NULL #5) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M2-901",
+  "m": "M2",
+  "tag": "SOLID",
+  "d": "M",
+  "sub": "OOP",
+  "q": "(Câu mẫu M2/SOLID #1) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M2-902",
+  "m": "M2",
+  "tag": "Big-O",
+  "d": "M",
+  "sub": "DSA",
+  "q": "(Câu mẫu M2/Big-O #2) Chọn phương án mẫu được đánh dấu đúng.",
+  "code": "function f(a) {\n  return a.map(x => x * 2)\n          .filter(x => x > 2);\n}\nconsole.log(f([1, 2, 3]));",
+  "lang": "js",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M2-903",
+  "m": "M2",
+  "tag": "Stack/Queue",
+  "d": "H",
+  "sub": "OOP",
+  "q": "(Câu mẫu M2/Stack/Queue #3) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M2-904",
+  "m": "M2",
+  "tag": "SOLID",
+  "d": "H",
+  "sub": "DSA",
+  "q": "(Câu mẫu M2/SOLID #4) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M2-905",
+  "m": "M2",
+  "tag": "Big-O",
+  "d": "E",
+  "sub": "OOP",
+  "q": "(Câu mẫu M2/Big-O #5) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M3-901",
+  "m": "M3",
+  "tag": "HTTP status",
+  "d": "E",
+  "q": "(Câu mẫu M3/HTTP status #1) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 1,
+  "exp": "Đáp án đúng là B (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M3-902",
+  "m": "M3",
+  "tag": "SQLi",
+  "d": "E",
+  "q": "(Câu mẫu M3/SQLi #2) Chọn phương án mẫu được đánh dấu đúng.",
+  "code": "function f(a) {\n  return a.map(x => x * 2)\n          .filter(x => x > 2);\n}\nconsole.log(f([1, 2, 3]));",
+  "lang": "js",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 1,
+  "exp": "Đáp án đúng là B (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M3-903",
+  "m": "M3",
+  "tag": "JWT",
+  "d": "M",
+  "q": "(Câu mẫu M3/JWT #3) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 1,
+  "exp": "Đáp án đúng là B (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M3-904",
+  "m": "M3",
+  "tag": "HTTP status",
+  "d": "M",
+  "q": "(Câu mẫu M3/HTTP status #4) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 1,
+  "exp": "Đáp án đúng là B (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M3-905",
+  "m": "M3",
+  "tag": "SQLi",
+  "d": "M",
+  "q": "(Câu mẫu M3/SQLi #5) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 1,
+  "exp": "Đáp án đúng là B (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M4-901",
+  "m": "M4",
+  "tag": "OSI",
+  "d": "M",
+  "q": "(Câu mẫu M4/OSI #1) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 0,
+  "exp": "Đáp án đúng là A (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M4-902",
+  "m": "M4",
+  "tag": "Git",
+  "d": "M",
+  "q": "(Câu mẫu M4/Git #2) Chọn phương án mẫu được đánh dấu đúng.",
+  "code": "function f(a) {\n  return a.map(x => x * 2)\n          .filter(x => x > 2);\n}\nconsole.log(f([1, 2, 3]));",
+  "lang": "js",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 0,
+  "exp": "Đáp án đúng là A (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M4-903",
+  "m": "M4",
+  "tag": "Linux CLI",
+  "d": "H",
+  "q": "(Câu mẫu M4/Linux CLI #3) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 0,
+  "exp": "Đáp án đúng là A (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M4-904",
+  "m": "M4",
+  "tag": "OSI",
+  "d": "H",
+  "q": "(Câu mẫu M4/OSI #4) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 0,
+  "exp": "Đáp án đúng là A (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M4-905",
+  "m": "M4",
+  "tag": "Git",
+  "d": "E",
+  "q": "(Câu mẫu M4/Git #5) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 0,
+  "exp": "Đáp án đúng là A (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M5-901",
+  "m": "M5",
+  "tag": "Dãy số",
+  "d": "E",
+  "q": "(Câu mẫu M5/Dãy số #1) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M5-902",
+  "m": "M5",
+  "tag": "Logic",
+  "d": "E",
+  "q": "(Câu mẫu M5/Logic #2) Chọn phương án mẫu được đánh dấu đúng.",
+  "code": "function f(a) {\n  return a.map(x => x * 2)\n          .filter(x => x > 2);\n}\nconsole.log(f([1, 2, 3]));",
+  "lang": "js",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M5-903",
+  "m": "M5",
+  "tag": "Tỷ lệ",
+  "d": "M",
+  "q": "(Câu mẫu M5/Tỷ lệ #3) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M5-904",
+  "m": "M5",
+  "tag": "Dãy số",
+  "d": "M",
+  "q": "(Câu mẫu M5/Dãy số #4) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M5-905",
+  "m": "M5",
+  "tag": "Logic",
+  "d": "M",
+  "q": "(Câu mẫu M5/Logic #5) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 3,
+  "exp": "Đáp án đúng là D (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "Phương án C sai (mẫu).",
+   ""
+  ]
+ },
+ {
+  "id": "M6-901",
+  "m": "M6",
+  "tag": "SmartCA",
+  "d": "M",
+  "q": "(Câu mẫu M6/SmartCA #1) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M6-902",
+  "m": "M6",
+  "tag": "Viễn thông",
+  "d": "M",
+  "q": "(Câu mẫu M6/Viễn thông #2) Chọn phương án mẫu được đánh dấu đúng.",
+  "code": "function f(a) {\n  return a.map(x => x * 2)\n          .filter(x => x > 2);\n}\nconsole.log(f([1, 2, 3]));",
+  "lang": "js",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M6-903",
+  "m": "M6",
+  "tag": "Cloud",
+  "d": "H",
+  "q": "(Câu mẫu M6/Cloud #3) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M6-904",
+  "m": "M6",
+  "tag": "SmartCA",
+  "d": "H",
+  "q": "(Câu mẫu M6/SmartCA #4) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ },
+ {
+  "id": "M6-905",
+  "m": "M6",
+  "tag": "Viễn thông",
+  "d": "E",
+  "q": "(Câu mẫu M6/Viễn thông #5) Chọn phương án mẫu được đánh dấu đúng.",
+  "opts": [
+   "Phương án mẫu số một",
+   "Phương án mẫu số hai",
+   "Phương án mẫu số ba",
+   "Phương án mẫu số bốn"
+  ],
+  "a": 2,
+  "exp": "Đáp án đúng là C (dữ liệu mẫu để thử giao diện, không phải nội dung thật).",
+  "why": [
+   "Phương án A sai (mẫu).",
+   "Phương án B sai (mẫu).",
+   "",
+   "Phương án D sai (mẫu)."
+  ]
+ }
+]

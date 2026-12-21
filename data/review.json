@@ -1,0 +1,1439 @@
+{
+ "tags": {
+  "M1|JOIN": {
+   "title": "JOIN",
+   "points": [
+    "INNER JOIN: chỉ giữ các hàng khớp điều kiện ở cả hai bảng.",
+    "LEFT JOIN: giữ mọi hàng bảng trái; không khớp thì cột bảng phải = NULL. RIGHT JOIN đối xứng.",
+    "FULL OUTER JOIN: giữ cả hai phía (MySQL không hỗ trợ trực tiếp, mô phỏng bằng LEFT UNION RIGHT).",
+    "CROSS JOIN: tích Descartes, n x m hàng, không có điều kiện ON.",
+    "Self join: một bảng JOIN chính nó bằng alias khác nhau (nhân viên - quản lý).",
+    "Tìm hàng không khớp: LEFT JOIN ... WHERE b.id IS NULL (anti-join), tương đương NOT EXISTS.",
+    "ON lọc trong lúc ghép; WHERE lọc sau khi ghép xong."
+   ],
+   "code": "SELECT c.name, o.id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;  -- khách chưa có đơn",
+   "lang": "sql",
+   "traps": [
+    "Đặt điều kiện bảng phải trong WHERE sẽ biến LEFT JOIN thành INNER JOIN; hãy đặt vào ON.",
+    "Quên điều kiện ON làm số hàng nổ như CROSS JOIN."
+   ]
+  },
+  "M1|GROUP BY": {
+   "title": "GROUP BY / HAVING",
+   "points": [
+    "GROUP BY gom hàng theo giá trị cột; hàm tổng hợp: COUNT, SUM, AVG, MIN, MAX.",
+    "Mọi cột trong SELECT phải nằm trong GROUP BY hoặc nằm trong hàm tổng hợp (ONLY_FULL_GROUP_BY).",
+    "WHERE lọc hàng TRƯỚC khi gom nhóm; HAVING lọc nhóm SAU khi gom (được dùng hàm tổng hợp).",
+    "Thứ tự thực thi: FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT.",
+    "COUNT(*) đếm mọi hàng; COUNT(cột) bỏ qua NULL; COUNT(DISTINCT cột) đếm giá trị khác nhau.",
+    "Alias trong SELECT dùng được ở ORDER BY, thường không dùng được ở WHERE/HAVING (trừ MySQL cho HAVING)."
+   ],
+   "code": "SELECT dept_id, COUNT(*) AS n, AVG(salary) AS avg_sal\nFROM employees\nWHERE active = 1\nGROUP BY dept_id\nHAVING COUNT(*) > 5;",
+   "lang": "sql",
+   "traps": [
+    "Dùng hàm tổng hợp trong WHERE là lỗi cú pháp.",
+    "AVG bỏ qua NULL nên có thể khác SUM/COUNT(*)."
+   ]
+  },
+  "M1|Subquery": {
+   "title": "Subquery (truy vấn con)",
+   "points": [
+    "Subquery có thể nằm ở SELECT, FROM (derived table), WHERE/HAVING.",
+    "Scalar subquery trả về đúng 1 giá trị; trả về nhiều hàng sẽ báo lỗi khi dùng với toán tử =.",
+    "IN / NOT IN so sánh với tập giá trị; EXISTS / NOT EXISTS chỉ kiểm tra có hàng hay không.",
+    "Correlated subquery tham chiếu cột của truy vấn ngoài, chạy lại cho từng hàng ngoài.",
+    "NOT IN gặp NULL trong danh sách con thì cho kết quả rỗng (UNKNOWN); NOT EXISTS an toàn hơn.",
+    "Derived table trong FROM bắt buộc có alias (MySQL, SQL Server, PostgreSQL).",
+    "Nhiều trường hợp JOIN hoặc window function nhanh và dễ đọc hơn correlated subquery."
+   ],
+   "code": "SELECT name FROM employees e\nWHERE salary > (SELECT AVG(salary) FROM employees)\n  AND EXISTS (SELECT 1 FROM orders o WHERE o.emp_id = e.id);",
+   "lang": "sql",
+   "traps": [
+    "NOT IN + cột có NULL = không trả hàng nào.",
+    "Scalar subquery trả nhiều hàng gây lỗi \"returns more than 1 row\"."
+   ]
+  },
+  "M1|NULL": {
+   "title": "NULL trong SQL",
+   "points": [
+    "NULL = chưa biết/không có giá trị, khác 0 và khác chuỗi rỗng.",
+    "Mọi so sánh với NULL (=, <>, <) cho UNKNOWN; phải dùng IS NULL / IS NOT NULL.",
+    "Logic 3 trị: TRUE, FALSE, UNKNOWN. WHERE chỉ giữ hàng cho TRUE.",
+    "Hàm tổng hợp bỏ qua NULL (trừ COUNT(*)); AVG chia cho số giá trị khác NULL.",
+    "COALESCE(a, b, ...) trả giá trị khác NULL đầu tiên; ISNULL (SQL Server), NVL (Oracle), IFNULL (MySQL).",
+    "NULL + số = NULL; nối chuỗi với NULL: Oracle coi NULL như rỗng, SQL Server (CONCAT_NULL_YIELDS_NULL) thường ra NULL.",
+    "GROUP BY và DISTINCT coi các NULL là cùng một nhóm; UNIQUE index cho phép nhiều NULL (tuỳ DBMS)."
+   ],
+   "code": "SELECT COALESCE(phone, 'N/A') FROM users WHERE deleted_at IS NULL;",
+   "lang": "sql",
+   "traps": [
+    "WHERE col = NULL luôn không trả hàng nào.",
+    "Oracle coi chuỗi rỗng '' là NULL."
+   ]
+  },
+  "M1|UNION": {
+   "title": "UNION / INTERSECT / EXCEPT",
+   "points": [
+    "UNION gộp kết quả và loại bỏ trùng; UNION ALL giữ trùng và nhanh hơn (không sort/dedupe).",
+    "Các SELECT phải cùng số cột, kiểu dữ liệu tương thích; tên cột lấy theo SELECT đầu tiên.",
+    "INTERSECT lấy phần giao; EXCEPT (SQL Server, PostgreSQL) / MINUS (Oracle) lấy hiệu.",
+    "ORDER BY chỉ đặt một lần ở cuối toàn bộ câu truy vấn.",
+    "MySQL (trước 8.0.31) không có INTERSECT/EXCEPT, phải mô phỏng bằng JOIN/IN/EXISTS.",
+    "Nếu chắc chắn không trùng thì ưu tiên UNION ALL để tăng hiệu năng."
+   ],
+   "code": "SELECT city FROM customers\nUNION\nSELECT city FROM suppliers;",
+   "lang": "sql",
+   "traps": [
+    "Quên rằng UNION tự DISTINCT còn UNION ALL thì không.",
+    "Khác thứ tự/kiểu cột giữa hai SELECT gây lỗi hoặc ép kiểu ngầm."
+   ]
+  },
+  "M1|Window": {
+   "title": "Window function",
+   "points": [
+    "Cú pháp: hàm() OVER (PARTITION BY ... ORDER BY ... [frame]); không làm gộp hàng như GROUP BY.",
+    "ROW_NUMBER: số thứ tự duy nhất 1,2,3...; RANK: bằng hạng thì cùng số và nhảy cách (1,1,3); DENSE_RANK: không nhảy (1,1,2).",
+    "LAG/LEAD lấy giá trị hàng trước/sau; FIRST_VALUE/LAST_VALUE lấy đầu/cuối cửa sổ.",
+    "SUM() OVER (ORDER BY ...) cho tổng luỹ kế (running total).",
+    "Không dùng được trực tiếp trong WHERE; bọc bằng subquery/CTE rồi lọc rn <= N (top-N mỗi nhóm).",
+    "MySQL hỗ trợ từ 8.0; SQL Server, Oracle, PostgreSQL hỗ trợ từ lâu."
+   ],
+   "code": "SELECT * FROM (\n  SELECT e.*, ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC) rn\n  FROM employees e\n) t WHERE rn <= 2;",
+   "lang": "sql",
+   "traps": [
+    "Nhầm RANK với DENSE_RANK khi lấy \"lương cao thứ hai\".",
+    "Lọc theo window function trong WHERE gây lỗi."
+   ]
+  },
+  "M1|Chuẩn hoá & Khoá": {
+   "title": "Chuẩn hoá & Khoá",
+   "points": [
+    "1NF: giá trị nguyên tử, không có nhóm lặp. 2NF: 1NF + không phụ thuộc một phần vào khoá ghép.",
+    "3NF: 2NF + không phụ thuộc bắc cầu (thuộc tính không khoá không phụ thuộc thuộc tính không khoá khác).",
+    "BCNF: mọi định thức đều là siêu khoá. Chuẩn hoá giảm dư thừa và dị thường cập nhật/chèn/xoá.",
+    "Primary key: duy nhất + NOT NULL, mỗi bảng 1 PK. Candidate key: ứng viên PK. Unique key: duy nhất, cho phép NULL.",
+    "Foreign key: tham chiếu PK/UNIQUE của bảng khác, đảm bảo toàn vẹn tham chiếu (ON DELETE CASCADE/SET NULL/RESTRICT).",
+    "Surrogate key (id tự tăng) vs natural key (CMND, email); khoá ghép gồm nhiều cột.",
+    "Phi chuẩn hoá (denormalization) chủ động để tăng tốc đọc, đổi lại dư thừa dữ liệu.",
+    "Quan hệ 1-1, 1-N, N-N (N-N cần bảng trung gian)."
+   ],
+   "traps": [
+    "Nhầm 2NF (phụ thuộc một phần) với 3NF (phụ thuộc bắc cầu).",
+    "Bảng có khoá đơn thì tự động thoả 2NF nếu đã 1NF."
+   ]
+  },
+  "M1|Index": {
+   "title": "Index",
+   "points": [
+    "Index tăng tốc SELECT/WHERE/JOIN/ORDER BY, làm chậm INSERT/UPDATE/DELETE và tốn dung lượng.",
+    "Cấu trúc phổ biến: B-Tree (mặc định, tìm khoảng, độ phức tạp O(log n)); Hash (chỉ so sánh bằng).",
+    "Clustered index: sắp xếp vật lý dữ liệu theo khoá, mỗi bảng chỉ 1 (thường là PK). Non-clustered: cấu trúc riêng trỏ tới hàng.",
+    "Composite index tuân theo quy tắc cột trái nhất (leftmost prefix): (a,b,c) dùng được cho a; a,b; a,b,c.",
+    "Covering index chứa đủ cột truy vấn nên không cần quay lại bảng.",
+    "Index không phát huy khi: dùng hàm trên cột (WHERE YEAR(d)=2024), LIKE '%abc', so sánh sai kiểu, độ chọn lọc thấp.",
+    "Dùng EXPLAIN / execution plan để kiểm tra có dùng index hay full table scan."
+   ],
+   "code": "CREATE INDEX idx_emp_dept_sal ON employees (dept_id, salary);\nEXPLAIN SELECT * FROM employees WHERE dept_id = 3;",
+   "lang": "sql",
+   "traps": [
+    "LIKE 'abc%' dùng được index, LIKE '%abc' thì không.",
+    "Tạo quá nhiều index làm chậm ghi."
+   ]
+  },
+  "M1|Transaction": {
+   "title": "Transaction & ACID",
+   "points": [
+    "Transaction là nhóm thao tác được xử lý như một đơn vị: hoặc tất cả thành công (COMMIT), hoặc huỷ hết (ROLLBACK).",
+    "ACID: Atomicity (nguyên tử), Consistency (nhất quán), Isolation (cô lập), Durability (bền vững).",
+    "SAVEPOINT cho phép rollback một phần. Auto-commit: mỗi câu lệnh tự commit nếu chưa BEGIN.",
+    "DDL trong MySQL/Oracle thường gây implicit commit; SQL Server/PostgreSQL cho rollback DDL trong transaction.",
+    "Deadlock: hai transaction giữ khoá chờ nhau; DBMS chọn một victim để rollback. Giảm bằng khoá theo thứ tự nhất quán, transaction ngắn.",
+    "Lock: shared (đọc) và exclusive (ghi); optimistic locking dùng cột version, pessimistic dùng SELECT ... FOR UPDATE."
+   ],
+   "code": "BEGIN;\nUPDATE acc SET bal = bal - 100 WHERE id = 1;\nUPDATE acc SET bal = bal + 100 WHERE id = 2;\nCOMMIT;",
+   "lang": "sql",
+   "traps": [
+    "Nhầm Atomicity (tất cả hoặc không) với Consistency (giữ ràng buộc).",
+    "Quên COMMIT khiến giữ khoá lâu."
+   ]
+  },
+  "M1|Isolation": {
+   "title": "Mức cô lập (Isolation level)",
+   "points": [
+    "4 mức theo chuẩn SQL: READ UNCOMMITTED < READ COMMITTED < REPEATABLE READ < SERIALIZABLE.",
+    "Dirty read: đọc dữ liệu chưa commit. Non-repeatable read: đọc lại cùng hàng thấy giá trị khác. Phantom read: đọc lại tập hàng thấy hàng mới.",
+    "READ UNCOMMITTED cho phép cả 3; READ COMMITTED chặn dirty read; REPEATABLE READ chặn thêm non-repeatable; SERIALIZABLE chặn cả phantom.",
+    "Mặc định: MySQL InnoDB = REPEATABLE READ; SQL Server, PostgreSQL, Oracle = READ COMMITTED.",
+    "Mức cao hơn = nhất quán hơn nhưng giảm đồng thời và tăng khả năng khoá/deadlock.",
+    "MVCC (PostgreSQL, Oracle, InnoDB) cho đọc không chặn ghi bằng cách dùng snapshot."
+   ],
+   "code": "SET TRANSACTION ISOLATION LEVEL READ COMMITTED;",
+   "lang": "sql",
+   "traps": [
+    "Phantom khác non-repeatable: phantom là hàng mới xuất hiện, non-repeatable là giá trị hàng cũ thay đổi.",
+    "Ở MySQL InnoDB REPEATABLE READ phần lớn tránh được phantom nhờ next-key lock."
+   ]
+  },
+  "M1|View/SP/Trigger": {
+   "title": "View / Stored Procedure / Trigger",
+   "points": [
+    "View: câu SELECT được đặt tên (bảng ảo), đơn giản hoá truy vấn và che giấu cột; thường không lưu dữ liệu.",
+    "Materialized view lưu sẵn kết quả, cần refresh (Oracle, PostgreSQL; SQL Server dùng indexed view).",
+    "Stored procedure: khối lệnh SQL lưu trên server, nhận tham số IN/OUT, gọi bằng CALL/EXEC, có thể không trả giá trị.",
+    "Function: trả về giá trị và dùng được trong SELECT; procedure thì không nhúng vào SELECT.",
+    "Trigger: tự chạy khi INSERT/UPDATE/DELETE (BEFORE/AFTER, hoặc INSTEAD OF), dùng bảng ảo NEW/OLD (MySQL, Oracle) hay inserted/deleted (SQL Server).",
+    "Lợi ích procedure: giảm round-trip, tái sử dụng, phân quyền; nhược điểm: khó debug, gắn chặt DBMS.",
+    "Trigger lạm dụng làm logic ẩn, khó bảo trì và ảnh hưởng hiệu năng."
+   ],
+   "code": "CREATE VIEW v_active AS\nSELECT id, name FROM users WHERE active = 1;",
+   "lang": "sql",
+   "traps": [
+    "View thường không tăng tốc truy vấn (trừ materialized/indexed view).",
+    "Trigger không được gọi thủ công."
+   ]
+  },
+  "M1|DDL/DML": {
+   "title": "DDL / DML / DCL / TCL",
+   "points": [
+    "DDL: CREATE, ALTER, DROP, TRUNCATE (định nghĩa cấu trúc). DML: SELECT, INSERT, UPDATE, DELETE.",
+    "DCL: GRANT, REVOKE (phân quyền). TCL: COMMIT, ROLLBACK, SAVEPOINT.",
+    "DELETE xoá theo điều kiện, có thể rollback, ghi log từng hàng, kích hoạt trigger. TRUNCATE xoá sạch, nhanh, reset identity, không WHERE.",
+    "DROP xoá cả cấu trúc bảng; TRUNCATE/DELETE giữ cấu trúc.",
+    "ALTER TABLE thêm/sửa/xoá cột và ràng buộc. Ràng buộc: NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, DEFAULT.",
+    "UPDATE/DELETE không có WHERE tác động toàn bảng, nên chạy SELECT trước hoặc dùng transaction."
+   ],
+   "code": "ALTER TABLE users ADD COLUMN age INT CHECK (age >= 0);\nDELETE FROM logs WHERE created < '2024-01-01';",
+   "lang": "sql",
+   "traps": [
+    "TRUNCATE là DDL (không dùng WHERE); DELETE là DML.",
+    "Quên WHERE trong UPDATE/DELETE."
+   ]
+  },
+  "M1|Dialect": {
+   "title": "Khác biệt MySQL / SQL Server / Oracle",
+   "points": [
+    "Giới hạn số hàng: MySQL/PostgreSQL LIMIT n; SQL Server TOP n (hoặc OFFSET-FETCH); Oracle FETCH FIRST n ROWS ONLY (12c+) hoặc ROWNUM.",
+    "Tự tăng: MySQL AUTO_INCREMENT; SQL Server IDENTITY(1,1); Oracle SEQUENCE hoặc IDENTITY (12c+).",
+    "Ghép chuỗi: MySQL CONCAT(); SQL Server + hoặc CONCAT(); Oracle và PostgreSQL ||.",
+    "Thay NULL: MySQL IFNULL; SQL Server ISNULL; Oracle NVL; chuẩn COALESCE chạy ở mọi nơi.",
+    "Ngày hiện tại: MySQL NOW(); SQL Server GETDATE(); Oracle SYSDATE.",
+    "Oracle không có SELECT thiếu FROM: dùng bảng DUAL (SELECT 1 FROM DUAL). Oracle coi chuỗi rỗng là NULL.",
+    "Dấu nháy tên: MySQL `ten`; SQL Server [ten]; Oracle/PostgreSQL \"ten\".",
+    "T-SQL dùng biến @var; PL/SQL của Oracle; MySQL dùng DELIMITER khi tạo procedure."
+   ],
+   "code": "-- 3 dòng đầu bảng\nSELECT * FROM t LIMIT 3;                 -- MySQL\nSELECT TOP 3 * FROM t;                   -- SQL Server\nSELECT * FROM t FETCH FIRST 3 ROWS ONLY; -- Oracle 12c+",
+   "lang": "sql",
+   "traps": [
+    "Dùng LIMIT trong SQL Server hoặc TOP trong MySQL gây lỗi cú pháp."
+   ]
+  },
+  "M1|NoSQL": {
+   "title": "NoSQL",
+   "points": [
+    "4 loại chính: Key-Value (Redis), Document (MongoDB), Column-family (Cassandra, HBase), Graph (Neo4j).",
+    "Ưu điểm: scale ngang (sharding), schema linh hoạt, hiệu năng cao với dữ liệu lớn.",
+    "Định lý CAP: khi có Partition chỉ chọn được Consistency hoặc Availability. MongoDB nghiêng CP, Cassandra nghiêng AP.",
+    "BASE (Basically Available, Soft state, Eventually consistent) đối lập với ACID của RDBMS.",
+    "Document store lưu JSON/BSON, nhúng (embed) dữ liệu liên quan thay vì JOIN.",
+    "Chọn SQL khi cần giao dịch phức tạp, ràng buộc chặt, JOIN nhiều; chọn NoSQL khi cần linh hoạt, khối lượng lớn, độ trễ thấp.",
+    "Redis lưu trong bộ nhớ, thường dùng làm cache, session, hàng đợi, bảng xếp hạng."
+   ],
+   "traps": [
+    "NoSQL không có nghĩa là hoàn toàn không hỗ trợ giao dịch (MongoDB có multi-document transaction).",
+    "Nhầm CAP \"chọn 2 trong 3\" luôn khi không có partition."
+   ]
+  },
+  "M2|Tính chất OOP": {
+   "title": "4 tính chất OOP",
+   "points": [
+    "Encapsulation (đóng gói): giấu trạng thái bên trong, chỉ truy cập qua phương thức public (getter/setter).",
+    "Inheritance (kế thừa): lớp con tái sử dụng và mở rộng lớp cha; quan hệ \"is-a\".",
+    "Polymorphism (đa hình): cùng một lời gọi, hành vi khác nhau theo kiểu thực tế của đối tượng (override, interface).",
+    "Abstraction (trừu tượng): chỉ lộ ra \"làm gì\", ẩn \"làm thế nào\" (abstract class, interface).",
+    "Composition (\"has-a\") thường tốt hơn inheritance: ít ràng buộc chặt (favor composition over inheritance).",
+    "Coupling thấp, cohesion cao là mục tiêu thiết kế.",
+    "Lớp (class) là khuôn mẫu, đối tượng (object) là thể hiện cụ thể của lớp."
+   ],
+   "code": "class Animal { speak() { return \"...\"; } }\nclass Dog extends Animal { speak() { return \"Gâu\"; } }\n[new Animal(), new Dog()].map(a => a.speak()); // đa hình",
+   "lang": "js",
+   "traps": [
+    "Nhầm đóng gói (che dữ liệu) với trừu tượng (che chi tiết cài đặt).",
+    "Đa hình lúc chạy cần override, không phải overload."
+   ]
+  },
+  "M2|Abstract/Interface": {
+   "title": "Abstract class vs Interface",
+   "points": [
+    "Abstract class: có thể có trường, constructor, phương thức đã cài đặt lẫn abstract; không thể new trực tiếp.",
+    "Interface: hợp đồng chỉ khai báo hành vi; lớp có thể implement nhiều interface.",
+    "Java/C#: một lớp chỉ extends MỘT lớp cha nhưng implements NHIỀU interface.",
+    "Java 8+ interface có default/static method; C# 8+ cũng có default interface method.",
+    "Dùng abstract class khi các lớp con chia sẻ mã/trạng thái chung (quan hệ is-a); dùng interface để định nghĩa khả năng (can-do).",
+    "Lớp con của abstract class phải cài đặt mọi phương thức abstract, nếu không nó cũng phải là abstract.",
+    "PHP: abstract class và interface tương tự; trait để tái sử dụng mã."
+   ],
+   "code": "interface Flyable { void fly(); }\nabstract class Bird { abstract void eat(); void sleep() {} }\nclass Eagle extends Bird implements Flyable { /* ... */ }",
+   "lang": "java",
+   "traps": [
+    "Interface không có constructor và (truyền thống) không giữ trạng thái instance.",
+    "Không thể khởi tạo abstract class/interface bằng new."
+   ]
+  },
+  "M2|Override/Overload": {
+   "title": "Override vs Overload",
+   "points": [
+    "Overload: cùng tên, khác danh sách tham số (số lượng/kiểu) trong cùng lớp; quyết định lúc biên dịch (static/compile-time polymorphism).",
+    "Override: lớp con định nghĩa lại phương thức cha cùng chữ ký; quyết định lúc chạy (dynamic dispatch).",
+    "Chỉ khác kiểu trả về thì KHÔNG phải overload hợp lệ.",
+    "Java: @Override, không override được static/private/final. C#: cần virtual ở cha và override ở con.",
+    "super.method() gọi bản của lớp cha.",
+    "Override không được thu hẹp mức truy cập; kiểu trả về có thể covariant (kiểu con).",
+    "JavaScript không có overload thật; dùng tham số mặc định/kiểm tra arguments."
+   ],
+   "code": "class A { void f(int x) {} void f(String s) {} }   // overload\nclass B extends A { @Override void f(int x) {} }    // override",
+   "lang": "java",
+   "traps": [
+    "Phương thức static bị \"che\" (hide) chứ không override.",
+    "Overload không dựa vào kiểu trả về."
+   ]
+  },
+  "M2|Static/Constructor": {
+   "title": "Static & Constructor",
+   "points": [
+    "Thành viên static thuộc về lớp, dùng chung cho mọi đối tượng, gọi qua tên lớp, không cần new.",
+    "Phương thức static không truy cập trực tiếp this hoặc thành viên instance.",
+    "Constructor: tên trùng tên lớp (Java/C#/PHP __construct, JS constructor), không có kiểu trả về, chạy khi new.",
+    "Nếu không khai báo constructor, trình biên dịch tạo constructor mặc định không tham số; khai báo constructor có tham số thì mất constructor mặc định.",
+    "Constructor chaining: this(...) gọi constructor cùng lớp, super(...) gọi constructor lớp cha (phải ở dòng đầu).",
+    "Static block (Java) chạy một lần khi nạp lớp; static constructor (C#) khởi tạo thành viên static.",
+    "Singleton thường dùng constructor private + static instance."
+   ],
+   "code": "class Counter {\n  static count = 0;\n  constructor() { Counter.count++; }\n}\nnew Counter(); new Counter(); // Counter.count === 2",
+   "lang": "js",
+   "traps": [
+    "Constructor không được kế thừa.",
+    "Gọi thành viên instance từ phương thức static là lỗi."
+   ]
+  },
+  "M2|Access Modifier": {
+   "title": "Access modifier",
+   "points": [
+    "Java: public (mọi nơi), protected (cùng package + lớp con), mặc định/package-private (cùng package), private (trong lớp).",
+    "C#: public, protected, internal (cùng assembly), protected internal, private (mặc định của thành viên lớp), private protected.",
+    "PHP: public, protected, private; mặc định của phương thức là public.",
+    "Python quy ước _x (protected), __x (name mangling); JS dùng #x cho private thật sự.",
+    "Nguyên tắc: để mức truy cập hẹp nhất có thể (least privilege), phơi bày qua getter/setter.",
+    "Lớp con truy cập được protected nhưng không truy cập được private của cha."
+   ],
+   "code": "class Account {\n  #balance = 0;              // private thật sự trong JS\n  deposit(n) { this.#balance += n; }\n  get balance() { return this.#balance; }\n}",
+   "lang": "js",
+   "traps": [
+    "Java mặc định (không ghi) là package-private, không phải private.",
+    "C# mặc định của class là internal, của thành viên là private."
+   ]
+  },
+  "M2|SOLID": {
+   "title": "SOLID",
+   "points": [
+    "S - Single Responsibility: mỗi lớp chỉ có một lý do để thay đổi.",
+    "O - Open/Closed: mở để mở rộng, đóng để sửa đổi (thêm lớp mới thay vì sửa lớp cũ).",
+    "L - Liskov Substitution: lớp con thay thế được lớp cha mà không phá hành vi đúng đắn (ví dụ Square extends Rectangle vi phạm).",
+    "I - Interface Segregation: nhiều interface nhỏ, chuyên biệt tốt hơn một interface \"béo\".",
+    "D - Dependency Inversion: phụ thuộc vào abstraction, không phụ thuộc lớp cụ thể; dùng Dependency Injection.",
+    "DI là kỹ thuật; DIP là nguyên tắc. IoC container (Spring, ASP.NET Core DI) quản lý việc tiêm.",
+    "Mẹo nhận diện: nhiều if/switch theo loại -> vi phạm OCP; class làm quá nhiều việc -> vi phạm SRP."
+   ],
+   "traps": [
+    "Nhầm DIP (nguyên tắc) với DI (kỹ thuật cài đặt).",
+    "Vi phạm LSP thường biểu hiện ở lớp con ném exception hoặc đổi hành vi bất ngờ."
+   ]
+  },
+  "M2|Design Pattern": {
+   "title": "Design Pattern",
+   "points": [
+    "Creational: Singleton (1 instance), Factory Method/Abstract Factory (tạo đối tượng ẩn lớp cụ thể), Builder (dựng từng bước), Prototype (nhân bản).",
+    "Structural: Adapter (chuyển đổi interface), Decorator (bọc thêm hành vi), Facade (mặt tiền đơn giản), Proxy (đại diện), Composite (cây).",
+    "Behavioral: Observer (publish/subscribe), Strategy (đổi thuật toán lúc chạy), Command, State, Iterator, Template Method, Chain of Responsibility.",
+    "Singleton: constructor private + getInstance; cẩn thận đa luồng (double-checked locking, enum).",
+    "Observer: Subject thông báo cho nhiều Observer khi trạng thái đổi (event listener).",
+    "Strategy thay if/else theo thuật toán; Decorator thêm tính năng mà không kế thừa.",
+    "Factory giảm phụ thuộc vào lớp cụ thể (liên quan DIP)."
+   ],
+   "code": "class Singleton {\n  static #inst;\n  static get() { return Singleton.#inst ??= new Singleton(); }\n}",
+   "lang": "js",
+   "traps": [
+    "Nhầm Adapter (đổi interface) với Decorator (thêm hành vi) và Proxy (kiểm soát truy cập).",
+    "Singleton khó test và dễ gây trạng thái toàn cục."
+   ]
+  },
+  "M2|Kiến trúc": {
+   "title": "Kiến trúc phần mềm",
+   "points": [
+    "MVC: Model (dữ liệu/nghiệp vụ), View (giao diện), Controller (nhận request, điều phối). MVVM dùng ViewModel và data binding.",
+    "Kiến trúc phân tầng (layered): Presentation - Business - Data Access; tầng trên chỉ gọi tầng dưới.",
+    "Monolith: một khối triển khai, đơn giản nhưng khó scale từng phần.",
+    "Microservices: dịch vụ nhỏ độc lập, giao tiếp qua API/message, scale riêng, vận hành phức tạp.",
+    "API Gateway là điểm vào chung; service discovery, circuit breaker tăng độ bền.",
+    "Message queue (Kafka, RabbitMQ) tách rời producer/consumer, xử lý bất đồng bộ.",
+    "Scale dọc (thêm tài nguyên một máy) vs scale ngang (thêm nhiều máy, cần stateless + load balancer).",
+    "Clean/Hexagonal Architecture: nghiệp vụ ở trung tâm, phụ thuộc hướng vào trong."
+   ],
+   "traps": [
+    "Microservices không phải luôn tốt hơn monolith; tăng chi phí vận hành và nhất quán dữ liệu.",
+    "Controller không nên chứa nghiệp vụ nặng."
+   ]
+  },
+  "M2|Big-O": {
+   "title": "Big-O (độ phức tạp)",
+   "points": [
+    "Thứ tự tăng dần: O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n) < O(n!).",
+    "Bỏ hằng số và số hạng bậc thấp: 3n^2 + 5n + 2 là O(n^2).",
+    "Vòng lặp lồng nhau độc lập: nhân; hai vòng lặp tuần tự: cộng (lấy bậc lớn).",
+    "Chia đôi mỗi bước (binary search) = O(log n); duyệt mọi phần tử = O(n); sort so sánh tốt nhất O(n log n).",
+    "Truy cập mảng theo chỉ số O(1); tìm trong mảng chưa sắp xếp O(n); HashMap trung bình O(1).",
+    "Space complexity: bộ nhớ phụ; đệ quy tốn O(độ sâu) stack.",
+    "Big-O là cận trên (worst), Omega cận dưới, Theta cận chặt."
+   ],
+   "code": "for (i = 0; i < n; i++)        // n\n  for (j = i; j < n; j++)    // ~ n/2\n    work();                  // tổng O(n^2)",
+   "lang": "text",
+   "traps": [
+    "Vòng lặp i *= 2 là O(log n), không phải O(n).",
+    "Nhầm average case và worst case (quick sort: avg O(n log n), worst O(n^2))."
+   ]
+  },
+  "M2|Cấu trúc dữ liệu": {
+   "title": "Cấu trúc dữ liệu cơ bản",
+   "points": [
+    "Array: truy cập O(1), chèn/xoá giữa O(n). Linked list: chèn/xoá đầu O(1), tìm O(n), không truy cập ngẫu nhiên.",
+    "Stack: LIFO (push/pop, undo, đệ quy, kiểm tra ngoặc). Queue: FIFO (enqueue/dequeue, BFS, hàng đợi tác vụ).",
+    "Deque: thêm/xoá hai đầu. Priority Queue/Heap: lấy min/max O(1), thêm/xoá O(log n).",
+    "Hash table: key -> value, trung bình O(1), xử lý đụng độ bằng chaining hoặc open addressing.",
+    "Set: không trùng. Map/Dictionary: cặp key-value. TreeMap/TreeSet: có thứ tự, O(log n).",
+    "ArrayList (mảng động) tăng gấp đôi khi đầy: thêm cuối amortized O(1).",
+    "Doubly linked list có con trỏ prev/next, xoá nút khi đã có tham chiếu là O(1)."
+   ],
+   "code": "const stack = []; stack.push(1); stack.push(2); stack.pop(); // 2\nconst queue = [1, 2]; queue.shift();                         // 1",
+   "lang": "js",
+   "traps": [
+    "Mảng JS shift() là O(n); queue thật sự cần cấu trúc khác.",
+    "Nhầm LIFO (stack) với FIFO (queue)."
+   ]
+  },
+  "M2|HashMap": {
+   "title": "HashMap / Hash table",
+   "points": [
+    "Hàm băm biến key thành chỉ số bucket; get/put/remove trung bình O(1), xấu nhất O(n) khi nhiều đụng độ.",
+    "Đụng độ (collision): separate chaining (danh sách/cây trong bucket) hoặc open addressing (linear/quadratic probing).",
+    "Load factor = số phần tử / số bucket; vượt ngưỡng (Java mặc định 0.75) thì rehash tăng gấp đôi.",
+    "Key phải nhất quán: hai đối tượng equals thì hashCode phải bằng nhau (Java/C#).",
+    "Java HashMap cho phép 1 key null, không đồng bộ; Hashtable đồng bộ và cấm null; ConcurrentHashMap an toàn đa luồng.",
+    "Java 8+: bucket dài (>=8) chuyển thành cây đỏ-đen, xấu nhất O(log n).",
+    "HashMap không đảm bảo thứ tự; LinkedHashMap giữ thứ tự chèn; TreeMap sắp theo key."
+   ],
+   "code": "const freq = new Map();\nfor (const x of [1, 2, 2, 3, 2]) freq.set(x, (freq.get(x) || 0) + 1);\n// Map {1=>1, 2=>3, 3=>1}",
+   "lang": "js",
+   "traps": [
+    "Ghi đè equals mà không ghi đè hashCode làm HashMap hỏng.",
+    "Dùng object mutable làm key rồi đổi giá trị sẽ không tìm lại được."
+   ]
+  },
+  "M2|Tree/Graph": {
+   "title": "Cây & Đồ thị",
+   "points": [
+    "Binary Tree: mỗi nút tối đa 2 con. BST: trái < nút < phải; tìm/chèn/xoá trung bình O(log n), xấu nhất O(n) khi mất cân bằng.",
+    "Duyệt cây: Inorder (trái-gốc-phải, BST ra dãy tăng dần), Preorder (gốc-trái-phải), Postorder (trái-phải-gốc), Level-order (BFS).",
+    "AVL, Red-Black là cây tự cân bằng giữ chiều cao O(log n).",
+    "Heap: cây nhị phân đầy đủ, cha >= con (max-heap) hoặc cha <= con (min-heap); lưu bằng mảng.",
+    "Đồ thị: biểu diễn danh sách kề (O(V+E) bộ nhớ) hoặc ma trận kề (O(V^2)).",
+    "BFS dùng queue: đường đi ngắn nhất không trọng số. DFS dùng stack/đệ quy: phát hiện chu trình, sắp topo. Cả hai O(V+E).",
+    "Dijkstra: đường ngắn nhất trọng số không âm; Bellman-Ford chấp nhận cạnh âm; Trie lưu tiền tố chuỗi."
+   ],
+   "code": "function inorder(n, out = []) {\n  if (!n) return out;\n  inorder(n.left, out); out.push(n.val); inorder(n.right, out);\n  return out;\n}",
+   "lang": "js",
+   "traps": [
+    "BST có thể suy biến thành danh sách liên kết (O(n)).",
+    "Inorder của BST luôn ra dãy tăng dần."
+   ]
+  },
+  "M2|Sort/Search": {
+   "title": "Sắp xếp & Tìm kiếm",
+   "points": [
+    "Bubble/Selection/Insertion: O(n^2). Insertion tốt khi gần sắp xếp (O(n) tốt nhất).",
+    "Merge sort: O(n log n) mọi trường hợp, ổn định, tốn O(n) bộ nhớ phụ.",
+    "Quick sort: trung bình O(n log n), xấu nhất O(n^2) khi chọn pivot kém, tại chỗ, không ổn định.",
+    "Heap sort: O(n log n), tại chỗ, không ổn định. Counting/Radix sort: gần O(n) với dữ liệu số nguyên trong khoảng nhỏ.",
+    "Ổn định (stable): giữ thứ tự tương đối của phần tử bằng nhau (merge, insertion, bubble là ổn định).",
+    "Linear search O(n); Binary search O(log n) nhưng yêu cầu dữ liệu đã sắp xếp.",
+    "Giới hạn dưới của sort dựa trên so sánh là O(n log n)."
+   ],
+   "code": "function bsearch(a, x) {\n  let lo = 0, hi = a.length - 1;\n  while (lo <= hi) {\n    const mid = (lo + hi) >> 1;\n    if (a[mid] === x) return mid;\n    a[mid] < x ? lo = mid + 1 : hi = mid - 1;\n  }\n  return -1;\n}",
+   "lang": "js",
+   "traps": [
+    "Binary search trên mảng chưa sắp xếp cho kết quả sai.",
+    "Array.prototype.sort() mặc định so sánh chuỗi: [10, 2, 1].sort() ra [1, 10, 2]."
+   ]
+  },
+  "M2|Recursion/DP": {
+   "title": "Đệ quy & Quy hoạch động",
+   "points": [
+    "Đệ quy cần: điều kiện dừng (base case) + bước đệ quy tiến gần base case; thiếu base case gây stack overflow.",
+    "Fibonacci đệ quy thuần O(2^n); thêm memoization hoặc bottom-up DP còn O(n).",
+    "DP áp dụng khi có bài toán con gối nhau (overlapping subproblems) và cấu trúc con tối ưu (optimal substructure).",
+    "Top-down = đệ quy + memo; bottom-up = bảng lặp. Có thể tối ưu bộ nhớ bằng cách chỉ giữ vài dòng gần nhất.",
+    "Bài kinh điển: Fibonacci, climbing stairs, knapsack 0/1, coin change, LCS, LIS, edit distance.",
+    "Divide and Conquer (merge sort, binary search) khác DP vì các bài toán con không gối nhau.",
+    "Greedy chọn tối ưu cục bộ mỗi bước, chỉ đúng khi có tính chất lựa chọn tham lam."
+   ],
+   "code": "const memo = new Map();\nfunction fib(n) {\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const v = fib(n - 1) + fib(n - 2);\n  memo.set(n, v); return v;\n}",
+   "lang": "js",
+   "traps": [
+    "Quên base case dẫn đến vô hạn đệ quy.",
+    "Memoization không giảm độ phức tạp nếu các bài toán con không lặp lại."
+   ]
+  },
+  "M3|HTTP Method": {
+   "title": "HTTP method",
+   "points": [
+    "GET: lấy tài nguyên; an toàn (safe) và idempotent; không nên có body, không thay đổi dữ liệu.",
+    "POST: tạo mới/xử lý; KHÔNG idempotent (gửi 2 lần có thể tạo 2 bản ghi).",
+    "PUT: thay thế toàn bộ tài nguyên, idempotent. PATCH: cập nhật một phần, không bắt buộc idempotent.",
+    "DELETE: xoá, idempotent (xoá lần 2 vẫn cùng trạng thái cuối). HEAD: như GET nhưng chỉ trả header. OPTIONS: hỏi method được phép (CORS preflight).",
+    "Safe: GET, HEAD, OPTIONS. Idempotent: GET, HEAD, PUT, DELETE, OPTIONS.",
+    "GET đặt tham số trên URL (bị lưu log/lịch sử, giới hạn độ dài); POST đặt trong body.",
+    "Form HTML chỉ hỗ trợ GET và POST; PUT/DELETE cần fetch/AJAX hoặc method override."
+   ],
+   "code": "fetch(\"/api/users/1\", {\n  method: \"PUT\",\n  headers: { \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ name: \"An\" })\n});",
+   "lang": "js",
+   "traps": [
+    "Nhầm idempotent (kết quả cuối như nhau khi lặp) với safe (không thay đổi dữ liệu).",
+    "Gửi dữ liệu nhạy cảm bằng GET sẽ lộ trên URL."
+   ]
+  },
+  "M3|HTTP Status": {
+   "title": "HTTP status code",
+   "points": [
+    "1xx Informational: 100 Continue, 101 Switching Protocols.",
+    "2xx Success: 200 OK, 201 Created, 202 Accepted, 204 No Content.",
+    "3xx Redirection: 301 Moved Permanently, 302 Found, 304 Not Modified (cache), 307/308 giữ nguyên method.",
+    "4xx Client error: 400 Bad Request, 401 Unauthorized (chưa xác thực), 403 Forbidden (không đủ quyền), 404 Not Found.",
+    "Thêm: 405 Method Not Allowed, 409 Conflict, 422 Unprocessable Entity, 429 Too Many Requests.",
+    "5xx Server error: 500 Internal Server Error, 501 Not Implemented, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout.",
+    "Tạo mới thành công qua POST thường trả 201 kèm header Location; xoá thành công thường 204.",
+    "401 = \"bạn là ai?\"; 403 = \"tôi biết bạn nhưng không cho phép\"."
+   ],
+   "traps": [
+    "Nhầm 401 với 403.",
+    "502/504 liên quan proxy/gateway tới upstream; 500 là lỗi tại chính server ứng dụng."
+   ]
+  },
+  "M3|REST": {
+   "title": "REST API",
+   "points": [
+    "REST là phong cách kiến trúc: client-server, stateless, cacheable, uniform interface, layered system.",
+    "Tài nguyên đặt tên bằng danh từ số nhiều: /users, /users/42/orders; hành động thể hiện bằng HTTP method.",
+    "Stateless: mỗi request mang đủ thông tin (token), server không giữ session của client.",
+    "Ánh xạ CRUD: POST /users (Create), GET /users/42 (Read), PUT/PATCH /users/42 (Update), DELETE /users/42 (Delete).",
+    "Phân trang: ?page=2&limit=20 hoặc cursor; lọc/sắp xếp bằng query string; versioning: /v1/... hoặc header.",
+    "Định dạng thường là JSON, header Content-Type: application/json; Accept để thương lượng nội dung.",
+    "HATEOAS: response chứa liên kết tới hành động tiếp theo (mức trưởng thành cao nhất của Richardson)."
+   ],
+   "code": "GET    /api/v1/users?page=1&limit=20\nPOST   /api/v1/users\nGET    /api/v1/users/42\nPATCH  /api/v1/users/42\nDELETE /api/v1/users/42",
+   "lang": "text",
+   "traps": [
+    "Không dùng động từ trong URL (/getUser, /deleteUser).",
+    "Stateless không có nghĩa là không có xác thực; token vẫn gửi mỗi request."
+   ]
+  },
+  "M3|Cookie/JWT": {
+   "title": "Cookie, Session & JWT",
+   "points": [
+    "Cookie: dữ liệu nhỏ server đặt qua Set-Cookie, trình duyệt tự gửi lại; thuộc tính HttpOnly, Secure, SameSite, Expires/Max-Age.",
+    "HttpOnly chặn JavaScript đọc cookie (giảm rủi ro XSS lấy cắp); Secure chỉ gửi qua HTTPS; SameSite giảm CSRF.",
+    "Session: dữ liệu lưu phía server, client chỉ giữ session id (thường trong cookie).",
+    "JWT = header.payload.signature (Base64URL, nối bằng dấu chấm); payload chứa claims: sub, iss, exp, iat.",
+    "JWT chỉ được ký (JWS) chứ KHÔNG mặc định mã hoá: ai cũng đọc được payload, không đưa mật khẩu vào đó.",
+    "HS256 dùng khoá bí mật chung (HMAC); RS256 dùng cặp khoá công khai/riêng. Luôn kiểm tra chữ ký, exp, và chặn alg=none.",
+    "JWT stateless nên khó thu hồi trước hạn: dùng access token ngắn hạn + refresh token."
+   ],
+   "code": "// header.payload.signature\neyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMiLCJleHAiOjE3MDAwMDAwMDB9.sig\n// payload (base64url giải mã): {\"sub\":\"123\",\"exp\":1700000000}",
+   "lang": "text",
+   "traps": [
+    "Nghĩ rằng JWT được mã hoá nên giấu được dữ liệu nhạy cảm.",
+    "Lưu JWT trong localStorage dễ bị XSS đọc trộm; cookie HttpOnly an toàn hơn trước XSS nhưng cần chống CSRF."
+   ]
+  },
+  "M3|OAuth": {
+   "title": "OAuth 2.0 / OIDC",
+   "points": [
+    "OAuth 2.0 là giao thức ỦY QUYỀN (authorization) cho ứng dụng truy cập tài nguyên thay mặt người dùng, không phải xác thực.",
+    "OpenID Connect (OIDC) là lớp xác thực xây trên OAuth 2.0, bổ sung ID Token (JWT).",
+    "4 vai trò: Resource Owner, Client, Authorization Server, Resource Server.",
+    "Authorization Code flow (kèm PKCE cho SPA/mobile) là luồng khuyến nghị; Client Credentials cho máy-với-máy.",
+    "Implicit và Password flow đã lỗi thời/không khuyến khích.",
+    "Access token ngắn hạn để gọi API; refresh token để lấy access token mới; scope giới hạn quyền.",
+    "Redirect URI phải khớp đăng ký; tham số state chống CSRF."
+   ],
+   "traps": [
+    "Nhầm OAuth (ủy quyền) với xác thực (OIDC).",
+    "Client Credentials không có người dùng tham gia."
+   ]
+  },
+  "M3|CORS": {
+   "title": "CORS & Same-Origin",
+   "points": [
+    "Origin = scheme + host + port; khác bất kỳ phần nào là cross-origin. Same-Origin Policy chặn trang đọc phản hồi từ origin khác.",
+    "CORS là cơ chế do SERVER cho phép cross-origin qua header Access-Control-Allow-Origin, -Methods, -Headers, -Credentials.",
+    "Request \"phức tạp\" (PUT/DELETE, header tuỳ chỉnh, JSON) kích hoạt preflight OPTIONS trước.",
+    "Gửi cookie cross-origin cần credentials: \"include\" ở client và Allow-Credentials: true ở server; khi đó Allow-Origin không được là *.",
+    "CORS do trình duyệt thực thi: Postman/curl và gọi server-to-server không bị chặn.",
+    "CORS không thay thế xác thực; lỗi CORS khắc phục ở server, không phải ở client."
+   ],
+   "code": "Access-Control-Allow-Origin: https://app.example.com\nAccess-Control-Allow-Methods: GET, POST, PUT\nAccess-Control-Allow-Headers: Content-Type, Authorization",
+   "lang": "text",
+   "traps": [
+    "http://a.com và https://a.com là hai origin khác nhau (khác scheme/port).",
+    "Dùng * cùng credentials sẽ bị trình duyệt từ chối."
+   ]
+  },
+  "M3|Web Security": {
+   "title": "Bảo mật web (OWASP)",
+   "points": [
+    "SQL Injection: chèn SQL qua input; phòng bằng prepared statement/parameterized query, ORM, kiểm tra input.",
+    "XSS: chèn script chạy trên trình duyệt nạn nhân (stored, reflected, DOM); phòng bằng output encoding/escape, CSP, HttpOnly cookie.",
+    "CSRF: lợi dụng phiên đăng nhập để gửi request ngoài ý muốn; phòng bằng CSRF token, SameSite cookie, kiểm tra Origin.",
+    "Broken Access Control (IDOR): đổi id trên URL để xem dữ liệu người khác; phòng bằng kiểm tra quyền phía server.",
+    "Mật khẩu: băm có salt bằng bcrypt/Argon2/PBKDF2, không dùng MD5/SHA-1 thuần hay lưu rõ.",
+    "HTTPS (TLS) chống nghe lén/MITM; HSTS ép dùng HTTPS; không lộ secret trong mã nguồn.",
+    "Nguyên tắc: validate phía server, least privilege, không tin dữ liệu từ client, thông báo lỗi không lộ chi tiết nội bộ."
+   ],
+   "code": "// SAI: nối chuỗi -> SQL injection\ndb.query(\"SELECT * FROM u WHERE name = '\" + name + \"'\");\n// ĐÚNG: tham số hoá\ndb.query(\"SELECT * FROM u WHERE name = ?\", [name]);",
+   "lang": "js",
+   "traps": [
+    "Validate chỉ ở client là không đủ.",
+    "Escape thủ công thay cho prepared statement dễ sót."
+   ]
+  },
+  "M3|Crypto": {
+   "title": "Mã hoá & Băm",
+   "points": [
+    "Băm (hash): một chiều, độ dài cố định (SHA-256 = 256 bit); dùng kiểm tra toàn vẹn và lưu mật khẩu. Không giải ngược được.",
+    "Mã hoá đối xứng: một khoá chung, nhanh (AES). Bất đối xứng: cặp khoá công khai/riêng, chậm hơn (RSA, ECC).",
+    "Chữ ký số: băm văn bản rồi ký bằng khoá riêng; người nhận xác minh bằng khoá công khai (đảm bảo toàn vẹn, xác thực, chống chối bỏ).",
+    "Mã hoá thông điệp bằng khoá công khai của người nhận; ký bằng khoá riêng của người gửi.",
+    "TLS/HTTPS dùng bất đối xứng để trao đổi khoá, sau đó đối xứng (session key) để mã hoá dữ liệu.",
+    "MD5, SHA-1 đã yếu (đụng độ); dùng SHA-256 trở lên. Mật khẩu cần salt + hàm băm chậm.",
+    "Base64 là mã hoá biểu diễn (encoding), KHÔNG phải mã hoá bảo mật."
+   ],
+   "traps": [
+    "Nhầm encoding (Base64) với encryption.",
+    "Nhầm khoá nào mã hoá, khoá nào ký: ký dùng khoá riêng, xác minh dùng khoá công khai."
+   ]
+  },
+  "M3|JavaScript": {
+   "title": "JavaScript",
+   "points": [
+    "var: scope hàm, hoisting, gán lại được. let/const: scope khối, có Temporal Dead Zone; const không cho gán lại tham chiếu nhưng object vẫn sửa được.",
+    "== so sánh có ép kiểu, === so sánh chặt. 0 == \"0\" true, nhưng 0 === \"0\" false; NaN !== NaN (dùng Number.isNaN).",
+    "Falsy: false, 0, \"\", null, undefined, NaN (và 0n). Mảng rỗng [] và object {} là truthy.",
+    "typeof null === \"object\" (lỗi lịch sử); Array.isArray để phân biệt mảng.",
+    "Closure: hàm nhớ biến của scope nơi nó được tạo. this phụ thuộc cách gọi; arrow function không có this riêng.",
+    "Event loop: call stack -> microtask (Promise.then) chạy trước macrotask (setTimeout). async/await là cú pháp của Promise.",
+    "map/filter/reduce không đổi mảng gốc; sort/reverse/push/splice thì thay đổi tại chỗ. Spread ... và destructuring."
+   ],
+   "code": "console.log(typeof null, 0 == \"0\", [] + [], [1, 2, 3].map(x => x * 2));\nsetTimeout(() => console.log(\"T\"), 0);\nPromise.resolve().then(() => console.log(\"P\")); // P in trước T",
+   "lang": "js",
+   "traps": [
+    "[10, 2, 1].sort() sắp theo chuỗi.",
+    "Vòng for với var trong setTimeout in cùng một giá trị; dùng let."
+   ]
+  },
+  "M3|C#": {
+   "title": "C#",
+   "points": [
+    "Chạy trên .NET (CLR), biên dịch ra IL; kiểu mạnh, hướng đối tượng.",
+    "Value type (int, struct, enum) lưu trực tiếp/stack; reference type (class, string, array) lưu trên heap.",
+    "string bất biến; dùng StringBuilder khi nối nhiều. Nullable: int?; toán tử ?. và ??.",
+    "Property: get/set (auto-property { get; set; }). Interface đặt tên bắt đầu bằng I.",
+    "virtual/override, abstract, sealed (chặn kế thừa), static, readonly/const.",
+    "LINQ truy vấn tập hợp (Where, Select, OrderBy, GroupBy); delegate/event/lambda.",
+    "async/await với Task; using để giải phóng IDisposable; Garbage Collector tự quản lý bộ nhớ.",
+    "ref/out truyền tham chiếu; boxing/unboxing chuyển value type <-> object (tốn chi phí)."
+   ],
+   "code": "var evens = nums.Where(n => n % 2 == 0).Select(n => n * n).ToList();",
+   "lang": "text",
+   "traps": [
+    "struct là value type, class là reference type: gán struct sao chép giá trị.",
+    "const là hằng lúc biên dịch, readonly gán lúc chạy (trong constructor)."
+   ]
+  },
+  "M3|PHP": {
+   "title": "PHP",
+   "points": [
+    "Ngôn ngữ phía server, biến bắt đầu bằng $, nối chuỗi bằng dấu chấm (.), thẻ <?php ... ?>.",
+    "Mảng kết hợp: [\"a\" => 1]; siêu toàn cục $_GET, $_POST, $_SESSION, $_COOKIE, $_SERVER, $_FILES.",
+    "== so sánh lỏng, === so sánh chặt (cùng giá trị và kiểu). isset() kiểm tra tồn tại và khác null; empty() kiểm tra rỗng/falsy.",
+    "include không dừng khi file thiếu (warning), require dừng (fatal); thêm _once để nạp một lần.",
+    "OOP: class, ->, ::, __construct, trait, namespace, interface. Composer quản lý thư viện; PSR-4 autoload.",
+    "Bảo mật: dùng PDO/mysqli prepared statement, htmlspecialchars để escape output, password_hash/password_verify.",
+    "Mỗi request PHP chạy độc lập (share-nothing); trạng thái giữ bằng session/cookie/DB."
+   ],
+   "code": "$stmt = $pdo->prepare(\"SELECT * FROM users WHERE email = ?\");\n$stmt->execute([$email]);\necho htmlspecialchars($name);",
+   "lang": "php",
+   "traps": [
+    "Nhầm include với require.",
+    "Dùng == với chuỗi số có thể cho kết quả bất ngờ (ép kiểu)."
+   ]
+  },
+  "M3|Java": {
+   "title": "Java",
+   "points": [
+    "Biên dịch ra bytecode chạy trên JVM (\"viết một lần, chạy mọi nơi\"); JDK (phát triển) > JRE (chạy) > JVM.",
+    "8 kiểu nguyên thủy: byte, short, int, long, float, double, char, boolean; còn lại là reference type.",
+    "String bất biến, có String pool; so sánh nội dung bằng equals(), == so sánh tham chiếu.",
+    "Bộ nhớ: Heap (đối tượng, có GC) và Stack (biến cục bộ, lời gọi). Garbage Collector tự thu hồi.",
+    "Exception: checked (bắt buộc try/catch hoặc throws) và unchecked (RuntimeException). finally luôn chạy; try-with-resources tự đóng.",
+    "Collections: List (ArrayList, LinkedList), Set (HashSet, TreeSet), Map (HashMap, TreeMap). Generics, Stream API, lambda.",
+    "final: biến không gán lại / lớp không kế thừa / phương thức không override. Một lớp chỉ extends một lớp, implements nhiều interface."
+   ],
+   "code": "String a = new String(\"x\"), b = new String(\"x\");\nSystem.out.println(a == b);       // false\nSystem.out.println(a.equals(b));  // true",
+   "lang": "java",
+   "traps": [
+    "== so sánh tham chiếu với đối tượng, không phải nội dung.",
+    "Checked exception phải được khai báo hoặc bắt."
+   ]
+  },
+  "M4|OSI": {
+   "title": "Mô hình OSI & TCP/IP",
+   "points": [
+    "OSI 7 tầng (trên xuống): 7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data Link, 1 Physical.",
+    "Đơn vị dữ liệu: Application = data; Transport = segment (TCP) / datagram (UDP); Network = packet; Data Link = frame; Physical = bit.",
+    "Thiết bị: Hub/cáp (L1), Switch/Bridge (L2, theo MAC), Router (L3, theo IP), Firewall/Load balancer (L3-L7).",
+    "Giao thức: HTTP/FTP/SMTP/DNS (L7), TLS (L6/5), TCP/UDP (L4), IP/ICMP (L3), Ethernet/ARP (L2).",
+    "TCP/IP 4 tầng: Application, Transport, Internet, Network Access.",
+    "Đóng gói (encapsulation) khi gửi đi từ trên xuống; mở gói khi nhận.",
+    "Gợi nhớ: \"Please Do Not Throw Sausage Pizza Away\" (Physical lên Application)."
+   ],
+   "traps": [
+    "ARP hoạt động giữa L2 và L3 (IP -> MAC); ICMP (ping) ở L3.",
+    "Switch L2 chuyển theo MAC, router L3 chuyển theo IP."
+   ]
+  },
+  "M4|TCP/UDP": {
+   "title": "TCP vs UDP",
+   "points": [
+    "TCP: hướng kết nối, tin cậy (ACK, đánh số thứ tự, truyền lại), kiểm soát luồng/tắc nghẽn, đúng thứ tự; chậm hơn.",
+    "UDP: không kết nối, không đảm bảo, không thứ tự, header nhỏ (8 byte), nhanh; dùng cho DNS, streaming, VoIP, game.",
+    "TCP bắt tay 3 bước: SYN -> SYN-ACK -> ACK. Ngắt kết nối: FIN/ACK (4 bước).",
+    "Dùng TCP: HTTP/HTTPS, SSH, FTP, SMTP, database. Dùng UDP: DNS (truy vấn), DHCP, NTP, TFTP, SNMP.",
+    "Socket = IP + port; mỗi kết nối TCP xác định bởi (IP nguồn, port nguồn, IP đích, port đích).",
+    "HTTP/3 chạy trên QUIC (dựa trên UDP)."
+   ],
+   "code": "Client -> Server: SYN\nServer -> Client: SYN-ACK\nClient -> Server: ACK   (kết nối thiết lập)",
+   "lang": "text",
+   "traps": [
+    "Nhầm số bước bắt tay (3 bước) với ngắt kết nối (4 bước).",
+    "UDP \"không tin cậy\" không có nghĩa là không dùng được; ứng dụng tự xử lý nếu cần."
+   ]
+  },
+  "M4|Port": {
+   "title": "Cổng thông dụng",
+   "points": [
+    "HTTP 80, HTTPS 443, FTP 20 (data)/21 (control), SSH 22, Telnet 23, SMTP 25, DNS 53.",
+    "DHCP 67 (server)/68 (client), TFTP 69, POP3 110, IMAP 143, NTP 123, SNMP 161.",
+    "SMTPS 465/587 (submission), IMAPS 993, POP3S 995, LDAP 389, LDAPS 636, RDP 3389.",
+    "Database: MySQL 3306, PostgreSQL 5432, SQL Server 1433, Oracle 1521, MongoDB 27017, Redis 6379.",
+    "Dải port: 0-1023 well-known, 1024-49151 registered, 49152-65535 dynamic/ephemeral.",
+    "SSH (mã hoá) thay Telnet (rõ); SFTP chạy trên SSH (22), khác FTPS (FTP over TLS)."
+   ],
+   "traps": [
+    "Nhầm SSH 22 với Telnet 23.",
+    "FTP dùng 2 cổng: 21 điều khiển, 20 dữ liệu (chế độ active)."
+   ]
+  },
+  "M4|DNS": {
+   "title": "DNS",
+   "points": [
+    "DNS phân giải tên miền thành địa chỉ IP; chủ yếu dùng UDP/53 (TCP/53 cho zone transfer, phản hồi lớn).",
+    "Bản ghi: A (tên -> IPv4), AAAA (IPv6), CNAME (bí danh), MX (mail), NS (name server), TXT (SPF/xác minh), PTR (IP -> tên), SOA.",
+    "Quy trình: client -> recursive resolver -> root -> TLD (.vn, .com) -> authoritative server; kết quả được cache theo TTL.",
+    "TTL càng thấp thì thay đổi lan truyền nhanh nhưng tăng tải truy vấn.",
+    "CNAME không đặt tại apex (gốc) tên miền cùng các bản ghi khác theo chuẩn; MX trỏ tới tên, không trỏ trực tiếp tới IP.",
+    "Công cụ: nslookup, dig, host. DNS poisoning là tấn công làm sai cache; DNSSEC ký bản ghi."
+   ],
+   "code": "dig example.com A\nnslookup -type=MX example.com",
+   "lang": "text",
+   "traps": [
+    "Nhầm A với CNAME: A trỏ IP, CNAME trỏ tên khác.",
+    "\"Lỗi không vào được web nhưng ping IP được\" thường do DNS."
+   ]
+  },
+  "M4|Subnet": {
+   "title": "IPv4 & Subnet",
+   "points": [
+    "IPv4 32 bit, 4 octet. Lớp: A 1-126 (/8), B 128-191 (/16), C 192-223 (/24); 127.x.x.x là loopback.",
+    "Dải private: 10.0.0.0/8, 172.16.0.0/12 (172.16-172.31), 192.168.0.0/16; 169.254.x.x là APIPA (link-local).",
+    "Số địa chỉ = 2^(32 - prefix); host khả dụng = 2^(32 - prefix) - 2 (trừ network và broadcast).",
+    "Bảng nhanh: /24 = 254 host (mask 255.255.255.0); /25 = 126 (.128); /26 = 62 (.192); /27 = 30 (.224); /28 = 14 (.240); /29 = 6 (.248); /30 = 2 (.252).",
+    "Block size = 256 - giá trị octet mask. Network = IP AND mask; broadcast = địa chỉ cuối của khối.",
+    "Ví dụ 192.168.1.77/26: block 64 -> network 192.168.1.64, broadcast 192.168.1.127, host .65-.126.",
+    "Gateway là router mặc định cùng subnet; NAT dịch private <-> public; IPv6 128 bit, không có broadcast."
+   ],
+   "code": "/26 => mask 255.255.255.192, block = 64\n192.168.1.77 thuộc khối 64..127\nnetwork 192.168.1.64 | broadcast 192.168.1.127 | host 62",
+   "lang": "text",
+   "traps": [
+    "Quên trừ 2 (network + broadcast) khi đếm host.",
+    "Nhầm 172.16.0.0/12 (172.16-172.31) với cả dải 172.x."
+   ]
+  },
+  "M4|Network Services": {
+   "title": "Dịch vụ mạng",
+   "points": [
+    "DHCP: tự cấp IP/mask/gateway/DNS theo quy trình DORA: Discover, Offer, Request, Acknowledge (UDP 67/68).",
+    "NAT: dịch địa chỉ private sang public; PAT (NAT overload) dùng nhiều port cho một IP public.",
+    "Proxy: trung gian thay mặt client; reverse proxy đứng trước server. Load balancer phân tải (round-robin, least connection).",
+    "VPN: đường hầm mã hoá qua Internet (IPsec, OpenVPN, WireGuard). Firewall lọc theo luật IP/port/giao thức.",
+    "ARP ánh xạ IP -> MAC trong mạng LAN; ICMP dùng cho ping/traceroute; SNMP giám sát thiết bị.",
+    "VLAN chia mạng logic ở tầng 2; routing nối các subnet/VLAN; SMTP gửi mail, IMAP/POP3 nhận mail.",
+    "Công cụ chẩn đoán: ping, traceroute/tracert, netstat/ss, ipconfig/ifconfig/ip a, nslookup/dig, curl."
+   ],
+   "traps": [
+    "Thứ tự DORA: Discover - Offer - Request - Acknowledge.",
+    "Switch không chia broadcast domain nếu không có VLAN; router thì chia."
+   ]
+  },
+  "M4|Linux": {
+   "title": "Linux & chmod",
+   "points": [
+    "Lệnh cơ bản: ls, cd, pwd, cp, mv, rm (-r), mkdir, cat, less, head/tail (-f), grep, find, chmod, chown, ps, top, kill, df, du.",
+    "Phân quyền: 9 ký tự rwx cho owner/group/others. r=4, w=2, x=1. 755 = rwxr-xr-x, 644 = rw-r--r--, 600 = rw-------, 777 = rwxrwxrwx.",
+    "chmod +x file thêm quyền chạy; chmod u+rw,g-w,o-rwx file dùng dạng ký hiệu; chown user:group file đổi chủ sở hữu.",
+    "Thư mục cần x để cd/đi vào được; r để liệt kê; w để tạo/xoá file bên trong.",
+    "Pipe |, chuyển hướng > (ghi đè), >> (nối), 2> (stderr). Ví dụ: ps aux | grep nginx | wc -l.",
+    "Quản lý gói: apt (Debian/Ubuntu), yum/dnf (RHEL/CentOS). sudo chạy với quyền root; systemctl start|stop|status dịch vụ.",
+    "Cấu trúc: / gốc, /etc cấu hình, /var/log log, /home người dùng, /tmp tạm, /bin /usr/bin lệnh."
+   ],
+   "code": "chmod 755 deploy.sh      # rwxr-xr-x\nchmod u+x,g-w file       # ký hiệu\ngrep -i error app.log | tail -n 20",
+   "lang": "text",
+   "traps": [
+    "Số chmod: cộng r(4)+w(2)+x(1), ví dụ 6 = rw-, 5 = r-x.",
+    "> ghi đè file, >> mới là nối thêm."
+   ]
+  },
+  "M4|Web Server": {
+   "title": "Web server / Nginx / Apache",
+   "points": [
+    "Web server phục vụ file tĩnh và chuyển request động; phổ biến: Nginx, Apache HTTP Server, IIS, Tomcat (Java servlet).",
+    "Nginx: kiến trúc event-driven bất đồng bộ, nhẹ, mạnh khi tải cao; thường làm reverse proxy, load balancer, terminate SSL.",
+    "Apache: mô hình process/thread (prefork, worker, event), hỗ trợ .htaccess cấu hình theo thư mục.",
+    "Reverse proxy: client chỉ biết proxy, proxy chuyển tới backend (proxy_pass trong Nginx).",
+    "Cấu hình Nginx: khối server { listen; server_name; location / { ... } }; kiểm tra bằng nginx -t, nạp lại bằng nginx -s reload.",
+    "Virtual host/server block: chạy nhiều website trên một máy; HTTPS cần chứng chỉ SSL/TLS (ví dụ Let's Encrypt).",
+    "Log: access.log (request) và error.log (lỗi); status 502/504 thường do backend lỗi hoặc timeout."
+   ],
+   "code": "server {\n  listen 80;\n  server_name example.com;\n  location / { proxy_pass http://127.0.0.1:3000; }\n}",
+   "lang": "text",
+   "traps": [
+    "Nhầm forward proxy (đại diện client) với reverse proxy (đại diện server).",
+    "Quên reload sau khi sửa cấu hình."
+   ]
+  },
+  "M4|Git": {
+   "title": "Git",
+   "points": [
+    "Quy trình: working directory -> git add (staging) -> git commit (local repo) -> git push (remote).",
+    "Lệnh nền tảng: git init, clone, status, log, diff, add, commit -m, pull (= fetch + merge), push, branch, checkout/switch, merge, rebase, stash, tag.",
+    "merge tạo merge commit, giữ nguyên lịch sử; rebase viết lại lịch sử thẳng hàng (không rebase nhánh đã chia sẻ).",
+    "Hoàn tác: git restore <file> (bỏ thay đổi), git reset --soft/--mixed/--hard, git revert <commit> (tạo commit đảo ngược, an toàn cho nhánh chung).",
+    "fetch chỉ tải về, pull = fetch + merge. cherry-pick lấy một commit sang nhánh khác. .gitignore bỏ qua file.",
+    "Xung đột (conflict) xảy ra khi hai nhánh sửa cùng vùng: sửa tay file chứa <<<<<<<, add rồi commit.",
+    "Mô hình nhánh: Git Flow (main, develop, feature, release, hotfix) hoặc trunk-based; Pull/Merge Request để review."
+   ],
+   "code": "git switch -c feature/login\ngit add . && git commit -m \"feat: login\"\ngit fetch origin && git rebase origin/main\ngit push -u origin feature/login",
+   "lang": "text",
+   "traps": [
+    "reset --hard xoá thay đổi chưa commit; revert thì không viết lại lịch sử.",
+    "Không force push lên nhánh dùng chung."
+   ]
+  },
+  "M4|Scrum": {
+   "title": "Scrum & Agile",
+   "points": [
+    "Agile: giao hàng lặp, thích ứng thay đổi; Agile Manifesto ưu tiên con người, phần mềm chạy được, hợp tác với khách hàng, đáp ứng thay đổi.",
+    "Scrum 3 vai trò: Product Owner (quản lý Product Backlog, giá trị), Scrum Master (huấn luyện, gỡ vướng), Developers (đội thực hiện).",
+    "5 sự kiện: Sprint (1-4 tuần, tối đa 1 tháng), Sprint Planning, Daily Scrum (15 phút), Sprint Review, Sprint Retrospective.",
+    "3 artifact: Product Backlog, Sprint Backlog, Increment; cam kết tương ứng: Product Goal, Sprint Goal, Definition of Done.",
+    "Review: trình diễn Increment cho stakeholder; Retrospective: cải tiến quy trình nội bộ đội.",
+    "Ước lượng bằng story point/planning poker; velocity = điểm hoàn thành mỗi Sprint; burndown chart theo dõi tiến độ.",
+    "Kanban: trực quan hoá công việc, giới hạn WIP; không có Sprint cố định. Waterfall tuần tự, khó thay đổi."
+   ],
+   "traps": [
+    "Scrum Master không phải quản lý dự án chỉ huy đội.",
+    "Nhầm Review (với khách hàng/sản phẩm) và Retrospective (cải tiến quy trình)."
+   ]
+  },
+  "M4|Testing": {
+   "title": "Kiểm thử phần mềm",
+   "points": [
+    "Kim tự tháp test: nhiều Unit test, ít hơn Integration test, ít nhất E2E/UI test.",
+    "Unit test: kiểm thử hàm/lớp độc lập (JUnit, NUnit, Jest, PHPUnit), dùng mock/stub.",
+    "Integration: kiểm tra các module phối hợp. System: toàn hệ thống. UAT: người dùng chấp nhận.",
+    "Black-box: dựa trên đặc tả, không biết mã (chia lớp tương đương, giá trị biên). White-box: dựa trên cấu trúc mã (độ phủ câu lệnh, nhánh).",
+    "Giá trị biên: kiểm tra min, min-1, min+1, max, max-1, max+1. Lớp tương đương: một đại diện cho mỗi nhóm.",
+    "Regression: kiểm lại sau thay đổi; smoke: kiểm nhanh chức năng chính; sanity: kiểm hẹp sau sửa lỗi; load/stress/performance cho tải.",
+    "TDD: viết test thất bại (Red) -> code cho qua (Green) -> tối ưu (Refactor). CI/CD chạy test tự động mỗi lần commit.",
+    "Vòng đời lỗi: New - Assigned - Fixed - Retest - Closed/Reopened. Severity (mức nghiêm trọng) khác Priority (mức ưu tiên sửa)."
+   ],
+   "traps": [
+    "Nhầm verification (đang làm đúng cách?) và validation (đã làm đúng sản phẩm?).",
+    "Severity do kỹ thuật, priority do nghiệp vụ."
+   ]
+  },
+  "M5|Dãy số": {
+   "title": "Dãy số",
+   "points": [
+    "Bước 1: tính hiệu liên tiếp. Hiệu không đổi -> cấp số cộng; hiệu tạo thành dãy khác thì tính hiệu bậc hai.",
+    "Bước 2: tính tỉ số liên tiếp. Tỉ số không đổi -> cấp số nhân (2, 6, 18, 54...).",
+    "Tổng hai số trước = số sau -> kiểu Fibonacci (1, 1, 2, 3, 5, 8...).",
+    "Dãy xen kẽ: tách vị trí lẻ và vị trí chẵn thành hai dãy riêng.",
+    "Thử các dạng đặc biệt: bình phương (1, 4, 9, 16), lập phương (1, 8, 27), n(n+1) (2, 6, 12, 20), số nguyên tố (2, 3, 5, 7, 11), luỹ thừa 2 (2, 4, 8, 16).",
+    "Quy luật kết hợp: nhân rồi cộng (a_n = 2a_(n-1) + 1: 1, 3, 7, 15, 31) hoặc hiệu tăng dần (1, 2, 4, 7, 11: hiệu 1, 2, 3, 4).",
+    "Tổng n số đầu: cấp số cộng S = n(a1 + an)/2; cấp số nhân S = a1(q^n - 1)/(q - 1)."
+   ],
+   "code": "Dãy: 2, 5, 10, 17, 26, ?\nHiệu: 3, 5, 7, 9 (hiệu bậc hai = 2)\n=> số tiếp theo = 26 + 11 = 37  (quy luật n^2 + 1)",
+   "lang": "text",
+   "traps": [
+    "Chỉ nhìn hai số đầu rồi kết luận quy luật; hãy kiểm tra trên toàn dãy.",
+    "Quên dãy xen kẽ khi hiệu liên tiếp không có quy luật."
+   ]
+  },
+  "M5|Chuỗi chữ cái": {
+   "title": "Chuỗi chữ cái",
+   "points": [
+    "Đổi chữ sang số: A=1, B=2, ..., Z=26 (bảng Latinh 26 chữ cái, không dấu).",
+    "Gợi nhớ vị trí: E=5, J=10, O=15, T=20, Y=25; A và Z đối xứng (A+Z=27, B+Y=27...).",
+    "Tìm bước nhảy cố định (+2, +3) hoặc bước tăng dần (+1, +2, +3...).",
+    "Dãy xen kẽ: tách thành hai dãy chữ chạy song song (A, C, E | B, D, F).",
+    "Chữ cái đối xứng gương: A-Z, B-Y, C-X... và cặp chữ lặp đầu/cuối.",
+    "Dãy lùi (chạy ngược): Z, X, V, T...; cần kiểm tra bước âm.",
+    "Kết hợp với số: chữ tăng + số giảm (A1, C3, E5...)."
+   ],
+   "code": "Dãy: A, C, F, J, O, ?\nVị trí: 1, 3, 6, 10, 15 (hiệu 2, 3, 4, 5)\nTiếp theo hiệu 6 -> 21 = U",
+   "lang": "text",
+   "traps": [
+    "Đếm sai vị trí chữ cái; hãy liệt kê A=1... trước khi tính.",
+    "Bỏ qua vòng (sau Z quay lại A) khi bước nhảy lớn."
+   ]
+  },
+  "M5|Suy luận": {
+   "title": "Suy luận logic",
+   "points": [
+    "Tam đoạn luận: Mọi A là B; C là A => C là B. Phủ định \"mọi A là B\" là \"tồn tại A không phải B\".",
+    "Mệnh đề điều kiện: \"Nếu P thì Q\" tương đương với phản đảo \"Nếu không Q thì không P\"; KHÔNG suy ra \"Nếu Q thì P\".",
+    "Phủ định \"A và B\" là \"không A hoặc không B\" (De Morgan); phủ định \"A hoặc B\" là \"không A và không B\".",
+    "Bài người nói thật/nói dối: giả sử một người nói thật, suy ra các điều còn lại, kiểm tra mâu thuẫn.",
+    "Bảng loại trừ (xếp người - nghề - màu): lập bảng, gạch dần các khả năng bị loại.",
+    "Sơ đồ Venn: |A hợp B| = |A| + |B| - |A giao B|.",
+    "Mẫu \"mọi... ngoại trừ...\", \"chỉ có...\": đọc kỹ lượng từ (mọi, một số, không có)."
+   ],
+   "code": "Cho: Nếu mưa thì đường ướt. Đường không ướt.\n=> Không mưa  (phản đảo đúng)\nNhưng \"đường ướt\" không kết luận được \"có mưa\".",
+   "lang": "text",
+   "traps": [
+    "Đảo mệnh đề (affirming the consequent): từ Q suy ra P là sai.",
+    "\"Một số A là B\" không có nghĩa \"mọi A là B\"."
+   ]
+  },
+  "M5|Thứ tự": {
+   "title": "Sắp thứ tự / Xếp hạng",
+   "points": [
+    "Dựng trục số hoặc hàng ngang, đặt từng điều kiện lên đó và cập nhật dần.",
+    "Ký hiệu A > B nghĩa A hơn B; chuỗi so sánh bắc cầu: A > B và B > C => A > C.",
+    "Điều kiện liền kề: gom thành khối \"AB\" hoặc \"BA\" rồi xét hoán vị khối.",
+    "Vị trí tuyệt đối (\"người thứ 3\") neo trước, rồi xếp phần còn lại.",
+    "Bài đứng hàng: tổng số người = (vị trí từ trái) + (vị trí từ phải) - 1.",
+    "Số hoán vị n phần tử = n!; nếu một khối cố định coi như 1 phần tử rồi nhân số cách xếp bên trong khối.",
+    "Loại trừ: đáp án nào vi phạm một điều kiện thì bỏ ngay."
+   ],
+   "code": "An đứng thứ 4 từ trái, 7 từ phải\n=> tổng số người = 4 + 7 - 1 = 10",
+   "lang": "text",
+   "traps": [
+    "Quên trừ 1 khi gộp vị trí từ hai phía (tính trùng người đó).",
+    "Nhầm \"bên trái\" và \"bên phải\" khi đổi hướng nhìn."
+   ]
+  },
+  "M5|Ma trận": {
+   "title": "Ma trận / Bảng số",
+   "points": [
+    "Kiểm tra theo hàng: tổng/tích mỗi hàng không đổi, hoặc ô cuối = phép toán của hai ô đầu.",
+    "Kiểm tra theo cột, rồi theo đường chéo; thử cả hai chiều.",
+    "Quy luật hay gặp: ô3 = ô1 + ô2; ô3 = ô1 x ô2; ô3 = ô1 - ô2; tổng mỗi hàng bằng nhau.",
+    "Bảng hình tròn/ngôi sao: số giữa = tổng/tích/hiệu các số xung quanh; thử nhân chéo (a x c = b x d).",
+    "Tam giác số: đỉnh = tổng hai đáy hoặc tích; thử bình phương.",
+    "Ma trận hình: đếm cạnh/chấm tăng dần theo hàng, xoay 90 độ, đổi màu theo chu kỳ."
+   ],
+   "code": "Hàng 1: 2  3  6\nHàng 2: 4  5  20\nHàng 3: 3  7  ?   (quy luật: ô3 = ô1 x ô2) => 21",
+   "lang": "text",
+   "traps": [
+    "Dừng ở quy luật đầu tiên đúng một hàng mà không kiểm tra các hàng còn lại.",
+    "Quên thử quy luật theo cột."
+   ]
+  },
+  "M5|Tính nhanh": {
+   "title": "Tính nhanh & Bài toán số",
+   "points": [
+    "Phần trăm: x% của y = y% của x; tăng a% rồi giảm a% thì còn 100 - a^2/100 (%).",
+    "Tăng p% rồi tăng q%: tổng tăng p + q + pq/100 (%).",
+    "Tỉ lệ thuận: a/b = c/d -> chéo nhân. Tỉ lệ nghịch (số người - số ngày): tích không đổi.",
+    "Công việc: 1 người làm xong trong a, người kia trong b -> làm chung xong trong ab/(a + b) (công thức work-rate: 1/a + 1/b = 1/t).",
+    "Vận tốc: quãng đường = vận tốc x thời gian; trung bình điều hoà khi đi và về cùng quãng đường: 2v1v2/(v1 + v2).",
+    "Trung bình cộng = tổng/số phần tử; tuổi/khoảng cách thường dùng sơ đồ đoạn thẳng \"hiệu - tỉ\".",
+    "Mẹo tính: bình phương số tận cùng 5: (10a+5)^2 = a(a+1) x 100 + 25; nhân 11, 25, 99 bằng tách.",
+    "Chia hết: 3 và 9 (tổng chữ số), 4 (hai số cuối), 5 (tận cùng 0/5), 6 (chia hết 2 và 3), 11 (hiệu tổng chữ số vị trí lẻ/chẵn)."
+   ],
+   "code": "A làm xong việc trong 6 giờ, B trong 3 giờ.\nLàm chung: 1/6 + 1/3 = 1/2 -> 2 giờ  (hoặc 6x3/(6+3) = 2)",
+   "lang": "text",
+   "traps": [
+    "Tăng rồi giảm cùng a% không về lại giá trị ban đầu.",
+    "Vận tốc trung bình khác trung bình cộng hai vận tốc."
+   ]
+  },
+  "M5|Đồng hồ/Lịch": {
+   "title": "Đồng hồ & Lịch",
+   "points": [
+    "Kim phút quay 6 độ/phút; kim giờ quay 0,5 độ/phút (30 độ mỗi giờ).",
+    "Góc lúc h giờ m phút: |30h + 0,5m - 6m| = |30h - 5,5m|; nếu > 180 lấy 360 trừ đi.",
+    "Hai kim trùng nhau 11 lần trong 12 giờ (22 lần/ngày); vuông góc 22 lần/12 giờ; thẳng hàng ngược chiều 11 lần/12 giờ.",
+    "Lịch: tháng 31 ngày (1, 3, 5, 7, 8, 10, 12), 30 ngày (4, 6, 9, 11), tháng 2 có 28 hoặc 29 ngày.",
+    "Năm nhuận: chia hết cho 4 nhưng không chia hết cho 100, hoặc chia hết cho 400 (2000 nhuận, 1900 không).",
+    "Tính thứ: 7 ngày một vòng, dùng phép chia dư n mod 7; 28 ngày sau luôn cùng thứ.",
+    "Đồng hồ chạy nhanh/chậm: so tỉ lệ thời gian thực với thời gian đồng hồ chỉ."
+   ],
+   "code": "3:15 -> |30x3 - 5,5x15| = |90 - 82,5| = 7,5 độ\n9:45 -> |270 - 247,5| = 22,5 độ",
+   "lang": "text",
+   "traps": [
+    "Quên rằng kim giờ cũng dịch chuyển theo phút.",
+    "Lấy góc lớn (>180) thay vì góc nhỏ."
+   ]
+  },
+  "M5|Đếm": {
+   "title": "Đếm & Tổ hợp",
+   "points": [
+    "Quy tắc cộng: các cách loại trừ nhau thì cộng; quy tắc nhân: các bước liên tiếp độc lập thì nhân.",
+    "Hoán vị n phần tử khác nhau: n! (3! = 6, 4! = 24, 5! = 120). Chỉnh hợp: A(n,k) = n!/(n - k)!; tổ hợp: C(n,k) = n!/(k!(n - k)!).",
+    "Chọn 2 trong n (bắt tay, trận đấu vòng tròn): n(n - 1)/2.",
+    "Đếm hình: số tam giác/hình chữ nhật trong lưới: hình chữ nhật m x n ô có C(m+1,2) x C(n+1,2) hình chữ nhật.",
+    "Số hạng của dãy từ a đến b bước d: (b - a)/d + 1; số trang cần chữ số: 9 số 1 chữ số, 90 số 2 chữ số, 900 số 3 chữ số.",
+    "Bao hàm - loại trừ: |A hợp B| = |A| + |B| - |A giao B|.",
+    "Xếp hàng với các cặp phải đứng cạnh: coi cặp là một khối rồi nhân hoán vị trong khối."
+   ],
+   "code": "10 người bắt tay nhau một lần: C(10,2) = 45\nSố từ 1 đến 100 chia hết cho 7: floor(100/7) = 14",
+   "lang": "text",
+   "traps": [
+    "Đếm trùng khi các trường hợp giao nhau; dùng bao hàm - loại trừ.",
+    "Nhầm thứ tự có quan trọng (chỉnh hợp) với không (tổ hợp)."
+   ]
+  },
+  "M6|VinaPhone": {
+   "title": "VinaPhone",
+   "points": [
+    "VinaPhone là thương hiệu dịch vụ di động của VNPT (Tập đoàn Bưu chính Viễn thông Việt Nam), do VNPT VinaPhone khai thác.",
+    "Cung cấp thuê bao trả trước và trả sau, gói data, thoại, SMS và các dịch vụ giá trị gia tăng.",
+    "Dùng mã mạng đầu số 088, 091, 094, 081-085 (và một số đầu số khác).",
+    "Là một trong ba nhà mạng di động lớn tại Việt Nam cùng Viettel và MobiFone.",
+    "Hạ tầng mạng di động gồm 2G/3G/4G và triển khai 5G; kết nối với hạ tầng truyền dẫn quang của VNPT.",
+    "Cần phân biệt VinaPhone (di động) với VNPT Technology (thiết bị) và VNPT Media (truyền thông số)."
+   ],
+   "traps": [
+    "Nhầm VinaPhone (di động) với các dịch vụ cố định như FiberVNN."
+   ]
+  },
+  "M6|FiberVNN & FTTH": {
+   "title": "FiberVNN & FTTH",
+   "points": [
+    "FiberVNN là dịch vụ truy nhập Internet băng rộng cáp quang của VNPT.",
+    "FTTH (Fiber To The Home): kéo cáp quang đến tận nhà thuê bao; ưu điểm tốc độ cao, ổn định, đối xứng tốt hơn ADSL/cáp đồng.",
+    "Công nghệ phổ biến: GPON (Gigabit PON), một sợi quang từ OLT được chia bởi splitter đến nhiều ONT/ONU.",
+    "Thiết bị đầu cuối: ONT/modem quang đặt tại nhà khách hàng; OLT đặt tại nhà trạm nhà cung cấp.",
+    "ADSL dùng cáp đồng, tốc độ bất đối xứng (tải xuống lớn hơn tải lên) và giảm theo khoảng cách.",
+    "Cáp quang truyền bằng ánh sáng, ít suy hao và chống nhiễu điện từ hơn cáp đồng."
+   ],
+   "code": "OLT (nhà trạm) -> sợi quang -> Splitter -> ONT (nhà khách hàng)",
+   "lang": "text",
+   "traps": [
+    "Nhầm FTTH (cáp quang đến nhà) với FTTC/FTTB (cáp quang đến tủ/toà nhà, đoạn cuối vẫn là cáp đồng)."
+   ]
+  },
+  "M6|MyTV": {
+   "title": "MyTV",
+   "points": [
+    "MyTV là dịch vụ truyền hình trả tiền qua mạng Internet băng rộng (IPTV) của VNPT.",
+    "IPTV truyền hình ảnh dưới dạng gói IP qua mạng băng rộng, khác truyền hình cáp (RF) hoặc vệ tinh.",
+    "Hỗ trợ xem truyền hình trực tiếp, xem lại chương trình và nội dung theo yêu cầu (VOD) tuỳ gói dịch vụ.",
+    "Có thể xem qua đầu thu set-top box trên TV hoặc ứng dụng trên thiết bị thông minh.",
+    "Chất lượng phụ thuộc đường truyền băng rộng; thường dùng chung hạ tầng FiberVNN.",
+    "Cần phân biệt IPTV (mạng kín do nhà mạng quản lý) với OTT (xem qua Internet công cộng)."
+   ],
+   "traps": [
+    "IPTV khác OTT: IPTV do nhà mạng quản lý chất lượng dịch vụ trên hạ tầng của họ."
+   ]
+  },
+  "M6|VNPT Cloud & DC": {
+   "title": "VNPT Cloud & Data Center",
+   "points": [
+    "Data Center (trung tâm dữ liệu): cơ sở tập trung máy chủ, lưu trữ, mạng, kèm điện dự phòng, làm mát và an ninh.",
+    "Mô hình dịch vụ cloud: IaaS (hạ tầng: máy ảo, lưu trữ), PaaS (nền tảng triển khai ứng dụng), SaaS (phần mềm dùng ngay).",
+    "Mô hình triển khai: Public cloud, Private cloud, Hybrid cloud.",
+    "Ưu điểm cloud: co giãn linh hoạt (elasticity), trả theo mức sử dụng, giảm đầu tư ban đầu, dễ sao lưu và dự phòng.",
+    "VNPT cung cấp dịch vụ điện toán đám mây và thuê chỗ đặt máy chủ (colocation) tại các Data Center của mình.",
+    "Phân cấp độ tin cậy Data Center theo Tier (Tier I-IV), Tier càng cao thì dự phòng càng nhiều.",
+    "Ảo hoá (hypervisor) cho phép nhiều máy ảo trên một máy chủ vật lý."
+   ],
+   "traps": [
+    "Nhầm IaaS (thuê hạ tầng) với SaaS (thuê phần mềm hoàn chỉnh)."
+   ]
+  },
+  "M6|iGate & iOffice": {
+   "title": "VNPT iGate & iOffice",
+   "points": [
+    "VNPT iGate là nền tảng cổng dịch vụ công / một cửa điện tử, giúp cơ quan nhà nước tiếp nhận và xử lý hồ sơ trực tuyến.",
+    "VNPT iOffice là hệ thống quản lý văn bản và điều hành tác nghiệp: văn bản đi/đến, trình ký, quản lý công việc, lịch họp.",
+    "Mục tiêu: số hoá quy trình hành chính, giảm giấy tờ, theo dõi tiến độ xử lý hồ sơ, minh bạch.",
+    "Thường tích hợp chữ ký số để ký văn bản điện tử và liên thông giữa các cơ quan.",
+    "Thuộc nhóm giải pháp chính quyền điện tử/chính phủ số của VNPT.",
+    "iGate hướng tới người dân - doanh nghiệp (dịch vụ công); iOffice hướng tới nội bộ cơ quan (điều hành)."
+   ],
+   "traps": [
+    "Nhầm phạm vi: iGate là dịch vụ công trực tuyến, iOffice là quản lý văn bản nội bộ."
+   ]
+  },
+  "M6|vnEdu & HIS": {
+   "title": "vnEdu & VNPT HIS",
+   "points": [
+    "VNPT vnEdu: hệ sinh thái giải pháp giáo dục số, quản lý nhà trường, sổ liên lạc điện tử giữa nhà trường - giáo viên - phụ huynh.",
+    "Hỗ trợ quản lý học sinh, điểm số, thời khoá biểu, học bạ điện tử, dạy và học trực tuyến.",
+    "VNPT HIS (Hospital Information System): hệ thống thông tin quản lý bệnh viện.",
+    "HIS quản lý tiếp đón, khám bệnh, viện phí, dược, xét nghiệm và hồ sơ bệnh án; thường kết hợp LIS (xét nghiệm) và PACS (chẩn đoán hình ảnh).",
+    "Giải pháp thuộc nhóm chuyển đổi số ngành giáo dục và y tế.",
+    "Hồ sơ bệnh án điện tử (EMR) thay thế bệnh án giấy, hỗ trợ liên thông dữ liệu."
+   ],
+   "traps": [
+    "Nhầm HIS (quản lý bệnh viện) với LIS (phòng xét nghiệm) và PACS (hình ảnh y khoa)."
+   ]
+  },
+  "M6|SmartCA & CA": {
+   "title": "VNPT SmartCA & CA",
+   "points": [
+    "Chữ ký số: dùng mật mã khoá công khai để xác thực người ký, đảm bảo toàn vẹn và chống chối bỏ.",
+    "CA (Certification Authority): tổ chức cấp chứng thư số; VNPT-CA là dịch vụ chứng thực chữ ký số của VNPT.",
+    "VNPT SmartCA là dịch vụ chữ ký số từ xa (remote signing): khoá riêng lưu an toàn trên hệ thống, ký qua ứng dụng trên điện thoại, không cần USB token.",
+    "Chữ ký số USB token lưu khoá riêng trong thiết bị vật lý; Smart CA thuận tiện hơn nhưng cần xác thực (OTP/sinh trắc/PIN) khi ký.",
+    "Chứng thư số chứa thông tin chủ sở hữu, khoá công khai, thời hạn, chữ ký của CA.",
+    "Dùng để ký hợp đồng điện tử, hoá đơn điện tử, tờ khai thuế, văn bản điều hành.",
+    "Ký bằng khoá riêng, xác minh bằng khoá công khai."
+   ],
+   "traps": [
+    "Nhầm khoá ký (khoá riêng) với khoá xác minh (khoá công khai).",
+    "Remote signing không có nghĩa là dùng khoá chung cho nhiều người; mỗi người có khoá/chứng thư riêng."
+   ]
+  },
+  "M6|eKYC": {
+   "title": "VNPT eKYC",
+   "points": [
+    "eKYC (electronic Know Your Customer): định danh và xác thực khách hàng điện tử, không cần gặp trực tiếp.",
+    "Quy trình tiêu biểu: chụp giấy tờ tuỳ thân (CCCD/CMND), OCR trích xuất thông tin, kiểm tra giấy tờ giả, chụp khuôn mặt.",
+    "Face matching: so khớp khuôn mặt với ảnh trên giấy tờ; Liveness detection: chống giả mạo bằng ảnh/video/mặt nạ.",
+    "Ứng dụng: mở tài khoản ngân hàng, đăng ký SIM, ví điện tử, bảo hiểm, ký hợp đồng từ xa.",
+    "Liên quan quy định chống rửa tiền và bảo vệ dữ liệu cá nhân; cần lưu trữ và bảo mật dữ liệu sinh trắc.",
+    "OCR (Optical Character Recognition) nhận dạng chữ trên ảnh giấy tờ."
+   ],
+   "traps": [
+    "Nhầm liveness (xác định người thật) với face matching (so khớp với giấy tờ)."
+   ]
+  },
+  "M6|eContract & Invoice": {
+   "title": "VNPT eContract & Invoice",
+   "points": [
+    "Hợp đồng điện tử (eContract): lập, ký và lưu trữ hợp đồng trên môi trường số, có giá trị pháp lý khi đáp ứng quy định về chữ ký số/xác thực.",
+    "Hoá đơn điện tử (VNPT Invoice): lập, gửi, lưu trữ hoá đơn dưới dạng dữ liệu điện tử, có mã của cơ quan thuế hoặc không có mã theo quy định.",
+    "Lợi ích: tiết kiệm giấy và chi phí in ấn/vận chuyển, nhanh, dễ tra cứu và lưu trữ, giảm sai sót.",
+    "Tích hợp chữ ký số (SmartCA/VNPT-CA) và có thể tích hợp eKYC để xác thực người ký.",
+    "Hoá đơn điện tử được xem xét theo quy định pháp luật về hoá đơn, chứng từ của Việt Nam.",
+    "Nhà cung cấp giải pháp hoá đơn điện tử phải đáp ứng điều kiện kết nối với cơ quan thuế."
+   ],
+   "traps": [
+    "Nhầm hợp đồng điện tử (ký kết) với hoá đơn điện tử (chứng từ bán hàng)."
+   ]
+  },
+  "M6|IOC & Smart City": {
+   "title": "IOC & Smart City",
+   "points": [
+    "IOC (Intelligent Operations Center): trung tâm điều hành thông minh, tập trung dữ liệu từ nhiều lĩnh vực để giám sát, phân tích và ra quyết định.",
+    "Dashboard hiển thị theo thời gian thực các chỉ số: giao thông, an ninh, môi trường, y tế, giáo dục, dịch vụ công.",
+    "Smart City (đô thị thông minh): ứng dụng CNTT, IoT, dữ liệu lớn, AI để nâng cao quản lý đô thị và chất lượng sống.",
+    "Thành phần: cảm biến/camera (IoT), mạng truyền dẫn, nền tảng dữ liệu dùng chung, ứng dụng/dịch vụ.",
+    "Lợi ích: ra quyết định dựa trên dữ liệu, phản ứng nhanh sự cố, phối hợp liên ngành.",
+    "VNPT là một trong các đơn vị triển khai IOC/đô thị thông minh cho địa phương."
+   ],
+   "traps": [
+    "IOC là trung tâm điều hành dựa trên dữ liệu, không chỉ là phòng chứa màn hình."
+   ]
+  },
+  "M6|VNPT Pay": {
+   "title": "VNPT Pay / VNPT Money",
+   "points": [
+    "VNPT Pay/VNPT Money: dịch vụ ví điện tử và thanh toán điện tử của VNPT.",
+    "Chức năng thường có: nạp/rút tiền, chuyển tiền, thanh toán hoá đơn (điện, nước, viễn thông), nạp tiền điện thoại, thanh toán dịch vụ.",
+    "Cơ chế bảo mật: mã PIN/OTP, xác thực sinh trắc, mã hoá giao dịch, định danh qua eKYC.",
+    "Mobile Money: dịch vụ ví gắn với số điện thoại, hướng tới tài chính toàn diện, cả vùng chưa có tài khoản ngân hàng.",
+    "Thanh toán QR: quét mã QR để chuyển tiền/thanh toán (VietQR theo chuẩn của NAPAS).",
+    "Ví điện tử là dịch vụ trung gian thanh toán, cần được cấp phép theo quy định của Ngân hàng Nhà nước."
+   ],
+   "traps": [
+    "Ví điện tử không phải tài khoản ngân hàng; tiền trong ví được quản lý theo quy định riêng."
+   ]
+  },
+  "M6|4G/5G": {
+   "title": "4G / 5G",
+   "points": [
+    "4G LTE: băng rộng di động toàn IP, tốc độ đủ cho video HD; công nghệ OFDMA (downlink).",
+    "5G (NR - New Radio) có 3 nhóm ứng dụng: eMBB (băng rộng tốc độ cao), URLLC (độ trễ cực thấp, tin cậy cao), mMTC (kết nối số lượng lớn thiết bị IoT).",
+    "Ưu điểm 5G so với 4G: tốc độ cao hơn nhiều, độ trễ thấp hơn, mật độ kết nối lớn hơn.",
+    "Network slicing: chia mạng ảo cho từng loại dịch vụ; Massive MIMO, beamforming, băng tần mmWave tăng dung lượng.",
+    "Ứng dụng 5G: xe tự lái, điều khiển từ xa, phẫu thuật từ xa, nhà máy thông minh, AR/VR.",
+    "Thế hệ di động: 1G analog thoại; 2G số, SMS; 3G data di động; 4G băng rộng toàn IP; 5G đa dịch vụ."
+   ],
+   "traps": [
+    "Nhầm tên 3 nhóm ứng dụng: eMBB, URLLC, mMTC.",
+    "5G chạy tốt nhất khi phủ sóng dày; mmWave phủ hẹp."
+   ]
+  },
+  "M6|IoT & SIM": {
+   "title": "IoT, SIM & eSIM",
+   "points": [
+    "IoT (Internet of Things): thiết bị vật lý có cảm biến/phần mềm kết nối mạng để thu thập và trao đổi dữ liệu.",
+    "Kiến trúc IoT: thiết bị/cảm biến -> kết nối (mạng) -> nền tảng (xử lý/lưu trữ) -> ứng dụng.",
+    "Kết nối IoT phổ biến: Wi-Fi, Bluetooth, Zigbee, LoRaWAN, NB-IoT (băng hẹp di động công suất thấp), LTE-M.",
+    "Giao thức hay gặp: MQTT (publish/subscribe, nhẹ), CoAP, HTTP.",
+    "SIM chứa thông tin định danh thuê bao (IMSI) và khoá xác thực; ICCID là số seri SIM.",
+    "eSIM: SIM nhúng, nạp/chuyển hồ sơ nhà mạng từ xa, không cần thay thẻ vật lý; M2M SIM dùng cho thiết bị IoT.",
+    "Ứng dụng: giám sát hành trình, điện nước thông minh, nông nghiệp thông minh, nhà thông minh."
+   ],
+   "traps": [
+    "Nhầm SIM (định danh thuê bao) với thiết bị (IMEI)."
+   ]
+  },
+  "M6|Chuyển đổi số": {
+   "title": "Chuyển đổi số",
+   "points": [
+    "Chuyển đổi số: ứng dụng công nghệ số thay đổi cách vận hành, mô hình kinh doanh và trải nghiệm khách hàng.",
+    "Chương trình Chuyển đổi số quốc gia xoay quanh 3 trụ cột: Chính phủ số, Kinh tế số, Xã hội số.",
+    "Công nghệ nền tảng: Cloud, Big Data, AI, IoT, Blockchain, an toàn thông tin.",
+    "Số hoá (digitization): chuyển thông tin sang dạng số; digitalization: dùng số hoá để cải tiến quy trình; chuyển đổi số: thay đổi toàn diện mô hình.",
+    "Ba yếu tố: con người, quy trình, công nghệ; lãnh đạo và văn hoá quan trọng không kém công nghệ.",
+    "Dữ liệu là tài nguyên quan trọng: cần quản trị dữ liệu, bảo mật và bảo vệ dữ liệu cá nhân.",
+    "VNPT định vị là nhà cung cấp hạ tầng và giải pháp số cho chuyển đổi số quốc gia."
+   ],
+   "traps": [
+    "Nhầm số hoá (digitization) với chuyển đổi số.",
+    "Chuyển đổi số không chỉ là mua phần mềm."
+   ]
+  },
+  "M7|Thuật ngữ": {
+   "title": "Thuật ngữ phần mềm (Glossary)",
+   "points": [
+    "latency — độ trễ: thời gian 1 yêu cầu chờ phản hồi (ms). throughput — thông lượng: số yêu cầu xử lý mỗi giây. bandwidth — băng thông: dung lượng tối đa.",
+    "idempotent — luỹ đẳng: gọi lặp N lần = gọi 1 lần (PUT, DELETE). deprecated — lỗi thời: còn chạy nhưng sẽ bị gỡ. refactor — tái cấu trúc, không đổi hành vi.",
+    "scalability — khả năng mở rộng khi tải tăng. redundancy — dự phòng, nhân bản để chịu lỗi. availability — độ sẵn sàng. failover — chuyển sang máy dự phòng.",
+    "authentication — xác thực: bạn là ai (401). authorization — phân quyền: bạn được làm gì (403). token — mã thông hành. session — phiên làm việc.",
+    "cache — bộ nhớ đệm: lưu kết quả dùng lại cho nhanh. race condition — tranh chấp dữ liệu giữa luồng. deadlock — các luồng chờ nhau mãi mãi.",
+    "backward compatible — tương thích ngược. breaking change — thay đổi phá vỡ tương thích. regression — lỗi hồi quy: cái từng chạy nay hỏng.",
+    "bottleneck — điểm nghẽn cổ chai. payload — dữ liệu chính trong request/response. endpoint — địa chỉ API. timeout — hết thời gian chờ. retry — thử lại.",
+    "hotfix — bản vá nóng khẩn cấp. rollback — quay lui bản cũ. patch — bản vá. release — phát hành. maintain — bảo trì. legacy — hệ thống cũ, kế thừa."
+   ],
+   "code": "term            nghĩa\nthroughput      thông lượng\nlatency         độ trễ\ncache           bộ nhớ đệm\nqueue           hàng đợi\nthread          luồng xử lý\nmemory leak     rò rỉ bộ nhớ\nstack trace     vết gọi hàm khi lỗi\nexception       ngoại lệ\nvalidation      kiểm tra dữ liệu hợp lệ\nsanitize        làm sạch đầu vào\nwebhook         gọi ngược khi có sự kiện\nmiddleware      lớp xử lý trung gian\nrate limit      giới hạn tần suất gọi\nsingle point of failure  điểm lỗi duy nhất",
+   "lang": "text",
+   "traps": [
+    "Nhầm latency (độ trễ) với throughput (thông lượng) và authentication với authorization là bẫy hay gặp.",
+    "\"Deprecated\" không có nghĩa là đã bị xoá; \"idempotent\" không có nghĩa là phản hồi luôn giống nhau."
+   ]
+  },
+  "M7|Đọc hiểu API": {
+   "title": "Đọc hiểu tài liệu API",
+   "points": [
+    "endpoint — địa chỉ tài nguyên: GET /api/v1/orders. Method cho biết hành động: GET đọc, POST tạo, PUT thay thế, PATCH sửa một phần, DELETE xoá.",
+    "Query parameter nằm sau dấu ?: status=paid&page=2&limit=20 — lọc, phân trang. Body JSON chứa dữ liệu gửi lên với POST/PUT/PATCH.",
+    "required — bắt buộc; optional — tuỳ chọn; unique — duy nhất; default — giá trị mặc định khi bỏ qua. Thiếu trường bắt buộc thường trả 400/422.",
+    "Rate limit: X-RateLimit-Remaining = lượt còn lại; 429 Too Many Requests + Retry-After: 30 = chờ 30 giây rồi gọi lại.",
+    "Pagination: offset/page (page=2) hoặc cursor (next_cursor + has_more). Với cursor, gửi lại đúng giá trị cursor nhận được.",
+    "Mã lỗi: 400 sai dữ liệu, 401 chưa xác thực/token hết hạn, 403 không có quyền, 404 không thấy, 409 xung đột, 422 validate lỗi, 5xx lỗi server.",
+    "Authorization: Bearer <access_token>; token hết hạn thì dùng refresh token xin token mới. Idempotency-Key giúp retry POST không bị trừ tiền hai lần."
+   ],
+   "code": "POST /api/v1/users\nAuthorization: Bearer eyJ...\nContent-Type: application/json\n\n{\"name\":\"Lan\",\"email\":\"lan@mail.vn\"}\n\n-> 201 Created   (thành công)\n-> 409 Conflict  (email đã tồn tại)\n-> 429 Too Many Requests, Retry-After: 30",
+   "lang": "text",
+   "traps": [
+    "Đọc kỹ đơn vị: Retry-After tính bằng giây, TTL tính bằng giây.",
+    "Đáp án phải bám đúng tài liệu đề cho (ví dụ 409 hay 422), không dựa vào thói quen riêng."
+   ]
+  },
+  "M7|Đọc hiểu lỗi/log": {
+   "title": "Đọc hiểu thông báo lỗi và log",
+   "points": [
+    "Stack trace — vết gọi hàm: đọc dòng lỗi đầu tiên (loại lỗi + thông điệp) rồi đến file:dòng:cột gần code của bạn nhất.",
+    "JS: \"Cannot read properties of undefined (reading x)\" — đang đọc thuộc tính của giá trị undefined. Python: KeyError — khoá dictionary không tồn tại.",
+    "MySQL 1062 Duplicate entry — vi phạm UNIQUE; SQL Server Msg 547 — vi phạm FOREIGN KEY; Lock wait timeout — transaction khác giữ khoá quá lâu.",
+    "Linux: \"Permission denied\" — thiếu quyền (chmod +x để chạy); \"No such file or directory\" — sai đường dẫn; \"Command not found\" — chưa cài/ngoài PATH.",
+    "Git: \"rejected (fetch first)\" — remote có commit mới, cần pull trước; \"CONFLICT\" — hai nhánh sửa cùng dòng; \"detached HEAD\" — không ở nhánh nào.",
+    "HTTP/Proxy: 502 Bad Gateway + \"Connection refused\" tới upstream — ứng dụng backend không chạy/sai cổng; 504 Gateway Timeout — backend trả lời quá chậm.",
+    "\"Connection refused\" — không có tiến trình lắng nghe cổng; \"Connection timed out\" — gói tin không tới (firewall/mạng); \"Access denied\" — sai tài khoản/quyền."
+   ],
+   "code": "ERROR 1062 (23000): Duplicate entry 'lan@mail.vn' for key 'users.email'\nbash: ./deploy.sh: Permission denied\nfatal: not a git repository (or any of the parent directories): .git\n[error] connect() failed (111: Connection refused) while connecting to upstream",
+   "lang": "text",
+   "traps": [
+    "Đoán nguyên nhân theo mã/chữ đặc trưng của lỗi, không theo cảm tính: 1062 = trùng, 547 = khoá ngoại, 111 = từ chối kết nối.",
+    "Connection refused (cổng không có dịch vụ) khác Connection timed out (không tới được máy)."
+   ]
+  },
+  "M7|Tài liệu & Release": {
+   "title": "README, changelog, commit, PR, issue, yêu cầu",
+   "points": [
+    "must / shall — bắt buộc; should — nên làm (khuyến nghị); may / can — tuỳ chọn. Đây là cách phân biệt mức độ trong đặc tả yêu cầu.",
+    "Commit message tốt: ngắn, rõ, tiền tố loại thay đổi — feat: thêm tính năng, fix: sửa lỗi, docs: tài liệu, refactor: tái cấu trúc.",
+    "Changelog / release notes: Added (thêm), Changed (đổi), Fixed (sửa lỗi), Deprecated (sắp bỏ), Removed (đã gỡ), Security. Chú ý mục Breaking changes.",
+    "Semantic versioning MAJOR.MINOR.PATCH: PATCH = sửa lỗi, MINOR = thêm tính năng tương thích, MAJOR = thay đổi phá vỡ tương thích (2.4.1 -> 3.0.0).",
+    "Issue report: Title, Steps to reproduce (các bước tái hiện), Expected (mong đợi), Actual (thực tế), Environment (môi trường).",
+    "Pull request: Summary (tóm tắt), Testing (đã kiểm thử gì), Notes/Depends on (phụ thuộc) — reviewer cần đọc kỹ trước khi duyệt.",
+    "Functional requirement — hệ thống làm gì; non-functional — chất lượng (hiệu năng, bảo mật). Hotfix — bản vá khẩn; regression — lỗi hồi quy."
+   ],
+   "code": "## 2.4.1 (hotfix)\n### Fixed\n- Fixed a regression introduced in 2.4.0.\n### Breaking changes\n- Removed the legacy /api/v1/export endpoint.\n\nfeat: add PDF export\nfix: prevent duplicate orders on double click",
+   "lang": "text",
+   "traps": [
+    "should không phải bắt buộc, may là tuỳ chọn; chỉ must/shall mới bắt buộc.",
+    "Tăng MAJOR (2.x -> 3.0.0) báo hiệu có breaking change, không chỉ là thêm tính năng."
+   ]
+  },
+  "M7|Git & CI/CD": {
+   "title": "Git và CI/CD bằng tiếng Anh",
+   "points": [
+    "branch — nhánh; merge — hợp nhất; rebase — áp lại commit, lịch sử thẳng; cherry-pick — lấy 1 commit; fork — nhân bản repo sang tài khoản mình.",
+    "pull request (PR) / merge request — đề nghị review và hợp nhất nhánh. Không nhầm với git pull (tải commit mới về).",
+    "Merge conflict — hai nhánh sửa cùng dòng: HEAD là nhánh hiện tại, sau ======= là nhánh được merge; sửa tay, xoá dấu rồi commit.",
+    "Pipeline — chuỗi tự động: build (biên dịch) -> test -> deploy (triển khai). Job/stage chạy theo điều kiện nhánh như only: main.",
+    "artifact — sản phẩm build (.zip, .jar, dist) lưu cho các stage sau. rollback — quay lại phiên bản ổn định trước đó.",
+    "staging — thử nghiệm giống production; production — môi trường người dùng thật. Continuous delivery cần duyệt tay; continuous deployment tự động lên production."
+   ],
+   "code": "stages: build, test, deploy\nbuild:  npm ci && npm run build\ntest:   npm test\ndeploy: ./deploy.sh\n        only: main",
+   "lang": "text",
+   "traps": [
+    "Pull request khác git pull; rebase không tạo merge commit; rollback không phải refactor.",
+    "Delivery = sẵn sàng phát hành (có bước duyệt tay); Deployment = tự động lên production."
+   ]
+  },
+  "M7|CSDL & Mạng": {
+   "title": "CSDL và Mạng bằng tiếng Anh",
+   "points": [
+    "index — chỉ mục tăng tốc WHERE/JOIN, đổi lại ghi chậm hơn. primary key — khoá chính; foreign key — khoá ngoại; constraint — ràng buộc.",
+    "transaction — giao dịch; commit — xác nhận; rollback — hoàn tác. ACID: Atomicity nguyên tử, Consistency nhất quán, Isolation cô lập, Durability bền vững.",
+    "bandwidth — băng thông (dung lượng tối đa); throughput — lượng dữ liệu thực tế; latency — độ trễ; packet — gói tin; bottleneck — điểm nghẽn.",
+    "firewall — tường lửa lọc theo luật allow/deny theo cổng và địa chỉ; load balancer — cân bằng tải chia yêu cầu cho nhiều server; proxy — trung gian.",
+    "DNS — phân giải tên miền thành IP; A record — tên -> IPv4; CNAME — bí danh; TTL — thời gian (giây) resolver lưu cache bản ghi.",
+    "Connection pool — nhóm kết nối DB dùng lại; full table scan — quét toàn bảng khi thiếu index; replication — sao chép dữ liệu sang máy khác."
+   ],
+   "code": "CREATE INDEX idx_orders_customer ON orders(customer_id);\nSELECT * FROM orders WHERE customer_id = 7;  -- dùng index",
+   "lang": "sql",
+   "traps": [
+    "Firewall chặn theo luật, load balancer chia tải, DNS phân giải tên: đừng đảo vai trò.",
+    "TTL tính bằng giây: TTL 300 nghĩa là cache tối đa 5 phút, không phải 300 phút."
+   ]
+  }
+ },
+ "tests": {
+  "Quiz 1A": {
+   "focus": "Chẩn đoán đầu vào: 20 câu rải đều 7 module để biết phần nào yếu và cần tập trung trong 3 ngày còn lại.",
+   "labs": [
+    "js-01",
+    "js-04",
+    "js-33",
+    "sql-01",
+    "sql-03",
+    "sql-06"
+   ],
+   "tools": []
+  },
+  "Quiz 1B": {
+   "focus": "Chuyên sâu CSDL & SQL (M1): JOIN, GROUP BY/HAVING, NULL, subquery, index, transaction và khác biệt cú pháp. Luyện viết truy vấn thật.",
+   "labs": [
+    "sql-01",
+    "sql-02",
+    "sql-03",
+    "sql-04",
+    "sql-06",
+    "sql-07",
+    "sql-08",
+    "sql-09",
+    "sql-11",
+    "sql-15"
+   ],
+   "tools": []
+  },
+  "Quiz 2A": {
+   "focus": "Gộp M2 (OOP, SOLID, pattern, Big-O, cấu trúc dữ liệu) và M3 (HTTP, REST, JWT, bảo mật, JS/C#/PHP/Java). Luyện code xử lý mảng và HTTP.",
+   "labs": [
+    "js-09",
+    "js-12",
+    "js-18",
+    "js-19",
+    "js-21",
+    "js-23",
+    "js-31",
+    "js-32",
+    "js-33",
+    "js-34"
+   ],
+   "tools": [
+    "jwt"
+   ]
+  },
+  "Quiz 2B": {
+   "focus": "Gộp M4 (mạng, Linux, Git, Scrum, testing), M5 (IQ), M6 (hệ sinh thái VNPT) và M7 (tiếng Anh IT). Học nhanh thuật ngữ, quyền chmod, subnet.",
+   "labs": [
+    "js-03",
+    "js-35",
+    "js-36",
+    "js-37",
+    "js-38",
+    "js-39",
+    "js-40"
+   ],
+   "tools": [
+    "chmod",
+    "subnet"
+   ]
+  },
+  "Mock": {
+   "focus": "Thi thử đúng ma trận tỷ trọng, 60 câu chia 3 lượt mỗi lượt 20 câu trong 50 phút. Làm liền một mạch như thi thật rồi ghi lại chủ đề yếu.",
+   "labs": [
+    "js-04",
+    "js-13",
+    "js-22",
+    "js-33",
+    "js-35",
+    "sql-09",
+    "sql-15",
+    "sql-16"
+   ],
+   "tools": []
+  },
+  "Patch": {
+   "focus": "Vá các chủ đề dưới 70% từ các bài trước bằng câu biến thể mới; ưu tiên chủ đề điểm thấp nhất rồi làm lại bài thực hành liên quan.",
+   "labs": [
+    "js-06",
+    "js-07",
+    "js-11",
+    "js-26",
+    "js-31",
+    "sql-10",
+    "sql-17"
+   ],
+   "tools": []
+  }
+ }
+}

@@ -1,0 +1,2352 @@
+{
+  "rounds": [
+    {
+      "id": "hr",
+      "title": "Giới thiệu & hành vi",
+      "desc": "Vòng mở đầu: tự giới thiệu, động lực, điểm mạnh/yếu và các câu hỏi tình huống hành vi. Dùng khung STAR để trả lời có cấu trúc.",
+      "minutes": 2,
+      "questions": [
+        {
+          "id": "hr-01",
+          "q": "Bạn hãy tự giới thiệu về bản thân.",
+          "tips": [
+            "Dùng khung 3 phần Hiện tại – Quá khứ – Tương lai, tổng cộng khoảng 1–2 phút.",
+            "Hiện tại: bạn là ai, đang làm/học gì, mạnh về công nghệ nào. Quá khứ: 1–2 dự án hoặc trải nghiệm nổi bật dẫn đến hiện tại. Tương lai: vì sao muốn vào vị trí này.",
+            "Không đọc lại nguyên CV, không kể chuyện gia đình hay sở thích dông dài."
+          ],
+          "sample": "Chào anh/chị, em là [họ tên]. Hiện tại em là [sinh viên năm cuối / lập trình viên đang làm ở đâu], tập trung chủ yếu vào [công nghệ chính, ví dụ JavaScript/Node.js và SQL]. Trước đó, em đã làm [tên dự án] với vai trò [vai trò], trong đó em phụ trách [phần việc cụ thể] và học được cách [bài học]. Em cũng đã tự ôn luyện thêm về [lĩnh vực, ví dụ cấu trúc dữ liệu, SQL, REST API] để chuẩn bị cho công việc thực tế. Sắp tới, em muốn phát triển thành một lập trình viên vững nền tảng, làm việc trong môi trường có quy trình rõ ràng và sản phẩm có nhiều người dùng, nên em rất mong được vào vị trí Developer ở đây. Em xin cảm ơn.",
+          "keywords": [
+            "Hiện tại (bạn là ai, stack chính)",
+            "Quá khứ (dự án/kinh nghiệm nổi bật)",
+            "Tương lai (vì sao vị trí này)",
+            "Ngắn gọn 1–2 phút"
+          ],
+          "followups": [
+            "Trong những điều bạn vừa nói, điều nào bạn tự hào nhất?",
+            "Bạn có thể kể kỹ hơn về dự án vừa nhắc không?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "hr-02",
+          "q": "Vì sao bạn chọn ứng tuyển vào công ty chúng tôi và vị trí Developer này?",
+          "tips": [
+            "Có 3 ý: (1) công ty/lĩnh vực – quy mô, hệ thống người dùng lớn, môi trường chuyên nghiệp; (2) vị trí khớp kỹ năng của bạn; (3) bạn học được gì và đóng góp được gì.",
+            "Chỉ nói những điều đã tìm hiểu được từ website, tin tức chính thức, mô tả công việc (JD). Không nói chung chung \"công ty lớn, lương cao\".",
+            "Tránh chê công ty cũ hoặc nhấn mạnh lương."
+          ],
+          "sample": "Em chọn công ty vì đây là đơn vị công nghệ có quy mô lớn, hệ thống phục vụ nhiều người dùng, nên em tin sẽ được học cách xây dựng phần mềm có yêu cầu cao về ổn định và bảo mật. Em đã đọc mô tả công việc và thấy yêu cầu về [công nghệ trong JD] khá khớp với những gì em đã làm ở [tên dự án]. Với vị trí Developer, em muốn được làm việc trong quy trình bài bản, có code review, kiểm thử và hướng dẫn từ các anh chị đi trước. Về phía em, em có nền tảng [kỹ năng] và tinh thần chịu khó học, em mong sớm đóng góp được vào các nhiệm vụ của nhóm và phát triển lâu dài ở đây.",
+          "keywords": [
+            "Tìm hiểu công ty/JD",
+            "Kỹ năng khớp vị trí",
+            "Mong muốn học hỏi",
+            "Đóng góp cụ thể"
+          ],
+          "followups": [
+            "Bạn biết gì về sản phẩm/dịch vụ của chúng tôi?",
+            "Ngoài chúng tôi bạn còn ứng tuyển ở đâu?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "hr-03",
+          "q": "Điểm mạnh lớn nhất của bạn là gì? Hãy cho một ví dụ.",
+          "tips": [
+            "Chọn 1–2 điểm mạnh liên quan trực tiếp đến nghề dev (tư duy giải quyết vấn đề, chịu khó đọc tài liệu, cẩn thận khi test...).",
+            "Mỗi điểm mạnh phải có một ví dụ ngắn theo STAR.",
+            "Tránh điểm mạnh chung chung kiểu \"chăm chỉ, nhiệt tình\" mà không có minh chứng."
+          ],
+          "sample": "Điểm mạnh của em là khả năng tự tìm hiểu và đào sâu khi gặp vấn đề lạ. Ví dụ, ở [tên dự án] có lần [mô tả lỗi/yêu cầu khó], em không chỉ sửa tạm mà đọc log, tái hiện lỗi trên môi trường local, rồi tìm ra nguyên nhân gốc là [nguyên nhân]. Sau đó em viết thêm test để lỗi đó không quay lại và ghi chú lại cho cả nhóm. Kết quả là [kết quả đo được nếu có]. Em nghĩ cách làm việc này giúp em xử lý lỗi nhanh hơn và ít làm phiền đồng nghiệp hơn, và em muốn tiếp tục phát huy nó ở môi trường mới.",
+          "keywords": [
+            "Điểm mạnh liên quan nghề dev",
+            "Ví dụ cụ thể theo STAR",
+            "Kết quả/bài học"
+          ],
+          "followups": [
+            "Điểm mạnh đó có lúc nào gây bất lợi cho bạn không?",
+            "Đồng nghiệp cũ sẽ nhận xét gì về bạn?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "hr-04",
+          "q": "Điểm yếu của bạn là gì?",
+          "tips": [
+            "Chọn một điểm yếu thật nhưng không phải cốt lõi của nghề (ví dụ: ngại hỏi, hay ôm việc, chưa quen công nghệ X).",
+            "Luôn kèm hành động đang cải thiện và tiến bộ đã đạt được.",
+            "Không nói \"điểm yếu của em là quá cầu toàn\" kiểu sáo rỗng; không nói điểm yếu chí mạng như \"hay trễ deadline\"."
+          ],
+          "sample": "Điểm yếu của em là trước đây em hay ngại hỏi khi bị kẹt, cố tự giải quyết quá lâu nên mất thời gian. Em nhận ra điều đó sau một task bị chậm ở [tên dự án]. Từ đó em tự đặt quy tắc: nếu sau khoảng 30–45 phút vẫn chưa có hướng, em sẽ tổng hợp những gì đã thử rồi hỏi người có kinh nghiệm hơn. Cách này giúp em vừa tôn trọng thời gian của người khác vì đã chuẩn bị câu hỏi rõ ràng, vừa giữ được tiến độ. Em vẫn đang rèn luyện thói quen này mỗi ngày.",
+          "keywords": [
+            "Điểm yếu thật, không chí mạng",
+            "Nhận thức được nguyên nhân",
+            "Cách khắc phục đang làm",
+            "Có tiến bộ"
+          ],
+          "followups": [
+            "Cho ví dụ gần nhất về điểm yếu này.",
+            "Làm sao để chúng tôi biết bạn thật sự thay đổi?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "hr-05",
+          "q": "Hãy kể về dự án bạn tự hào nhất.",
+          "tips": [
+            "Chọn dự án mà bạn thật sự hiểu sâu, có thể trả lời được các câu đào sâu về kỹ thuật.",
+            "Cấu trúc: bài toán/mục tiêu → kiến trúc & công nghệ → phần bạn làm → khó khăn lớn nhất & cách giải quyết → kết quả/bài học.",
+            "Phân biệt rõ việc của cả nhóm và việc của riêng bạn."
+          ],
+          "sample": "Dự án em tự hào nhất là [tên dự án], mục tiêu là [mô tả bài toán]. Hệ thống dùng [công nghệ: ví dụ Node.js, SQL Server, front-end...]. Em phụ trách [module/chức năng], bao gồm [việc cụ thể]. Khó khăn lớn nhất là [vấn đề, ví dụ truy vấn chậm hoặc xử lý đồng thời], em đã giải quyết bằng cách [giải pháp, ví dụ thêm index, tách nhỏ query, dùng transaction]. Kết quả là [kết quả/số liệu thực tế của bạn]. Qua dự án này em học được cách chia nhỏ vấn đề, phối hợp với đồng đội và đọc kỹ yêu cầu trước khi viết code.",
+          "keywords": [
+            "Bài toán và mục tiêu",
+            "Công nghệ/kiến trúc",
+            "Vai trò riêng của bạn",
+            "Khó khăn và cách xử lý",
+            "Kết quả/bài học"
+          ],
+          "followups": [
+            "Nếu làm lại, bạn sẽ thay đổi điều gì?",
+            "Tại sao chọn công nghệ đó mà không chọn phương án khác?",
+            "Dự án có bao nhiêu người, bạn làm việc với họ thế nào?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "hr-06",
+          "q": "Bạn đã bao giờ bất đồng ý kiến với đồng nghiệp chưa? Bạn xử lý thế nào?",
+          "tips": [
+            "Dùng khung STAR: Situation (bối cảnh) – Task (nhiệm vụ của bạn) – Action (bạn đã làm gì, nói \"tôi\" thay vì \"chúng tôi\") – Result (kết quả, nếu được thì có con số).",
+            "Thể hiện tinh thần tôn trọng, dựa trên dữ liệu/thử nghiệm thay vì cảm tính.",
+            "Kết thúc bằng việc quan hệ vẫn tốt và nhóm đạt kết quả."
+          ],
+          "sample": "Ở [tên dự án], em và một bạn trong nhóm từng bất đồng về việc nên dùng [phương án A] hay [phương án B] cho [chức năng]. Em thấy cả hai đều có ưu nhược điểm, nên đề nghị cả hai cùng liệt kê tiêu chí như độ phức tạp, hiệu năng, thời gian làm. Sau đó em làm một bản thử nhanh để so sánh và mời trưởng nhóm cho ý kiến. Cuối cùng nhóm chọn [phương án đã chọn]; dù đó không hoàn toàn là ý em, em vẫn ủng hộ vì quyết định dựa trên tiêu chí chung. Em học được rằng tranh luận bằng dữ liệu và giữ thái độ tôn trọng giúp nhóm đi nhanh hơn.",
+          "keywords": [
+            "Lắng nghe & tôn trọng",
+            "Dựa trên dữ liệu/thử nghiệm",
+            "Nhờ người có thẩm quyền khi cần",
+            "Quan hệ vẫn tốt"
+          ],
+          "followups": [
+            "Nếu trưởng nhóm chọn phương án bạn cho là sai thì sao?",
+            "Nếu đồng nghiệp không chịu nghe thì bạn làm gì?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "hr-07",
+          "q": "Khi deadline gấp mà khối lượng việc vẫn còn nhiều, bạn làm thế nào?",
+          "tips": [
+            "Dùng khung STAR: Situation (bối cảnh) – Task (nhiệm vụ của bạn) – Action (bạn đã làm gì, nói \"tôi\" thay vì \"chúng tôi\") – Result (kết quả, nếu được thì có con số).",
+            "Nhấn mạnh: ưu tiên (must-have trước), trao đổi sớm với PM/leader, không im lặng rồi trễ.",
+            "Có thể nhắc cắt giảm phạm vi (scope) hoặc xin thêm hỗ trợ."
+          ],
+          "sample": "Khi gặp tình huống đó, việc đầu tiên em làm là liệt kê toàn bộ đầu việc và phân loại theo mức độ quan trọng cũng như phụ thuộc. Em ưu tiên phần bắt buộc để hệ thống chạy được trước, phần \"nice to have\" tính sau. Sau đó em báo ngay cho [trưởng nhóm/PM] về rủi ro, đề xuất phương án như giảm phạm vi hoặc chia việc cho người khác. Ở [tên dự án], em từng làm theo cách này và bàn giao được bản chạy ổn định đúng hạn, phần còn lại hoàn thiện ở đợt sau. Em thấy báo sớm luôn tốt hơn báo muộn, và không nên hy sinh kiểm thử chỉ để kịp tiến độ.",
+          "keywords": [
+            "Liệt kê và ưu tiên",
+            "Báo sớm rủi ro",
+            "Cắt scope/xin hỗ trợ",
+            "Không bỏ qua chất lượng"
+          ],
+          "followups": [
+            "Nếu leader vẫn yêu cầu làm hết trong thời gian đó?",
+            "Bạn có từng phải làm thêm giờ không và nghĩ gì về điều đó?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "hr-08",
+          "q": "Hãy kể về một lỗi nghiêm trọng bạn từng gây ra và bạn đã xử lý thế nào.",
+          "tips": [
+            "Dùng khung STAR: Situation (bối cảnh) – Task (nhiệm vụ của bạn) – Action (bạn đã làm gì, nói \"tôi\" thay vì \"chúng tôi\") – Result (kết quả, nếu được thì có con số).",
+            "Chọn lỗi thật, nhận trách nhiệm rõ ràng, không đổ lỗi.",
+            "Phần quan trọng nhất là bài học và biện pháp phòng ngừa (test, review, checklist, backup)."
+          ],
+          "sample": "Có một lần em [mô tả lỗi, ví dụ chạy câu lệnh cập nhật dữ liệu nhưng thiếu điều kiện WHERE trên môi trường thử nghiệm]. Em phát hiện ngay sau khi chạy, báo cho [trưởng nhóm] và dừng các thao tác liên quan. Nhờ có bản backup, nhóm khôi phục được dữ liệu trong [thời gian]. Em nhận trách nhiệm, viết lại ghi chú nguyên nhân và đề xuất quy tắc: luôn chạy SELECT kiểm tra trước, bọc trong transaction và có người review trước khi chạy lệnh sửa dữ liệu. Từ đó em hình thành thói quen cẩn thận hơn, và thấy rằng nhận lỗi sớm giúp giảm thiệt hại.",
+          "keywords": [
+            "Nhận trách nhiệm",
+            "Xử lý/khắc phục",
+            "Phân tích nguyên nhân gốc",
+            "Biện pháp phòng ngừa"
+          ],
+          "followups": [
+            "Làm sao bạn đảm bảo lỗi đó không lặp lại?",
+            "Có ai bị ảnh hưởng không và bạn thông báo thế nào?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "hr-09",
+          "q": "Bạn cập nhật và học công nghệ mới bằng cách nào? Cho ví dụ gần nhất.",
+          "tips": [
+            "Nêu kênh học cụ thể: tài liệu chính thức, khoá học, làm project nhỏ, đọc source, bài viết kỹ thuật.",
+            "Cho ví dụ gần nhất có kết quả (đã làm demo/áp dụng được gì).",
+            "Cho thấy bạn học có chọn lọc, không chạy theo mọi công nghệ."
+          ],
+          "sample": "Em thường học theo hướng có mục tiêu: chọn một công nghệ liên quan đến công việc, đọc tài liệu chính thức để nắm khái niệm, rồi làm một project nhỏ để áp dụng ngay. Gần đây em học [công nghệ], em dựng một demo [mô tả demo] và ghi lại những lỗi gặp phải. Ngoài ra em xem các bài chia sẻ kỹ thuật và thử viết lại lời giải cho các bài tập thuật toán/SQL để giữ nền tảng. Em tin nền tảng như cấu trúc dữ liệu, HTTP, cơ sở dữ liệu quan trọng hơn việc chạy theo framework mới, nên em cân bằng cả hai.",
+          "keywords": [
+            "Cách học cụ thể",
+            "Làm project áp dụng",
+            "Ví dụ gần nhất",
+            "Chọn lọc, nền tảng vững"
+          ],
+          "followups": [
+            "Bạn mất bao lâu để tự học một framework mới?",
+            "Công nghệ nào bạn đang muốn học tiếp?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "hr-10",
+          "q": "Mức lương mong muốn của bạn là bao nhiêu?",
+          "tips": [
+            "Tìm hiểu mặt bằng lương thị trường cho vị trí/level tương tự trước buổi phỏng vấn.",
+            "Đưa ra một khoảng thay vì một con số cứng, và nói rõ bạn quan tâm cả lộ trình phát triển, phúc lợi.",
+            "Không nói quá thấp hoặc ép giá; có thể hỏi lại khung lương của vị trí."
+          ],
+          "sample": "Em đã tham khảo mặt bằng chung cho vị trí Developer ở mức kinh nghiệm của em và mong muốn ở khoảng [khoảng lương dựa trên khảo sát của bạn]. Tuy nhiên, em quan tâm nhiều đến cơ hội học hỏi, lộ trình phát triển và môi trường làm việc, nên em sẵn sàng trao đổi thêm theo khung lương và chính sách của công ty. Anh/chị có thể cho em biết khung lương dự kiến của vị trí này không ạ?",
+          "keywords": [
+            "Có khảo sát mặt bằng",
+            "Khoảng lương, không cứng nhắc",
+            "Quan tâm lộ trình và phúc lợi",
+            "Hỏi lại khung của công ty"
+          ],
+          "followups": [
+            "Nếu mức lương thấp hơn mong muốn thì sao?",
+            "Điều gì khiến bạn xứng đáng với mức đó?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "hr-11",
+          "q": "Kế hoạch nghề nghiệp 3–5 năm tới của bạn là gì?",
+          "tips": [
+            "Có lộ trình thực tế: 1 năm đầu vững nghề, 2–3 năm làm chủ module/hệ thống, 3–5 năm có thể là senior hoặc hướng kỹ thuật/quản lý.",
+            "Gắn với việc đóng góp cho công ty, không phải chỉ lấy kinh nghiệm rồi đi.",
+            "Không nói \"em muốn làm giám đốc\" hay \"chưa nghĩ tới\"."
+          ],
+          "sample": "Năm đầu tiên em muốn làm quen với hệ thống, quy trình và hoàn thành tốt các task được giao, đồng thời củng cố nền tảng. Trong 2–3 năm tiếp theo, em muốn có thể làm chủ một module, tham gia thiết kế giải pháp và hỗ trợ bạn mới. Sau khoảng 5 năm, em hướng đến vai trò developer có chuyên môn sâu và có thể dẫn dắt kỹ thuật cho một nhóm nhỏ. Em cũng sẵn sàng điều chỉnh theo nhu cầu của công ty, miễn là em tiếp tục được học và đóng góp.",
+          "keywords": [
+            "Lộ trình rõ ràng theo giai đoạn",
+            "Gắn với đóng góp cho công ty",
+            "Tinh thần học hỏi"
+          ],
+          "followups": [
+            "Bạn thích hướng chuyên gia kỹ thuật hay quản lý?",
+            "Nếu công ty giao bạn làm công nghệ khác với dự định thì sao?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "hr-12",
+          "q": "Bạn làm thế nào khi yêu cầu của khách hàng/PM thay đổi liên tục giữa chừng?",
+          "tips": [
+            "Dùng khung STAR: Situation (bối cảnh) – Task (nhiệm vụ của bạn) – Action (bạn đã làm gì, nói \"tôi\" thay vì \"chúng tôi\") – Result (kết quả, nếu được thì có con số).",
+            "Thể hiện: ghi nhận thay đổi, đánh giá tác động (thời gian, chi phí), trao đổi minh bạch, quản lý phạm vi.",
+            "Nhắc đến thiết kế linh hoạt, viết code dễ thay đổi, chia nhỏ task (Agile)."
+          ],
+          "sample": "Em coi thay đổi yêu cầu là chuyện bình thường, nhưng cần được quản lý. Khi có thay đổi, em ghi rõ nội dung, ước lượng tác động đến thời gian và các phần đã làm, rồi trao đổi với [PM/trưởng nhóm] để thống nhất ưu tiên: nhận thay đổi thì có thể phải lùi hạng mục khác. Về kỹ thuật, em cố gắng viết code tách lớp rõ ràng và có test để sửa đổi ít gây lỗi. Ở [tên dự án], cách này giúp nhóm đáp ứng được yêu cầu đổi mà không phá vỡ tiến độ quá nhiều. Em nghĩ quan trọng nhất là giao tiếp sớm và có văn bản.",
+          "keywords": [
+            "Ghi nhận và đánh giá tác động",
+            "Giao tiếp minh bạch",
+            "Quản lý scope",
+            "Code linh hoạt, có test"
+          ],
+          "followups": [
+            "Nếu thay đổi quá lớn sát ngày bàn giao thì sao?",
+            "Làm sao để giảm số lần đổi yêu cầu từ đầu?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "hr-13",
+          "q": "Bạn làm việc nhóm thế nào? Bạn thường đóng vai trò gì trong nhóm?",
+          "tips": [
+            "Dùng khung STAR: Situation (bối cảnh) – Task (nhiệm vụ của bạn) – Action (bạn đã làm gì, nói \"tôi\" thay vì \"chúng tôi\") – Result (kết quả, nếu được thì có con số).",
+            "Nhắc đến giao tiếp, chia sẻ kiến thức, code review, dùng Git/pull request.",
+            "Đưa ví dụ bạn hỗ trợ đồng đội, không chỉ làm phần của mình."
+          ],
+          "sample": "Trong nhóm em thường là người nhận việc rõ ràng, báo cáo tiến độ đều và sẵn sàng hỗ trợ khi đồng đội kẹt. Ở [tên dự án], nhóm [số người] chia việc theo module, em phụ trách [phần việc], dùng Git với nhánh riêng và pull request để mọi người review chéo. Khi một bạn gặp lỗi về [vấn đề], em ngồi cùng bạn đọc log và chia sẻ cách debug. Em tin làm việc nhóm tốt là minh bạch, tôn trọng quy ước chung và cùng chịu trách nhiệm với kết quả.",
+          "keywords": [
+            "Giao tiếp, báo cáo tiến độ",
+            "Code review, Git workflow",
+            "Hỗ trợ đồng đội",
+            "Cùng chịu trách nhiệm"
+          ],
+          "followups": [
+            "Bạn thích làm một mình hay làm nhóm hơn?",
+            "Nếu một thành viên không hoàn thành phần việc thì bạn làm gì?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "hr-14",
+          "q": "Bạn xử lý thế nào khi chịu áp lực công việc lớn?",
+          "tips": [
+            "Dùng khung STAR: Situation (bối cảnh) – Task (nhiệm vụ của bạn) – Action (bạn đã làm gì, nói \"tôi\" thay vì \"chúng tôi\") – Result (kết quả, nếu được thì có con số).",
+            "Nêu cách cụ thể: chia nhỏ việc, ưu tiên, nghỉ ngơi hợp lý, nhờ hỗ trợ; tránh nói \"em không bao giờ bị áp lực\"."
+          ],
+          "sample": "Khi áp lực lớn, em cố gắng bình tĩnh nhìn lại toàn bộ công việc và chia thành các bước nhỏ có thể hoàn thành từng cái một. Em xác định điều gì thật sự cấp bách, báo cho người liên quan nếu cần điều chỉnh kỳ vọng, và tránh làm nhiều thứ cùng lúc. Ví dụ, ở [tình huống], em lập danh sách ưu tiên theo ngày và hoàn thành lần lượt, nhờ vậy đã bàn giao đúng hạn. Em cũng chú ý giữ giấc ngủ và nghỉ ngắn giữa các đợt làm việc, vì làm khi quá mệt dễ sinh lỗi hơn.",
+          "keywords": [
+            "Chia nhỏ và ưu tiên",
+            "Giao tiếp sớm",
+            "Giữ sức khoẻ",
+            "Ví dụ thực tế"
+          ],
+          "followups": [
+            "Lần áp lực nhất bạn từng trải qua là gì?",
+            "Bạn có thể làm việc ngoài giờ khi cần không?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "hr-15",
+          "q": "Tại sao chúng tôi nên chọn bạn thay vì các ứng viên khác?",
+          "tips": [
+            "Không so sánh hay chê ứng viên khác; nói về giá trị riêng của bạn.",
+            "Ghép 2–3 điểm: kỹ năng khớp JD + tinh thần học hỏi + ví dụ minh chứng.",
+            "Kết thúc bằng cam kết đóng góp."
+          ],
+          "sample": "Em không biết các ứng viên khác ra sao, nhưng em có thể nói về những gì em mang lại. Thứ nhất, nền tảng của em về [công nghệ khớp JD] khá chắc, em đã áp dụng ở [tên dự án]. Thứ hai, em học nhanh và có thói quen đọc tài liệu, thử nghiệm, ghi chú lại những gì đã học. Thứ ba, em làm việc nhóm tốt và nhận trách nhiệm rõ ràng với phần việc của mình. Em hiểu mình còn cần học thêm, nhưng em sẵn sàng đầu tư thời gian để nhanh chóng đóng góp cho nhóm.",
+          "keywords": [
+            "Giá trị riêng, khớp JD",
+            "Có minh chứng",
+            "Học nhanh",
+            "Không chê người khác"
+          ],
+          "followups": [
+            "Bạn còn thiếu kỹ năng nào so với vị trí này?",
+            "Bạn cần bao lâu để làm việc độc lập?"
+          ],
+          "level": "H"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "title": "Kiến thức chuyên môn (hỏi miệng)",
+      "desc": "Hỏi đáp kỹ thuật từ dễ đến khó: SQL, OOP, cấu trúc dữ liệu, web/bảo mật, JavaScript, C#/.NET, PHP, Git, mạng, Agile và kiến trúc hệ thống.",
+      "minutes": 2,
+      "questions": [
+        {
+          "id": "tech-01",
+          "q": "INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN khác nhau thế nào?",
+          "tips": [
+            "Vẽ/nhắc hai bảng A và B, nói phần nào được giữ lại.",
+            "Nêu một ví dụ thực tế: khách hàng và đơn hàng.",
+            "Nhắc LEFT JOIN trả NULL cho phía phải khi không khớp."
+          ],
+          "sample": "INNER JOIN chỉ trả các dòng khớp điều kiện ở cả hai bảng. LEFT JOIN giữ toàn bộ dòng của bảng bên trái, dòng nào không khớp thì cột bên phải là NULL. RIGHT JOIN ngược lại. FULL JOIN giữ tất cả dòng của cả hai bảng. Ví dụ bảng customers và orders: INNER JOIN chỉ ra khách có đơn; LEFT JOIN từ customers ra tất cả khách kể cả khách chưa mua, và lọc WHERE orders.id IS NULL sẽ cho ra đúng nhóm khách chưa có đơn.",
+          "keywords": [
+            "INNER chỉ phần giao",
+            "LEFT giữ bảng trái, NULL bên phải",
+            "FULL giữ tất cả",
+            "Ví dụ khách chưa có đơn"
+          ],
+          "followups": [
+            "Đặt điều kiện lọc ở ON và ở WHERE của LEFT JOIN khác nhau thế nào?",
+            "MySQL có FULL JOIN không?"
+          ],
+          "lab": "sql-04",
+          "level": "E"
+        },
+        {
+          "id": "tech-02",
+          "q": "WHERE và HAVING khác nhau thế nào? Thứ tự thực thi logic của một câu SELECT ra sao?",
+          "tips": [
+            "WHERE lọc dòng trước khi nhóm; HAVING lọc nhóm sau khi gom.",
+            "Thứ tự logic: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.",
+            "Ví dụ với COUNT hoặc AVG."
+          ],
+          "sample": "WHERE lọc từng dòng trước khi GROUP BY, nên không dùng được hàm tổng hợp. HAVING lọc kết quả sau khi đã nhóm, nên dùng được COUNT, SUM, AVG. Thứ tự logic là FROM và JOIN, rồi WHERE, GROUP BY, HAVING, SELECT, ORDER BY và cuối cùng LIMIT. Ví dụ: tìm phòng ban có lương trung bình trên 20 triệu thì viết GROUP BY department rồi HAVING AVG(salary) > 20000000. Vì SELECT chạy sau WHERE nên alias đặt trong SELECT thường không dùng được trong WHERE.",
+          "keywords": [
+            "WHERE lọc dòng",
+            "HAVING lọc nhóm",
+            "Thứ tự thực thi",
+            "Ví dụ AVG/COUNT"
+          ],
+          "followups": [
+            "Có thể dùng HAVING không có GROUP BY không?",
+            "Lọc điều kiện ở WHERE hay HAVING thì nhanh hơn?"
+          ],
+          "lab": "sql-07",
+          "level": "E"
+        },
+        {
+          "id": "tech-03",
+          "q": "Primary key, foreign key, unique key khác nhau thế nào?",
+          "tips": [
+            "Nêu mục đích: định danh duy nhất, ràng buộc tham chiếu, ràng buộc không trùng.",
+            "Số lượng và khả năng NULL."
+          ],
+          "sample": "Primary key định danh duy nhất mỗi dòng, không được NULL và mỗi bảng chỉ có một (có thể gồm nhiều cột). Unique key bảo đảm giá trị không trùng nhưng một bảng có thể có nhiều, và thường cho phép NULL (tuỳ hệ quản trị, SQL Server chỉ cho một NULL trong unique constraint). Foreign key là cột tham chiếu tới khoá chính hoặc unique của bảng khác để đảm bảo toàn vẹn tham chiếu, ví dụ orders.customer_id trỏ tới customers.id; có thể cấu hình ON DELETE CASCADE hoặc chặn xoá.",
+          "keywords": [
+            "PK duy nhất, không NULL",
+            "Unique nhiều cái",
+            "FK toàn vẹn tham chiếu",
+            "ON DELETE"
+          ],
+          "followups": [
+            "Nên dùng khoá tự tăng hay GUID?",
+            "Khoá chính có nên là dữ liệu nghiệp vụ như email không?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "tech-04",
+          "q": "Index là gì? Khi nào nên và không nên đánh index?",
+          "tips": [
+            "Index giống mục lục: tăng tốc đọc, đổi lại chậm ghi và tốn dung lượng.",
+            "Nêu clustered vs non-clustered, B-tree, composite index và quy tắc leftmost.",
+            "Nêu khi không nên: bảng nhỏ, cột ít giá trị phân biệt, ghi nhiều."
+          ],
+          "sample": "Index là cấu trúc dữ liệu phụ, thường là B-tree, giúp tìm dòng nhanh thay vì quét toàn bảng. Nên đánh index cho cột thường xuất hiện trong WHERE, JOIN, ORDER BY và có độ chọn lọc cao. Đổi lại, mỗi lần INSERT/UPDATE/DELETE phải cập nhật index nên ghi chậm hơn và tốn bộ nhớ. Không nên đánh cho bảng rất nhỏ hoặc cột chỉ có vài giá trị như giới tính. Với composite index (a, b) thì tìm theo a hoặc a và b dùng được, còn chỉ theo b thì thường không dùng được. Clustered index quyết định thứ tự lưu vật lý, mỗi bảng chỉ có một.",
+          "keywords": [
+            "Tăng đọc, chậm ghi",
+            "B-tree",
+            "Clustered vs non-clustered",
+            "Composite/leftmost",
+            "Khi không nên đánh"
+          ],
+          "followups": [
+            "Vì sao WHERE col LIKE '%abc' không dùng được index?",
+            "Hàm trên cột như WHERE YEAR(date)=2025 ảnh hưởng thế nào?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-05",
+          "q": "Index seek và index scan khác nhau thế nào?",
+          "tips": [
+            "Seek: nhảy thẳng tới vị trí cần bằng cây B-tree; scan: đọc tuần tự toàn bộ hoặc phần lớn index/bảng.",
+            "Nói khi nào optimizer chọn scan là hợp lý."
+          ],
+          "sample": "Index seek là đi theo cây B-tree để nhảy thẳng tới các dòng thoả điều kiện, chi phí gần O(log n) nên rất nhanh với truy vấn chọn lọc. Index scan phải đọc tuần tự toàn bộ index hoặc một dải lớn, chi phí O(n). Scan không phải lúc nào cũng xấu: nếu bảng nhỏ hoặc truy vấn cần lấy phần lớn dòng thì scan còn nhanh hơn. Khi thấy scan trong execution plan trên bảng lớn với điều kiện lẽ ra rất chọn lọc, mình kiểm tra xem có bị dùng hàm trên cột, sai kiểu dữ liệu ngầm, hoặc thiếu index phù hợp không.",
+          "keywords": [
+            "Seek = nhảy theo B-tree",
+            "Scan = đọc tuần tự",
+            "Scan đôi khi hợp lý",
+            "Đọc execution plan"
+          ],
+          "followups": [
+            "Làm sao xem execution plan?",
+            "Điều gì khiến seek biến thành scan?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-06",
+          "q": "ACID là gì? Transaction dùng để làm gì?",
+          "tips": [
+            "Giải thích từng chữ cái bằng ví dụ chuyển tiền.",
+            "Nêu COMMIT/ROLLBACK."
+          ],
+          "sample": "Transaction là một nhóm thao tác được coi là một đơn vị: hoặc thành công hết hoặc không thay đổi gì. ACID gồm Atomicity là tất cả hoặc không gì; Consistency là dữ liệu luôn chuyển từ trạng thái hợp lệ sang trạng thái hợp lệ, không vi phạm ràng buộc; Isolation là các transaction chạy đồng thời không làm hỏng lẫn nhau; Durability là đã commit thì không mất dù hệ thống sập. Ví dụ chuyển tiền: trừ tài khoản A và cộng tài khoản B phải nằm trong cùng transaction, nếu bước hai lỗi thì ROLLBACK cả hai.",
+          "keywords": [
+            "Atomicity",
+            "Consistency",
+            "Isolation",
+            "Durability",
+            "Ví dụ chuyển tiền"
+          ],
+          "followups": [
+            "Nếu hệ thống sập giữa chừng thì điều gì xảy ra?",
+            "Durability được đảm bảo bằng cơ chế nào?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "tech-07",
+          "q": "Các mức isolation level và các hiện tượng dirty read, non-repeatable read, phantom read là gì?",
+          "tips": [
+            "Định nghĩa 3 hiện tượng trước, rồi map với 4 mức: Read Uncommitted, Read Committed, Repeatable Read, Serializable.",
+            "Nhắc đánh đổi giữa nhất quán và hiệu năng."
+          ],
+          "sample": "Dirty read là đọc dữ liệu chưa commit của transaction khác. Non-repeatable read là đọc cùng một dòng hai lần trong một transaction mà được hai giá trị khác nhau vì có transaction khác commit sửa ở giữa. Phantom read là chạy cùng một truy vấn điều kiện hai lần nhưng số dòng khác nhau vì có dòng mới được chèn. Read Uncommitted cho phép cả ba; Read Committed chặn dirty read; Repeatable Read chặn thêm non-repeatable read; Serializable chặn cả phantom. Mức càng cao càng an toàn nhưng càng nhiều khoá và dễ deadlock, nên mặc định thường là Read Committed.",
+          "keywords": [
+            "Dirty read",
+            "Non-repeatable read",
+            "Phantom read",
+            "4 mức isolation",
+            "Đánh đổi hiệu năng"
+          ],
+          "followups": [
+            "Mặc định của SQL Server/MySQL là mức nào?",
+            "Deadlock là gì và xử lý thế nào?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-08",
+          "q": "Một câu truy vấn đang chạy chậm. Bạn sẽ tối ưu như thế nào?",
+          "tips": [
+            "Quy trình: đo, xem execution plan, tìm nguyên nhân, sửa, đo lại.",
+            "Các nguyên nhân hay gặp: thiếu index, SELECT *, hàm trên cột, JOIN lớn, N+1, thống kê cũ."
+          ],
+          "sample": "Đầu tiên mình đo thời gian thực và xem execution plan để thấy bước nào tốn nhất, có table scan hay không. Sau đó kiểm tra các nguyên nhân hay gặp: thiếu index trên cột WHERE/JOIN, dùng hàm trên cột làm mất index, SELECT * lấy thừa cột, lọc muộn, JOIN dữ liệu quá lớn hoặc truy vấn lặp N+1 từ code. Mình thêm index phù hợp, viết lại điều kiện cho sargable, chỉ lấy cột cần, phân trang. Với dữ liệu rất lớn có thể cân nhắc cache hoặc bảng tổng hợp. Cuối cùng đo lại để xác nhận cải thiện thật, không tối ưu theo cảm tính.",
+          "keywords": [
+            "Execution plan",
+            "Index phù hợp",
+            "Tránh SELECT * và hàm trên cột",
+            "N+1",
+            "Đo lại"
+          ],
+          "followups": [
+            "Sargable là gì?",
+            "Index nhiều quá có hại gì?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-09",
+          "q": "Normalization là gì? Giải thích 1NF, 2NF, 3NF. Khi nào nên denormalize?",
+          "tips": [
+            "1NF: giá trị nguyên tử; 2NF: không phụ thuộc một phần vào khoá; 3NF: không phụ thuộc bắc cầu.",
+            "Mục tiêu: giảm trùng lặp và dị thường khi sửa/xoá.",
+            "Denormalize để tăng tốc đọc, báo cáo."
+          ],
+          "sample": "Normalization là tổ chức bảng để giảm dư thừa và tránh dị thường khi thêm, sửa, xoá. 1NF yêu cầu mỗi ô chỉ chứa một giá trị nguyên tử, không có nhóm lặp. 2NF yêu cầu thêm: thuộc tính không khoá phải phụ thuộc toàn bộ khoá chính chứ không chỉ một phần. 3NF yêu cầu không có phụ thuộc bắc cầu, tức thuộc tính thường không phụ thuộc vào thuộc tính thường khác. Ví dụ không lưu tên phòng ban lặp lại trong bảng nhân viên mà tách bảng departments. Với hệ thống báo cáo đọc nhiều, có thể denormalize có kiểm soát để tránh JOIN nặng.",
+          "keywords": [
+            "1NF/2NF/3NF",
+            "Giảm dư thừa",
+            "Dị thường",
+            "Denormalize có kiểm soát"
+          ],
+          "followups": [
+            "Ví dụ cụ thể một bảng vi phạm 3NF?",
+            "Denormalize thì giữ nhất quán dữ liệu thế nào?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-10",
+          "q": "DELETE, TRUNCATE và DROP khác nhau thế nào?",
+          "tips": [
+            "DELETE: xoá dòng có điều kiện, ghi log từng dòng, rollback được; TRUNCATE: xoá hết dòng nhanh, reset identity; DROP: xoá cả bảng.",
+            "Nhắc về trigger và khoá ngoại."
+          ],
+          "sample": "DELETE xoá các dòng theo điều kiện WHERE, ghi log từng dòng, kích hoạt trigger và rollback được trong transaction. TRUNCATE xoá toàn bộ dòng của bảng rất nhanh vì không ghi log từng dòng, thường reset giá trị identity, không có WHERE và không chạy trigger DELETE; nó cũng bị giới hạn nếu bảng đang bị khoá ngoại tham chiếu. DROP xoá luôn cấu trúc bảng cùng dữ liệu và index. Vì vậy trước khi chạy lệnh huỷ dữ liệu trên môi trường thật mình luôn kiểm tra bằng SELECT và có bản backup.",
+          "keywords": [
+            "DELETE có WHERE, log",
+            "TRUNCATE xoá hết, nhanh",
+            "DROP xoá cấu trúc",
+            "Backup trước khi chạy"
+          ],
+          "followups": [
+            "TRUNCATE có rollback được không?",
+            "Làm sao xoá an toàn 10 triệu dòng?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "tech-11",
+          "q": "Phân biệt UNION và UNION ALL; COUNT(*) và COUNT(cột).",
+          "tips": [
+            "UNION loại trùng (tốn sort/distinct), UNION ALL giữ nguyên, nhanh hơn.",
+            "COUNT(*) đếm mọi dòng; COUNT(cột) bỏ qua NULL."
+          ],
+          "sample": "UNION gộp kết quả hai truy vấn và loại bỏ dòng trùng nên phải thêm bước so sánh, còn UNION ALL giữ nguyên tất cả nên nhanh hơn; nếu biết chắc không trùng thì nên dùng UNION ALL. Hai truy vấn phải có cùng số cột và kiểu tương thích. COUNT(*) đếm tất cả các dòng, còn COUNT(cột) chỉ đếm dòng mà cột đó khác NULL. Ví dụ bảng có 5 dòng, 2 dòng email NULL thì COUNT(*) = 5 còn COUNT(email) = 3.",
+          "keywords": [
+            "UNION loại trùng",
+            "UNION ALL nhanh hơn",
+            "COUNT(*) vs COUNT(cột)",
+            "NULL"
+          ],
+          "followups": [
+            "COUNT(DISTINCT cột) làm gì?",
+            "NULL = NULL cho kết quả gì?"
+          ],
+          "lab": "sql-13",
+          "level": "E"
+        },
+        {
+          "id": "tech-12",
+          "q": "View, stored procedure và function khác nhau thế nào? Có ưu nhược điểm gì?",
+          "tips": [
+            "View: truy vấn được đặt tên; stored procedure: tập lệnh có tham số, có thể thay đổi dữ liệu; function: trả về giá trị, dùng được trong SELECT.",
+            "Ưu: tái sử dụng, bảo mật, giảm round-trip; nhược: khó version control, khó test, logic nằm ở DB."
+          ],
+          "sample": "View là truy vấn SELECT được lưu với một cái tên, dùng như bảng ảo để đơn giản hoá truy vấn hoặc giới hạn quyền xem cột. Stored procedure là một khối lệnh có tham số, có thể chứa logic, transaction và thay đổi dữ liệu, được gọi bằng EXEC; ưu điểm là giảm round-trip và phân quyền chặt chẽ. Function trả về một giá trị hoặc một bảng và dùng được ngay trong SELECT. Nhược điểm chung của việc đặt nhiều logic ở DB là khó quản lý phiên bản, khó viết test và phụ thuộc vào một hệ quản trị cụ thể.",
+          "keywords": [
+            "View bảng ảo",
+            "Stored procedure có tham số",
+            "Function dùng trong SELECT",
+            "Ưu nhược điểm"
+          ],
+          "followups": [
+            "Stored procedure có chống được SQL Injection không?",
+            "Khi nào bạn chọn logic ở tầng ứng dụng thay vì stored procedure?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-13",
+          "q": "Bốn tính chất của OOP là gì? Cho ví dụ.",
+          "tips": [
+            "Encapsulation, Abstraction, Inheritance, Polymorphism.",
+            "Mỗi cái một câu và một ví dụ nhỏ như Animal/Dog hoặc PaymentMethod."
+          ],
+          "sample": "OOP có bốn tính chất. Đóng gói (encapsulation) là giấu dữ liệu bên trong class và chỉ cho truy cập qua phương thức, ví dụ trường balance của tài khoản chỉ đổi qua deposit/withdraw có kiểm tra. Trừu tượng (abstraction) là chỉ lộ ra những gì cần dùng, ẩn chi tiết cài đặt. Kế thừa (inheritance) cho phép lớp con dùng lại lớp cha. Đa hình (polymorphism) là cùng một lời gọi nhưng hành vi khác nhau tuỳ đối tượng, ví dụ interface PaymentMethod có Pay(), với thẻ và ví điện tử cài đặt khác nhau nhưng nơi gọi không cần biết.",
+          "keywords": [
+            "Encapsulation",
+            "Abstraction",
+            "Inheritance",
+            "Polymorphism",
+            "Ví dụ"
+          ],
+          "followups": [
+            "Composition và inheritance khác nhau thế nào?",
+            "Abstract class và interface khác nhau thế nào?"
+          ],
+          "lab": "js-23",
+          "level": "E"
+        },
+        {
+          "id": "tech-14",
+          "q": "Abstract class và interface khác nhau thế nào?",
+          "tips": [
+            "Interface: hợp đồng, nhiều interface có thể cài đặt; abstract class: có thể chứa trạng thái và cài đặt dùng chung, chỉ kế thừa một lớp.",
+            "Nói khi nào chọn cái nào."
+          ],
+          "sample": "Interface định nghĩa một hợp đồng về hành vi mà lớp phải cài đặt; một lớp có thể cài đặt nhiều interface. Abstract class là lớp chưa hoàn chỉnh, có thể chứa field, constructor và cả phương thức đã cài đặt, nhưng một lớp chỉ kế thừa được một abstract class. Mình dùng interface khi muốn nhiều lớp không cùng gốc cùng thể hiện một khả năng, ví dụ IDisposable hay ILogger. Mình dùng abstract class khi có nhóm lớp liên quan chặt và muốn chia sẻ code, trạng thái chung. Ở C# và Java hiện đại, interface còn có thể có cài đặt mặc định nhưng không giữ được trạng thái instance.",
+          "keywords": [
+            "Interface là hợp đồng",
+            "Abstract class chia sẻ code",
+            "Đơn kế thừa vs đa interface",
+            "Khi nào chọn"
+          ],
+          "followups": [
+            "Vì sao Java/C# không cho đa kế thừa lớp?",
+            "Cho ví dụ dùng interface để dễ test."
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-15",
+          "q": "Nguyên lý SOLID là gì? Hãy giải thích ngắn từng chữ cái.",
+          "tips": [
+            "S: single responsibility; O: open/closed; L: Liskov substitution; I: interface segregation; D: dependency inversion.",
+            "Đưa một ví dụ cho ít nhất 2 nguyên lý."
+          ],
+          "sample": "SOLID gồm năm nguyên lý. S là Single Responsibility: một lớp chỉ có một lý do để thay đổi. O là Open/Closed: mở để mở rộng, đóng để sửa đổi, ví dụ thêm phương thức thanh toán mới bằng lớp mới thay vì sửa chuỗi if. L là Liskov Substitution: lớp con phải thay thế được lớp cha mà không làm sai hành vi. I là Interface Segregation: nhiều interface nhỏ tốt hơn một interface to. D là Dependency Inversion: module cấp cao phụ thuộc vào abstraction, không phụ thuộc cài đặt cụ thể, và đây là cơ sở của Dependency Injection.",
+          "keywords": [
+            "SRP",
+            "OCP",
+            "LSP",
+            "ISP",
+            "DIP"
+          ],
+          "followups": [
+            "Cho ví dụ vi phạm Liskov.",
+            "Dependency Inversion khác Dependency Injection thế nào?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-16",
+          "q": "Bạn biết những design pattern nào? Giải thích Singleton, Factory và Observer.",
+          "tips": [
+            "Chia nhóm: creational, structural, behavioral.",
+            "Mỗi pattern nêu mục đích + ví dụ; nhắc lưu ý Singleton (thread-safety, khó test)."
+          ],
+          "sample": "Design pattern là cách giải quyết các vấn đề thiết kế hay gặp. Singleton đảm bảo một lớp chỉ có một instance và có điểm truy cập chung, ví dụ cấu hình hoặc logger; cần chú ý thread-safety và nó làm code khó test, nên trong .NET thường dùng DI container với lifetime Singleton. Factory đóng gói việc tạo đối tượng để nơi gọi không phụ thuộc lớp cụ thể, ví dụ tạo PaymentProcessor theo loại thanh toán. Observer cho phép nhiều đối tượng đăng ký nhận thông báo khi một đối tượng thay đổi, như event emitter hoặc event trong C#.",
+          "keywords": [
+            "Creational/structural/behavioral",
+            "Singleton",
+            "Factory",
+            "Observer"
+          ],
+          "followups": [
+            "Nêu thêm pattern khác bạn đã dùng thực tế.",
+            "Repository pattern dùng để làm gì?"
+          ],
+          "lab": "js-21",
+          "level": "M"
+        },
+        {
+          "id": "tech-17",
+          "q": "Overload và override khác nhau thế nào? Giải thích đa hình lúc biên dịch và lúc chạy.",
+          "tips": [
+            "Overload: cùng tên khác tham số trong cùng lớp (compile-time); override: lớp con viết lại phương thức lớp cha (runtime, virtual dispatch)."
+          ],
+          "sample": "Overload là định nghĩa nhiều phương thức cùng tên nhưng khác danh sách tham số trong cùng một lớp; trình biên dịch chọn phiên bản phù hợp lúc biên dịch. Override là lớp con viết lại phương thức đã khai báo virtual hoặc abstract ở lớp cha; việc chọn phiên bản được quyết định lúc chạy dựa trên kiểu thực sự của đối tượng, gọi là đa hình lúc chạy. Ví dụ biến kiểu Animal nhưng đang trỏ tới Dog thì animal.Speak() chạy phiên bản của Dog. Phân biệt với hiding bằng từ khoá new trong C#, khi đó lời gọi phụ thuộc vào kiểu khai báo của biến.",
+          "keywords": [
+            "Overload compile-time",
+            "Override runtime",
+            "virtual/override",
+            "Method hiding"
+          ],
+          "followups": [
+            "Constructor có override được không?",
+            "Khi nào dùng sealed?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-18",
+          "q": "Big-O là gì? Độ phức tạp của các phép toán thường gặp trên mảng, hash map và cây tìm kiếm?",
+          "tips": [
+            "Big-O mô tả tốc độ tăng của thời gian/bộ nhớ theo kích thước đầu vào, bỏ hằng số.",
+            "Liệt kê: truy cập mảng O(1), tìm tuần tự O(n), tìm nhị phân O(log n), hash map trung bình O(1), sắp xếp so sánh O(n log n)."
+          ],
+          "sample": "Big-O mô tả cách thời gian chạy hoặc bộ nhớ tăng theo kích thước đầu vào n ở trường hợp xấu nhất, bỏ qua hằng số. Truy cập phần tử mảng theo chỉ số là O(1), tìm tuần tự là O(n), tìm nhị phân trên mảng đã sắp xếp là O(log n). Hash map thêm, tìm, xoá trung bình O(1) nhưng xấu nhất có thể O(n) khi va chạm nhiều. Cây tìm kiếm nhị phân cân bằng là O(log n). Các thuật toán sắp xếp dựa trên so sánh tốt nhất là O(n log n). Ví dụ bài Two Sum: cách hai vòng lặp là O(n²), dùng hash map xuống O(n) nhưng đánh đổi thêm O(n) bộ nhớ.",
+          "keywords": [
+            "Tăng trưởng theo n",
+            "O(1)/O(log n)/O(n)/O(n log n)/O(n²)",
+            "Hash map O(1) trung bình",
+            "Đánh đổi thời gian–bộ nhớ"
+          ],
+          "followups": [
+            "Độ phức tạp không gian là gì?",
+            "Vì sao hash map có thể xuống O(n)?"
+          ],
+          "lab": "js-04",
+          "level": "M"
+        },
+        {
+          "id": "tech-19",
+          "q": "Array và linked list khác nhau thế nào? Khi nào dùng cái nào?",
+          "tips": [
+            "Array: truy cập theo chỉ số O(1), chèn/xoá giữa O(n), bộ nhớ liên tục; linked list: chèn/xoá O(1) khi đã có node, truy cập O(n)."
+          ],
+          "sample": "Mảng lưu các phần tử liên tiếp trong bộ nhớ nên truy cập theo chỉ số O(1) và thân thiện cache, nhưng chèn hoặc xoá ở giữa phải dịch chuyển phần tử nên O(n). Linked list gồm các node trỏ tới nhau, chèn hoặc xoá O(1) khi đã có con trỏ tới vị trí đó nhưng truy cập phần tử thứ k phải duyệt O(k). Thực tế, mảng hoặc danh sách động như List<T> hay Array của JavaScript đủ cho phần lớn trường hợp; linked list hợp với việc chèn xoá đầu cuối thường xuyên hoặc khi cài đặt queue, LRU cache.",
+          "keywords": [
+            "Truy cập O(1) vs O(n)",
+            "Chèn/xoá",
+            "Bộ nhớ liên tục",
+            "Ứng dụng"
+          ],
+          "followups": [
+            "Dynamic array tăng dung lượng thế nào?",
+            "LRU cache cài đặt bằng cấu trúc gì?"
+          ],
+          "lab": "js-22",
+          "level": "E"
+        },
+        {
+          "id": "tech-20",
+          "q": "Stack và queue khác nhau thế nào? Cho ví dụ ứng dụng.",
+          "tips": [
+            "Stack: LIFO; queue: FIFO.",
+            "Ứng dụng: call stack, undo, kiểm tra ngoặc; queue: hàng đợi tác vụ, BFS, message queue."
+          ],
+          "sample": "Stack là cấu trúc vào sau ra trước (LIFO) với thao tác push và pop ở một đầu; queue là vào trước ra trước (FIFO) với enqueue ở cuối và dequeue ở đầu. Stack được dùng cho call stack của chương trình, chức năng undo, kiểm tra ngoặc hợp lệ, duyệt DFS. Queue dùng cho hàng đợi tác vụ, in ấn, duyệt BFS và message queue như RabbitMQ hoặc Kafka theo tinh thần FIFO. Cả hai cài đặt được bằng mảng hoặc linked list với các thao tác chính O(1).",
+          "keywords": [
+            "LIFO/FIFO",
+            "Ứng dụng stack",
+            "Ứng dụng queue",
+            "O(1)"
+          ],
+          "followups": [
+            "Làm sao cài queue bằng hai stack?",
+            "Message queue giúp gì cho hệ thống?"
+          ],
+          "lab": "js-10",
+          "level": "E"
+        },
+        {
+          "id": "tech-21",
+          "q": "Hash table (hash map) hoạt động thế nào? Va chạm (collision) được xử lý ra sao?",
+          "tips": [
+            "Hàm băm biến key thành chỉ số bucket.",
+            "Xử lý va chạm: chaining (danh sách tại bucket) hoặc open addressing.",
+            "Load factor và resize."
+          ],
+          "sample": "Hash table dùng hàm băm để biến key thành chỉ số của một bucket trong mảng, nhờ vậy thêm, tìm, xoá trung bình O(1). Hai key khác nhau có thể cho cùng chỉ số, gọi là va chạm. Cách phổ biến là chaining: mỗi bucket giữ một danh sách các cặp key-value; cách khác là open addressing, tìm ô trống kế tiếp. Khi tỉ lệ lấp đầy (load factor) cao, bảng được tăng kích thước và băm lại để giữ hiệu năng. Vì thế yêu cầu hàm băm phân bố đều, và key dùng làm khoá phải bất biến.",
+          "keywords": [
+            "Hàm băm",
+            "Collision",
+            "Chaining/open addressing",
+            "Load factor, resize"
+          ],
+          "followups": [
+            "Vì sao key nên là immutable?",
+            "Dictionary trong C# và Map trong JS khác gì nhau?"
+          ],
+          "lab": "js-05",
+          "level": "M"
+        },
+        {
+          "id": "tech-22",
+          "q": "So sánh các thuật toán sắp xếp phổ biến: bubble, merge, quick. Cái nào dùng trong thực tế?",
+          "tips": [
+            "Bubble O(n²) chỉ để học; merge sort O(n log n) ổn định, tốn O(n) bộ nhớ; quick sort trung bình O(n log n), xấu nhất O(n²).",
+            "Thư viện chuẩn dùng thuật toán lai (Timsort, introsort)."
+          ],
+          "sample": "Bubble sort so sánh và đổi chỗ các cặp kề nhau, O(n²), chỉ nên dùng để học. Merge sort chia đôi, sắp xếp từng nửa rồi trộn lại; luôn O(n log n), ổn định nhưng cần thêm O(n) bộ nhớ. Quick sort chọn một pivot rồi chia thành phần nhỏ hơn và lớn hơn, trung bình O(n log n), sắp xếp tại chỗ nhưng xấu nhất O(n²) nếu chọn pivot tồi. Trong thực tế mình dùng hàm có sẵn của thư viện: JavaScript và Python dùng Timsort, còn .NET dùng introsort, đều là thuật toán lai tối ưu cho dữ liệu thật.",
+          "keywords": [
+            "Bubble O(n²)",
+            "Merge ổn định",
+            "Quick pivot",
+            "Dùng hàm thư viện"
+          ],
+          "followups": [
+            "Sort ổn định là gì?",
+            "Làm sao tránh trường hợp xấu nhất của quick sort?"
+          ],
+          "lab": "js-14",
+          "level": "M"
+        },
+        {
+          "id": "tech-23",
+          "q": "Giải thích tìm kiếm nhị phân và điều kiện áp dụng.",
+          "tips": [
+            "Mảng phải đã sắp xếp; mỗi bước chia đôi vùng tìm; O(log n).",
+            "Chú ý điều kiện biên và tránh tràn số khi tính mid."
+          ],
+          "sample": "Tìm kiếm nhị phân hoạt động trên mảng đã sắp xếp: so sánh giá trị cần tìm với phần tử giữa, nếu nhỏ hơn thì tìm tiếp nửa trái, nếu lớn hơn thì nửa phải, lặp lại đến khi thấy hoặc hết vùng tìm. Mỗi bước giảm một nửa nên độ phức tạp O(log n), so với O(n) của tìm tuần tự. Lỗi hay gặp là sai điều kiện biên low <= high hoặc cập nhật mid ± 1, và tràn số khi tính (low + high) / 2 ở một số ngôn ngữ nên viết low + (high - low) / 2. Ý tưởng này còn dùng để tìm vị trí chèn hoặc tìm theo điều kiện.",
+          "keywords": [
+            "Mảng đã sắp xếp",
+            "Chia đôi, O(log n)",
+            "Điều kiện biên",
+            "Tràn số mid"
+          ],
+          "followups": [
+            "Nếu mảng chưa sắp xếp thì sao?",
+            "Tìm phần tử đầu tiên >= x thì sửa thế nào?"
+          ],
+          "lab": "js-09",
+          "level": "E"
+        },
+        {
+          "id": "tech-24",
+          "q": "Đệ quy là gì? Khi nào nên dùng và có rủi ro gì? Memoization là gì?",
+          "tips": [
+            "Hàm tự gọi lại với bài toán nhỏ hơn; cần điều kiện dừng.",
+            "Rủi ro: stack overflow, tính lặp lại. Memoization lưu kết quả đã tính."
+          ],
+          "sample": "Đệ quy là hàm tự gọi chính nó với bài toán nhỏ hơn cho tới khi gặp điều kiện dừng. Nó tự nhiên với bài toán dạng cây, duyệt thư mục, chia để trị. Rủi ro là thiếu điều kiện dừng gây tràn stack, và có thể tính lặp lại nhiều lần. Ví dụ Fibonacci đệ quy thuần là O(2^n) vì tính đi tính lại các giá trị; thêm memoization, tức lưu kết quả đã tính vào một map, đưa xuống O(n). Với độ sâu lớn có thể chuyển sang vòng lặp kết hợp stack tường minh.",
+          "keywords": [
+            "Điều kiện dừng",
+            "Stack overflow",
+            "Memoization",
+            "Fibonacci O(2^n) xuống O(n)"
+          ],
+          "followups": [
+            "Tail recursion là gì?",
+            "Khác biệt memoization và dynamic programming?"
+          ],
+          "lab": "js-12",
+          "level": "M"
+        },
+        {
+          "id": "tech-25",
+          "q": "HTTP là gì? Các method GET, POST, PUT, PATCH, DELETE khác nhau thế nào? Idempotent là gì?",
+          "tips": [
+            "GET đọc, POST tạo, PUT thay thế toàn bộ, PATCH cập nhật một phần, DELETE xoá.",
+            "Idempotent: gọi nhiều lần cho cùng kết quả (GET, PUT, DELETE); POST không idempotent."
+          ],
+          "sample": "HTTP là giao thức yêu cầu–phản hồi, mỗi request không giữ trạng thái. GET dùng để đọc dữ liệu và không nên có tác dụng phụ. POST tạo tài nguyên mới hoặc thực hiện một hành động. PUT thay thế toàn bộ tài nguyên, PATCH cập nhật một phần, DELETE xoá. Một method là idempotent nếu gọi một lần hay nhiều lần cho cùng kết quả trên server: GET, PUT, DELETE là idempotent, còn POST thì không, nên gửi POST thanh toán hai lần có thể tạo hai giao dịch và cần có khoá idempotency để chống trùng.",
+          "keywords": [
+            "GET/POST/PUT/PATCH/DELETE",
+            "Stateless",
+            "Idempotent",
+            "Idempotency key"
+          ],
+          "followups": [
+            "Khác biệt PUT và PATCH?",
+            "Khi người dùng bấm nút thanh toán hai lần thì xử lý ra sao?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "tech-26",
+          "q": "Các nhóm HTTP status code thường gặp: 200, 201, 301, 400, 401, 403, 404, 500, 502, 503 có ý nghĩa gì?",
+          "tips": [
+            "Nhóm 2xx thành công, 3xx chuyển hướng, 4xx lỗi từ client, 5xx lỗi server.",
+            "Phân biệt 401 (chưa xác thực) và 403 (không có quyền)."
+          ],
+          "sample": "Nhóm 2xx là thành công: 200 OK, 201 Created khi tạo mới. 3xx là chuyển hướng, ví dụ 301 chuyển vĩnh viễn. 4xx là lỗi do phía client: 400 yêu cầu sai, 401 chưa xác thực hoặc token không hợp lệ, 403 đã xác thực nhưng không có quyền, 404 không tìm thấy, 429 gọi quá nhiều. 5xx là lỗi phía server: 500 lỗi nội bộ, 502 gateway nhận phản hồi sai từ upstream, 503 dịch vụ tạm thời không sẵn sàng. Trả đúng mã giúp client và hệ thống giám sát xử lý chính xác.",
+          "keywords": [
+            "2xx/3xx/4xx/5xx",
+            "401 vs 403",
+            "500/502/503",
+            "429"
+          ],
+          "followups": [
+            "API tạo mới thì nên trả mã nào?",
+            "502 và 504 khác nhau thế nào?"
+          ],
+          "lab": "js-33",
+          "level": "E"
+        },
+        {
+          "id": "tech-27",
+          "q": "REST là gì? Thiết kế một REST API tốt cần chú ý những gì?",
+          "tips": [
+            "Tài nguyên (danh từ) + method HTTP; stateless; mã trạng thái đúng.",
+            "Versioning, phân trang, lọc, thông điệp lỗi nhất quán, xác thực, idempotency."
+          ],
+          "sample": "REST là phong cách thiết kế API xoay quanh tài nguyên, dùng các method HTTP để thao tác và server không lưu trạng thái giữa các request. URL dùng danh từ số nhiều, ví dụ GET /orders, POST /orders, GET /orders/123. Một API tốt cần trả đúng status code, có phân trang và lọc cho danh sách, định dạng lỗi nhất quán, versioning như /v1, xác thực bằng token và validate đầu vào. Với thao tác có thể bị gọi lặp như thanh toán, nên hỗ trợ idempotency key. Tài liệu hoá bằng OpenAPI/Swagger giúp bên dùng dễ tích hợp.",
+          "keywords": [
+            "Tài nguyên + method",
+            "Stateless",
+            "Status code, lỗi nhất quán",
+            "Versioning, phân trang",
+            "Tài liệu OpenAPI"
+          ],
+          "followups": [
+            "Phân trang offset và cursor khác nhau thế nào?",
+            "Bạn đặt URL cho quan hệ cha–con ra sao?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-28",
+          "q": "REST và GraphQL khác nhau thế nào? Khi nào chọn cái nào?",
+          "tips": [
+            "REST: nhiều endpoint, dữ liệu cố định theo endpoint; GraphQL: một endpoint, client chọn trường cần.",
+            "Ưu nhược: over-fetching/under-fetching vs độ phức tạp, cache, bảo mật truy vấn sâu."
+          ],
+          "sample": "REST có nhiều endpoint theo tài nguyên, mỗi endpoint trả về cấu trúc cố định, dễ cache bằng HTTP và dễ hiểu. GraphQL chỉ có một endpoint, client mô tả chính xác các trường cần lấy, giúp tránh lấy thừa hoặc phải gọi nhiều lần, rất hợp với giao diện phức tạp hoặc nhiều loại client. Đổi lại GraphQL phức tạp hơn ở phía server, cache khó hơn và cần giới hạn độ sâu truy vấn để tránh bị lạm dụng. Với nghiệp vụ CRUD thông thường mình ưu tiên REST; GraphQL khi nhu cầu dữ liệu của client đa dạng và thay đổi nhanh.",
+          "keywords": [
+            "REST nhiều endpoint",
+            "GraphQL client chọn trường",
+            "Over/under-fetching",
+            "Cache và độ phức tạp"
+          ],
+          "followups": [
+            "N+1 trong GraphQL xử lý bằng gì?",
+            "Làm sao chặn truy vấn GraphQL quá nặng?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-29",
+          "q": "Cookie, session và JWT khác nhau thế nào? JWT gồm những phần nào?",
+          "tips": [
+            "Session: trạng thái lưu ở server, client giữ session id trong cookie; JWT: token tự chứa thông tin, ký bằng khoá.",
+            "JWT: header.payload.signature (base64url); payload KHÔNG mã hoá.",
+            "Nêu nhược điểm JWT: khó thu hồi, kích thước, lưu ở đâu."
+          ],
+          "sample": "Với session, server lưu trạng thái đăng nhập và gửi cho trình duyệt một session id qua cookie; ưu điểm là dễ thu hồi, nhược điểm là server phải lưu và chia sẻ trạng thái khi có nhiều node. JWT là token tự chứa gồm ba phần header, payload và signature, nối bằng dấu chấm, header và payload chỉ được mã hoá base64url nên ai cũng đọc được, vì vậy không đặt dữ liệu nhạy cảm trong đó; chữ ký giúp server kiểm tra token không bị sửa. JWT phù hợp với hệ thống phân tán nhưng khó thu hồi trước hạn, nên dùng access token ngắn hạn kèm refresh token.",
+          "keywords": [
+            "Session vs JWT",
+            "3 phần của JWT",
+            "Payload không bí mật",
+            "Hết hạn ngắn + refresh token",
+            "Lưu ở cookie httpOnly"
+          ],
+          "followups": [
+            "Lưu JWT ở localStorage hay cookie?",
+            "Làm sao đăng xuất/thu hồi JWT?"
+          ],
+          "lab": "js-34",
+          "level": "M"
+        },
+        {
+          "id": "tech-30",
+          "q": "CORS là gì? Vì sao trình duyệt chặn và cấu hình thế nào?",
+          "tips": [
+            "Same-origin policy: origin gồm scheme+host+port.",
+            "CORS là cơ chế server cho phép origin khác truy cập, qua header Access-Control-Allow-Origin; preflight OPTIONS.",
+            "CORS chỉ do trình duyệt thực thi, không bảo vệ server khỏi mọi request."
+          ],
+          "sample": "Trình duyệt áp dụng same-origin policy: script từ origin này (scheme, host, port) không được đọc phản hồi của origin khác. CORS là cơ chế để server nói rõ origin nào được phép, thông qua các header như Access-Control-Allow-Origin, Allow-Methods, Allow-Headers. Với request \"không đơn giản\" như có Authorization hoặc method PUT/DELETE, trình duyệt gửi trước một request OPTIONS gọi là preflight. Cấu hình ở server, chỉ cho phép đúng origin của frontend thay vì dùng dấu *, đặc biệt khi dùng cookie. Cần nhớ CORS chỉ là chính sách của trình duyệt, không thay thế được xác thực phía server.",
+          "keywords": [
+            "Same-origin",
+            "Access-Control-Allow-Origin",
+            "Preflight OPTIONS",
+            "Không thay xác thực"
+          ],
+          "followups": [
+            "Vì sao Postman gọi được mà trình duyệt thì không?",
+            "Allow-Origin * với credentials có được không?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-31",
+          "q": "SQL Injection là gì và cách phòng chống?",
+          "tips": [
+            "Chèn mã SQL qua đầu vào do nối chuỗi.",
+            "Phòng: parameterized query/prepared statement, ORM, validate, least privilege, không hiện lỗi chi tiết."
+          ],
+          "sample": "SQL Injection xảy ra khi ứng dụng nối trực tiếp dữ liệu người dùng vào câu SQL, khiến kẻ tấn công chèn thêm lệnh. Ví dụ \"SELECT * FROM users WHERE name = '\" + input + \"'\" với input là ' OR '1'='1 sẽ trả mọi người dùng. Cách phòng chống chính là dùng truy vấn tham số hoá hoặc prepared statement để dữ liệu luôn được coi là giá trị chứ không phải mã. Ngoài ra dùng ORM đúng cách, validate đầu vào, cấp cho tài khoản DB quyền tối thiểu và không trả lỗi SQL chi tiết ra cho người dùng.",
+          "keywords": [
+            "Nối chuỗi nguy hiểm",
+            "Parameterized query",
+            "Least privilege",
+            "Không lộ lỗi chi tiết"
+          ],
+          "followups": [
+            "Có thể tham số hoá tên bảng, tên cột không?",
+            "ORM có miễn nhiễm hoàn toàn không?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-32",
+          "q": "XSS là gì? Phân biệt stored, reflected, DOM-based và cách phòng chống.",
+          "tips": [
+            "XSS: chèn script độc vào trang mà nạn nhân xem.",
+            "Phòng: encode/escape khi xuất, CSP, cookie HttpOnly, tránh innerHTML, sanitize HTML."
+          ],
+          "sample": "XSS là lỗ hổng cho phép kẻ tấn công chèn JavaScript vào trang web và chạy trên trình duyệt của người khác, từ đó đánh cắp token hoặc thao tác thay nạn nhân. Stored XSS là mã độc được lưu trong DB, ví dụ trong bình luận; reflected là mã nằm trong URL và được phản hồi lại; DOM-based là mã độc bị chèn do JavaScript phía client xử lý dữ liệu không an toàn. Cách phòng chống chính là escape đầu ra theo ngữ cảnh, tránh innerHTML, dùng textContent hoặc framework tự escape, sanitize nếu bắt buộc cho phép HTML, bật Content-Security-Policy và đặt cookie HttpOnly.",
+          "keywords": [
+            "Stored/reflected/DOM",
+            "Escape output",
+            "CSP",
+            "HttpOnly cookie"
+          ],
+          "followups": [
+            "XSS khác SQL injection ở đâu?",
+            "Vì sao validate đầu vào chưa đủ?"
+          ],
+          "lab": "js-32",
+          "level": "M"
+        },
+        {
+          "id": "tech-33",
+          "q": "CSRF là gì và phòng chống thế nào?",
+          "tips": [
+            "Kẻ tấn công lừa trình duyệt đã đăng nhập gửi request ngoài ý muốn vì cookie tự đính kèm.",
+            "Phòng: CSRF token, SameSite cookie, kiểm tra Origin/Referer, không dùng GET để thay đổi dữ liệu."
+          ],
+          "sample": "CSRF là tấn công lợi dụng việc trình duyệt tự gửi kèm cookie: người dùng đang đăng nhập vào site A, vô tình mở trang độc hại, trang đó tạo một request tới site A và thực hiện hành động như chuyển tiền dưới danh nghĩa người dùng. Cách phòng chống gồm dùng CSRF token ngẫu nhiên gắn với phiên và kiểm tra ở server, đặt cookie SameSite=Lax hoặc Strict, kiểm tra header Origin hoặc Referer, và không dùng GET cho thao tác thay đổi dữ liệu. API dùng token trong header Authorization thay vì cookie thì ít bị CSRF hơn.",
+          "keywords": [
+            "Cookie tự đính kèm",
+            "CSRF token",
+            "SameSite",
+            "Origin check"
+          ],
+          "followups": [
+            "CSRF khác XSS thế nào?",
+            "SameSite=Lax có đủ không?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-34",
+          "q": "HTTPS hoạt động thế nào? Vai trò của TLS và chứng chỉ?",
+          "tips": [
+            "HTTPS = HTTP trên TLS: mã hoá, toàn vẹn, xác thực server.",
+            "Handshake: xác thực chứng chỉ, trao đổi khoá, sau đó mã hoá đối xứng."
+          ],
+          "sample": "HTTPS là HTTP chạy trên TLS để bảo đảm ba điều: dữ liệu được mã hoá, không bị sửa đổi giữa đường và xác thực đúng server. Khi kết nối, client và server thực hiện handshake: server gửi chứng chỉ do một CA tin cậy cấp, client kiểm tra tên miền và chữ ký, hai bên thoả thuận phiên bản, thuật toán và trao đổi khoá, sau đó dùng khoá đối xứng dùng chung để mã hoá dữ liệu vì nhanh hơn. Mật khẩu hay token luôn cần đi qua HTTPS, và có thể bật HSTS để buộc trình duyệt dùng HTTPS.",
+          "keywords": [
+            "Mã hoá, toàn vẹn, xác thực",
+            "Chứng chỉ CA",
+            "Handshake, khoá đối xứng",
+            "HSTS"
+          ],
+          "followups": [
+            "Điều gì xảy ra khi chứng chỉ hết hạn?",
+            "Mã hoá bất đối xứng và đối xứng khác gì?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-35",
+          "q": "Băm mật khẩu (hashing) và mã hoá (encryption) khác nhau thế nào? Lưu mật khẩu đúng cách ra sao?",
+          "tips": [
+            "Hash một chiều, encryption hai chiều.",
+            "Dùng thuật toán chậm có salt: bcrypt, scrypt, Argon2, PBKDF2; không dùng MD5/SHA1 thuần."
+          ],
+          "sample": "Mã hoá là hai chiều: có khoá thì giải mã lại được dữ liệu gốc. Băm là một chiều: không thể suy ngược ra dữ liệu gốc, chỉ có thể so sánh hash. Với mật khẩu ta chỉ lưu hash, không lưu mật khẩu gốc, và nên dùng thuật toán chuyên cho mật khẩu như bcrypt, Argon2 hoặc PBKDF2, vốn cố ý chậm và có salt riêng cho mỗi người dùng để chống rainbow table và tấn công vét cạn. Không dùng MD5 hoặc SHA-1 thuần cho mật khẩu. Khi đăng nhập, băm mật khẩu nhập vào cùng salt rồi so với hash đã lưu.",
+          "keywords": [
+            "Hash một chiều",
+            "Salt",
+            "bcrypt/Argon2/PBKDF2",
+            "Không lưu plain text"
+          ],
+          "followups": [
+            "Quên mật khẩu thì hệ thống nên làm gì?",
+            "Pepper là gì?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-36",
+          "q": "Giải thích event loop của JavaScript. Microtask và macrotask khác nhau thế nào?",
+          "tips": [
+            "JS đơn luồng, có call stack, Web API/Node API, hàng đợi callback.",
+            "Microtask (Promise.then, queueMicrotask) chạy hết trước macrotask (setTimeout, I/O)."
+          ],
+          "sample": "JavaScript chạy trên một luồng với call stack. Các thao tác bất đồng bộ như timer hay I/O được giao cho môi trường (trình duyệt hoặc Node) xử lý; khi xong, callback được đưa vào hàng đợi. Event loop liên tục kiểm tra: khi call stack trống thì lấy tác vụ tiếp theo. Có hai loại hàng đợi: microtask như callback của Promise và queueMicrotask, và macrotask như setTimeout, setInterval, sự kiện I/O. Sau mỗi macrotask, toàn bộ microtask được chạy hết rồi mới tới macrotask kế tiếp. Vì vậy Promise.then luôn chạy trước setTimeout(…, 0). Ví dụ: console.log(\"a\"); setTimeout(()=>console.log(\"b\"),0); Promise.resolve().then(()=>console.log(\"c\")); in ra a, c, b.",
+          "keywords": [
+            "Single thread + call stack",
+            "Hàng đợi callback",
+            "Microtask ưu tiên hơn macrotask",
+            "Ví dụ a, c, b"
+          ],
+          "followups": [
+            "Điều gì xảy ra nếu một vòng lặp tính toán nặng chạy trong Node?",
+            "process.nextTick khác Promise thế nào?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-37",
+          "q": "Closure là gì? Cho ví dụ và một cạm bẫy thường gặp.",
+          "tips": [
+            "Hàm \"nhớ\" biến của phạm vi bên ngoài ngay cả khi phạm vi đó đã kết thúc.",
+            "Ứng dụng: private state, factory, currying. Cạm bẫy: var trong vòng lặp."
+          ],
+          "sample": "Closure là khi một hàm giữ lại được quyền truy cập các biến ở phạm vi (scope) nơi nó được tạo, kể cả khi hàm bên ngoài đã chạy xong. Ví dụ function counter(){ let n=0; return ()=>++n; } thì mỗi lần gọi hàm trả về sẽ tăng n riêng, và n không thể bị sửa từ bên ngoài, nên closure dùng để tạo biến private. Cạm bẫy kinh điển là dùng var trong vòng for rồi tạo setTimeout bên trong: tất cả callback cùng thấy một biến i đã bằng giá trị cuối; dùng let (mỗi lượt lặp một binding riêng) hoặc IIFE sẽ khắc phục.",
+          "keywords": [
+            "Nhớ biến ngoài scope",
+            "Biến private",
+            "var trong vòng lặp",
+            "let khắc phục"
+          ],
+          "followups": [
+            "Closure có thể gây memory leak không?",
+            "Currying là gì?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-38",
+          "q": "var, let và const khác nhau thế nào? Hoisting và temporal dead zone là gì?",
+          "tips": [
+            "var: function scope, hoisted và khởi tạo undefined; let/const: block scope, hoisted nhưng nằm trong TDZ.",
+            "const: không gán lại, nhưng đối tượng vẫn thay đổi được bên trong."
+          ],
+          "sample": "var có phạm vi hàm và được hoisting, tức khai báo được kéo lên đầu phạm vi và khởi tạo là undefined, nên dùng trước khi gán không báo lỗi. let và const có phạm vi khối; chúng cũng được hoisting nhưng nằm trong temporal dead zone từ đầu khối tới dòng khai báo, truy cập trong khoảng đó sẽ ném ReferenceError. const không cho gán lại biến nhưng nếu giá trị là object hoặc mảng thì nội dung bên trong vẫn sửa được. Thực hành tốt là mặc định dùng const, cần gán lại thì dùng let, tránh var.",
+          "keywords": [
+            "Scope hàm vs khối",
+            "Hoisting",
+            "TDZ",
+            "const với object"
+          ],
+          "followups": [
+            "Function declaration và function expression có hoisting khác nhau không?",
+            "Object.freeze làm gì?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "tech-39",
+          "q": "Từ khoá this trong JavaScript được xác định thế nào? Arrow function khác gì?",
+          "tips": [
+            "this phụ thuộc cách gọi: method call, hàm thường, new, call/apply/bind.",
+            "Arrow function không có this riêng, lấy từ phạm vi bao ngoài (lexical)."
+          ],
+          "sample": "Giá trị this trong hàm thường được xác định lúc gọi chứ không phải lúc định nghĩa. Gọi dạng obj.method() thì this là obj; gọi hàm trần thì this là undefined ở strict mode hoặc đối tượng global; gọi với new thì this là đối tượng mới; call, apply, bind cho phép chỉ định this tường minh. Arrow function không có this riêng mà dùng this của phạm vi bao quanh khi nó được viết ra, nên rất tiện cho callback bên trong method. Vì thế không nên dùng arrow function làm method của đối tượng nếu cần this trỏ về chính đối tượng.",
+          "keywords": [
+            "Xác định lúc gọi",
+            "call/apply/bind",
+            "new",
+            "Arrow lexical this"
+          ],
+          "followups": [
+            "Mất this khi truyền method làm callback, sửa thế nào?",
+            "Arrow function có dùng làm constructor được không?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-40",
+          "q": "Promise và async/await trong JavaScript hoạt động thế nào? Xử lý lỗi và chạy song song ra sao?",
+          "tips": [
+            "Promise có 3 trạng thái pending/fulfilled/rejected.",
+            "async/await là cú pháp trên Promise; try/catch bắt lỗi.",
+            "Song song: Promise.all; lưu ý await tuần tự trong vòng lặp."
+          ],
+          "sample": "Promise đại diện cho kết quả của một thao tác bất đồng bộ, có ba trạng thái: pending, fulfilled và rejected. async/await là cú pháp giúp viết code bất đồng bộ trông như tuần tự: await tạm dừng hàm async cho tới khi promise xong, còn hàm async luôn trả về một promise. Lỗi được bắt bằng try/catch hoặc .catch. Nếu các tác vụ độc lập thì không nên await từng cái nối tiếp mà chạy song song bằng Promise.all([a(), b()]), có thể dùng Promise.allSettled khi muốn nhận kết quả của tất cả dù có cái lỗi. Cần nhớ quên await sẽ nhận về một promise thay vì giá trị.",
+          "keywords": [
+            "3 trạng thái",
+            "async/await trên Promise",
+            "try/catch",
+            "Promise.all song song"
+          ],
+          "followups": [
+            "Promise.all và Promise.allSettled khác nhau thế nào?",
+            "Điều gì xảy ra với lỗi không được catch?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-41",
+          "q": "So sánh == và ===, null và undefined trong JavaScript. Các giá trị falsy là gì?",
+          "tips": [
+            "=== so sánh không ép kiểu; == có ép kiểu.",
+            "Falsy: false, 0, \"\", null, undefined, NaN, 0n."
+          ],
+          "sample": "=== so sánh cả giá trị lẫn kiểu mà không ép kiểu, còn == ép kiểu trước khi so sánh nên cho kết quả khó đoán, ví dụ 0 == \"\" là true; vì vậy nên dùng ===. undefined nghĩa là biến chưa được gán giá trị, còn null là giá trị \"không có\" được gán chủ động. Các giá trị falsy gồm false, 0, chuỗi rỗng, null, undefined, NaN và 0n; còn lại đều truthy, kể cả mảng rỗng và object rỗng. Một chi tiết hay gặp là NaN không bằng chính nó, nên dùng Number.isNaN để kiểm tra.",
+          "keywords": [
+            "=== không ép kiểu",
+            "null vs undefined",
+            "Falsy",
+            "NaN"
+          ],
+          "followups": [
+            "typeof null trả về gì?",
+            "Số thực trong JS có chính xác không (0.1 + 0.2)?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "tech-42",
+          "q": "Prototype và kế thừa trong JavaScript hoạt động thế nào? class có khác gì?",
+          "tips": [
+            "Mỗi object có liên kết prototype; tra cứu thuộc tính đi theo prototype chain.",
+            "class là cú pháp bọc quanh prototype."
+          ],
+          "sample": "Mỗi object trong JavaScript có một liên kết nội bộ tới một object khác gọi là prototype. Khi truy cập một thuộc tính mà object không có, engine đi tiếp lên chuỗi prototype cho đến khi tìm thấy hoặc hết chuỗi, nên các phương thức dùng chung được đặt ở prototype để các instance không phải sao chép. Từ khoá class của ES6 chỉ là cú pháp thuận tiện bên trên cơ chế này: extends thiết lập prototype chain, super gọi constructor của lớp cha. Hiểu prototype giúp giải thích vì sao có thể gọi arr.map hay obj.hasOwnProperty trên mọi mảng, object.",
+          "keywords": [
+            "Prototype chain",
+            "Tra cứu thuộc tính",
+            "class là cú pháp",
+            "extends/super"
+          ],
+          "followups": [
+            "Object.create dùng để làm gì?",
+            "Vì sao đặt method trên prototype thay vì trong constructor?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-43",
+          "q": "Khác nhau giữa map, filter, reduce, forEach? Chúng có thay đổi mảng gốc không?",
+          "tips": [
+            "map biến đổi từng phần tử, filter lọc, reduce gộp thành một giá trị, forEach chỉ lặp.",
+            "map/filter/reduce trả giá trị mới, không sửa mảng gốc."
+          ],
+          "sample": "map tạo mảng mới bằng cách áp một hàm lên từng phần tử; filter tạo mảng mới chỉ gồm các phần tử thoả điều kiện; reduce gộp cả mảng về một giá trị duy nhất, như tổng hay một object đếm; forEach chỉ lặp để thực hiện tác dụng phụ và không trả giá trị. Ba hàm map, filter, reduce không sửa mảng gốc nên phù hợp lối lập trình hàm. Ví dụ tính tổng tiền các đơn đã thanh toán: orders.filter(o=>o.paid).reduce((s,o)=>s+o.total,0). Lưu ý: dùng async/await trong forEach không chờ như mong đợi, nên dùng for...of hoặc Promise.all với map.",
+          "keywords": [
+            "map/filter/reduce/forEach",
+            "Không sửa mảng gốc",
+            "Ví dụ tổng tiền",
+            "async trong forEach"
+          ],
+          "followups": [
+            "Cài đặt groupBy bằng reduce thế nào?",
+            "sort có làm thay đổi mảng gốc không?"
+          ],
+          "lab": "js-07",
+          "level": "E"
+        },
+        {
+          "id": "tech-44",
+          "q": "Value type và reference type trong C# khác nhau thế nào? Stack và heap, boxing/unboxing là gì?",
+          "tips": [
+            "Value type (int, struct, enum) lưu giá trị trực tiếp, sao chép khi gán; reference type (class, string, array) lưu tham chiếu tới đối tượng trên heap.",
+            "Boxing: bọc value type thành object (tốn cấp phát).",
+            "string là reference type bất biến."
+          ],
+          "sample": "Value type như int, bool, struct, enum chứa trực tiếp giá trị, khi gán hay truyền tham số thì được sao chép. Reference type như class, array, string chứa tham chiếu tới đối tượng nằm trên heap, nên gán chỉ sao chép tham chiếu và hai biến cùng trỏ một đối tượng. Một cách hiểu đơn giản là value type thường nằm trên stack hoặc inline trong đối tượng chứa nó, còn đối tượng reference nằm trên heap và được GC dọn. Boxing là chuyển một value type sang object, tạo thêm đối tượng trên heap, còn unboxing là chuyển ngược lại; làm nhiều lần trong vòng lặp gây tốn bộ nhớ. string là reference type nhưng bất biến.",
+          "keywords": [
+            "Value copy vs reference",
+            "Stack/heap",
+            "Boxing/unboxing",
+            "string bất biến"
+          ],
+          "followups": [
+            "Truyền tham số với ref và out khác gì?",
+            "Khi nào chọn struct thay vì class?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-45",
+          "q": "async/await trong C# hoạt động thế nào? Task khác thread ra sao? Vì sao tránh .Result và .Wait()?",
+          "tips": [
+            "async/await giúp giải phóng thread trong lúc chờ I/O, không phải tạo thread mới.",
+            "Task đại diện cho một thao tác sẽ hoàn thành.",
+            ".Result/.Wait() chặn thread và có thể deadlock (SynchronizationContext)."
+          ],
+          "sample": "Với async/await, khi gặp await trên một thao tác I/O như gọi DB hay HTTP, phương thức tạm trả điều khiển và thread được giải phóng để phục vụ việc khác; khi I/O xong, phần còn lại của phương thức được tiếp tục. Nhờ vậy server xử lý được nhiều request đồng thời với ít thread hơn. Task là đối tượng đại diện cho một công việc sẽ hoàn thành, nó không đồng nghĩa với một thread mới. Gọi .Result hoặc .Wait() trên task sẽ chặn thread hiện tại và có thể gây deadlock trong môi trường có SynchronizationContext, nên nên đi async xuyên suốt (\"async all the way\"). Với việc tính toán nặng CPU mới cân nhắc Task.Run.",
+          "keywords": [
+            "Giải phóng thread khi chờ I/O",
+            "Task không phải thread",
+            "Tránh .Result/.Wait()",
+            "async all the way"
+          ],
+          "followups": [
+            "async void có vấn đề gì?",
+            "ConfigureAwait(false) dùng để làm gì?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-46",
+          "q": "Dependency Injection trong .NET là gì? Ba lifetime Transient, Scoped, Singleton khác nhau thế nào?",
+          "tips": [
+            "DI: đối tượng nhận phụ thuộc từ bên ngoài (thường qua constructor) thay vì tự new.",
+            "Lợi ích: lỏng khớp, dễ test, thay thế cài đặt.",
+            "Lifetime: Transient mỗi lần yêu cầu một instance; Scoped mỗi request HTTP; Singleton một cho cả ứng dụng."
+          ],
+          "sample": "Dependency Injection là kỹ thuật để một lớp nhận các phụ thuộc của nó từ bên ngoài, thường qua constructor, thay vì tự khởi tạo bằng new. Nhờ đó các lớp lỏng khớp hơn, dễ thay cài đặt và dễ viết unit test bằng cách truyền bản giả (mock). Trong ASP.NET Core, ta đăng ký dịch vụ vào container, ví dụ services.AddScoped<IOrderService, OrderService>(). Có ba lifetime: Transient tạo instance mới mỗi lần được yêu cầu, Scoped tạo một instance cho mỗi request, như DbContext, và Singleton chỉ một instance trong suốt vòng đời ứng dụng nên phải thread-safe. Cạm bẫy là Singleton giữ phụ thuộc Scoped.",
+          "keywords": [
+            "Constructor injection",
+            "Dễ test, lỏng khớp",
+            "Transient/Scoped/Singleton",
+            "Captive dependency"
+          ],
+          "followups": [
+            "Vì sao DbContext thường là Scoped?",
+            "Bạn mock một dependency khi test thế nào?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-47",
+          "q": "LINQ là gì? Deferred execution là gì? IEnumerable và IQueryable khác nhau thế nào?",
+          "tips": [
+            "LINQ: truy vấn dữ liệu bằng cú pháp thống nhất (Where, Select, GroupBy, OrderBy...).",
+            "Deferred execution: truy vấn chỉ chạy khi duyệt hoặc gọi ToList/Count.",
+            "IQueryable dịch thành SQL ở DB; IEnumerable lọc trong bộ nhớ."
+          ],
+          "sample": "LINQ cho phép truy vấn tập hợp, DB hay XML bằng một bộ toán tử thống nhất như Where, Select, GroupBy, OrderBy. Phần lớn truy vấn LINQ có deferred execution: câu truy vấn chỉ được thực thi khi duyệt kết quả hoặc gọi ToList, Count, First. IEnumerable thực thi trong bộ nhớ, còn IQueryable, như với Entity Framework, xây cây biểu thức rồi dịch sang SQL chạy trên DB. Do đó nếu gọi ToList() trước khi Where thì sẽ kéo cả bảng về bộ nhớ rồi mới lọc, rất tốn; nên lọc trên IQueryable trước, rồi mới materialize. Cũng cần chú ý vấn đề N+1 khi truy cập navigation property trong vòng lặp.",
+          "keywords": [
+            "Where/Select/GroupBy",
+            "Deferred execution",
+            "IEnumerable vs IQueryable",
+            "ToList sớm là nguy hiểm",
+            "N+1"
+          ],
+          "followups": [
+            "Include trong EF dùng để làm gì?",
+            "Select và SelectMany khác nhau thế nào?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-48",
+          "q": "Garbage Collector trong .NET hoạt động thế nào? Vì sao dùng using/IDisposable?",
+          "tips": [
+            "GC tự thu hồi bộ nhớ managed, chia generation 0/1/2.",
+            "Tài nguyên unmanaged (file, kết nối DB, socket) cần Dispose/using."
+          ],
+          "sample": "Garbage Collector của .NET tự động thu hồi bộ nhớ của các đối tượng managed không còn được tham chiếu. Heap được chia thành các thế hệ 0, 1 và 2: đối tượng mới ở thế hệ 0, sống sót qua lần dọn thì được thăng cấp, vì phần lớn đối tượng chết sớm nên dọn thế hệ 0 rất nhanh. GC chỉ lo bộ nhớ, không lo các tài nguyên bên ngoài như file handle, kết nối DB hay socket, và không biết chính xác khi nào chạy. Vì vậy các lớp giữ tài nguyên đó cài đặt IDisposable và ta dùng using để đảm bảo giải phóng ngay, kể cả khi có exception.",
+          "keywords": [
+            "Tự động thu hồi managed",
+            "Generation 0/1/2",
+            "Unmanaged cần Dispose",
+            "using"
+          ],
+          "followups": [
+            "Memory leak vẫn có thể xảy ra trong .NET không, ví dụ?",
+            "Finalizer khác Dispose thế nào?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-49",
+          "q": "So sánh == và === trong PHP, cùng các điểm cần chú ý khi viết PHP an toàn (PDO, password_hash).",
+          "tips": [
+            "=== so sánh kiểu và giá trị; == ép kiểu.",
+            "Dùng PDO prepared statement; password_hash/password_verify; htmlspecialchars khi xuất; kiểm tra upload."
+          ],
+          "sample": "Trong PHP, == so sánh sau khi ép kiểu nên có thể cho kết quả bất ngờ, còn === so sánh cả kiểu và giá trị, nên ưu tiên dùng ===. Để viết PHP an toàn, mình dùng PDO với prepared statement thay vì nối chuỗi SQL để tránh SQL Injection, lưu mật khẩu bằng password_hash và kiểm tra bằng password_verify, escape đầu ra bằng htmlspecialchars để chống XSS, validate và giới hạn loại, kích thước file khi upload, và tắt hiển thị lỗi chi tiết trên môi trường production. Với framework như Laravel, nhiều việc này đã được hỗ trợ sẵn.",
+          "keywords": [
+            "=== trong PHP",
+            "PDO prepared statement",
+            "password_hash",
+            "htmlspecialchars",
+            "Upload an toàn"
+          ],
+          "followups": [
+            "Session trong PHP hoạt động thế nào?",
+            "include và require khác nhau thế nào?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-50",
+          "q": "Quy trình làm việc với Git trong nhóm: branch, pull request, merge và rebase khác nhau thế nào? Xử lý conflict ra sao?",
+          "tips": [
+            "Quy trình: tạo nhánh từ main, commit nhỏ, push, pull request, review, merge.",
+            "merge giữ lịch sử và tạo merge commit; rebase viết lại lịch sử tuyến tính (không rebase nhánh đã chia sẻ).",
+            "Conflict: mở file, chọn nội dung đúng, test, commit."
+          ],
+          "sample": "Trong nhóm mình tạo một nhánh riêng cho mỗi task từ nhánh chính, commit nhỏ với thông điệp rõ ràng, push lên và mở pull request để đồng đội review trước khi merge. Merge giữ nguyên lịch sử và tạo một merge commit; rebase đặt lại các commit của mình lên đầu nhánh đích để lịch sử thẳng hơn, nhưng không rebase nhánh đã chia sẻ cho người khác. Khi có conflict, Git đánh dấu các đoạn xung đột trong file; mình mở ra, hiểu thay đổi của cả hai bên, chọn nội dung đúng, chạy lại test rồi commit. Nếu lỡ commit nhầm, dùng git revert để hoàn tác an toàn trên nhánh chung.",
+          "keywords": [
+            "Feature branch",
+            "Pull request + review",
+            "Merge vs rebase",
+            "Giải quyết conflict",
+            "revert"
+          ],
+          "followups": [
+            "git reset và git revert khác nhau thế nào?",
+            "Cherry-pick dùng khi nào?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-51",
+          "q": "Khi nào dùng git stash, git revert, git reset? Làm sao hoàn tác một commit đã push?",
+          "tips": [
+            "stash: cất thay đổi chưa commit; reset: di chuyển HEAD/viết lại lịch sử (nguy hiểm khi đã push); revert: tạo commit mới đảo ngược."
+          ],
+          "sample": "git stash cất tạm các thay đổi chưa commit để chuyển nhánh, sau đó git stash pop lấy lại. git reset di chuyển con trỏ nhánh về commit khác; với --hard sẽ mất các thay đổi chưa lưu và viết lại lịch sử, nên chỉ dùng cho commit local chưa push. Với commit đã push lên nhánh chung, cách an toàn là git revert, tạo một commit mới đảo ngược nội dung commit cũ mà không sửa lịch sử của người khác. Nếu lỡ làm mất commit, có thể tìm lại bằng git reflog.",
+          "keywords": [
+            "stash",
+            "reset (cục bộ)",
+            "revert (đã push)",
+            "reflog"
+          ],
+          "followups": [
+            "Force push có rủi ro gì?",
+            "Làm sao tìm commit gây lỗi?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-52",
+          "q": "Các lệnh Linux cơ bản bạn dùng khi kiểm tra một server? Giải thích quyền chmod 755.",
+          "tips": [
+            "Nhóm lệnh: ls, cd, grep, tail -f, ps, top, df, du, systemctl, curl, ssh.",
+            "chmod: r=4, w=2, x=1; ba nhóm owner/group/others."
+          ],
+          "sample": "Khi kiểm tra server mình thường dùng tail -f để xem log theo thời gian thực, grep để lọc dòng lỗi, ps hoặc top để xem tiến trình và tài nguyên CPU, RAM, df và du để xem dung lượng đĩa, systemctl status để kiểm tra dịch vụ, và curl để thử gọi API. Về quyền, mỗi file có ba nhóm owner, group, others, mỗi nhóm có r=4, w=2, x=1. chmod 755 nghĩa là owner có 7 = đọc, ghi, chạy; group và others có 5 = đọc và chạy, tức rwxr-xr-x. Không nên chmod 777 cho file trên server thật vì ai cũng ghi được.",
+          "keywords": [
+            "tail/grep/ps/top/df",
+            "systemctl, curl",
+            "chmod r=4 w=2 x=1",
+            "755 = rwxr-xr-x",
+            "Tránh 777"
+          ],
+          "followups": [
+            "Tìm tiến trình đang chiếm cổng 8080 thế nào?",
+            "Khác biệt giữa kill và kill -9?"
+          ],
+          "lab": "js-36",
+          "level": "M"
+        },
+        {
+          "id": "tech-53",
+          "q": "Điều gì xảy ra khi bạn gõ một URL vào trình duyệt rồi nhấn Enter?",
+          "tips": [
+            "Chuỗi: DNS, TCP (3-way handshake), TLS, HTTP request, server xử lý, response, render.",
+            "Nhắc cache, load balancer."
+          ],
+          "sample": "Trước hết trình duyệt phân giải tên miền thành địa chỉ IP qua DNS, có thể lấy từ cache. Sau đó mở kết nối TCP với bắt tay ba bước, và nếu là HTTPS thì thực hiện thêm TLS handshake. Trình duyệt gửi HTTP request; request có thể đi qua CDN hoặc load balancer rồi tới web server và ứng dụng, ứng dụng xử lý, có thể truy vấn database hoặc cache, rồi trả về HTTP response. Trình duyệt nhận HTML, phân tích, tải thêm CSS, JavaScript, hình ảnh và render trang. Mỗi bước đều có thể là điểm gây chậm, nên ta hay dùng cache và CDN để giảm.",
+          "keywords": [
+            "DNS",
+            "TCP handshake",
+            "TLS",
+            "HTTP request/response",
+            "Render"
+          ],
+          "followups": [
+            "DNS dùng giao thức/cổng nào?",
+            "Keep-alive có tác dụng gì?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-54",
+          "q": "TCP và UDP khác nhau thế nào? Địa chỉ IP, subnet mask và CIDR là gì?",
+          "tips": [
+            "TCP: hướng kết nối, đáng tin cậy, có thứ tự; UDP: không kết nối, nhanh, có thể mất gói (video, DNS, game).",
+            "CIDR /24 = 24 bit mạng, 256 địa chỉ (254 host khả dụng)."
+          ],
+          "sample": "TCP là giao thức hướng kết nối, có bắt tay, đảm bảo dữ liệu đến đủ, đúng thứ tự và truyền lại gói mất; dùng cho web, email. UDP không thiết lập kết nối và không đảm bảo, nên có độ trễ thấp hơn, hợp với streaming, game, DNS. Địa chỉ IPv4 gồm 32 bit; subnet mask cho biết phần nào là mạng, phần nào là host, và CIDR viết gọn bằng số bit mạng. Ví dụ 192.168.1.0/24 có 8 bit host nên 256 địa chỉ, trừ địa chỉ mạng và broadcast còn 254 host khả dụng.",
+          "keywords": [
+            "TCP tin cậy",
+            "UDP nhanh",
+            "CIDR",
+            "/24 có 254 host"
+          ],
+          "followups": [
+            "Cổng mặc định của HTTP, HTTPS, SSH?",
+            "NAT làm gì?"
+          ],
+          "lab": "js-35",
+          "level": "M"
+        },
+        {
+          "id": "tech-55",
+          "q": "Agile và Scrum là gì? Các vai trò và sự kiện trong Scrum?",
+          "tips": [
+            "Agile: lặp ngắn, phản hồi sớm; Scrum là một framework.",
+            "Vai trò: Product Owner, Scrum Master, Dev team. Sự kiện: Sprint, Planning, Daily, Review, Retrospective."
+          ],
+          "sample": "Agile là cách làm phần mềm theo các vòng lặp ngắn, giao sản phẩm chạy được sớm và thường xuyên, chấp nhận thay đổi yêu cầu. Scrum là một framework Agile phổ biến với ba vai trò: Product Owner quản lý backlog và ưu tiên, Scrum Master giúp nhóm theo đúng quy trình và gỡ vướng mắc, và Development Team thực hiện. Công việc diễn ra trong các Sprint thường 1–4 tuần, gồm Sprint Planning chọn việc, Daily Scrum cập nhật hằng ngày, Sprint Review demo cho các bên liên quan và Retrospective rút kinh nghiệm. Nhờ đó nhóm phản hồi nhanh với thay đổi.",
+          "keywords": [
+            "Vòng lặp ngắn",
+            "PO/SM/Dev team",
+            "Sprint, Daily, Review, Retro",
+            "Backlog"
+          ],
+          "followups": [
+            "Definition of Done là gì?",
+            "Story point dùng để làm gì?"
+          ],
+          "level": "E"
+        },
+        {
+          "id": "tech-56",
+          "q": "Các loại kiểm thử phần mềm: unit test, integration test, e2e. Test pyramid là gì?",
+          "tips": [
+            "Unit: kiểm thử một đơn vị nhỏ, nhanh, nhiều; integration: nhiều thành phần cùng chạy; e2e: toàn bộ luồng, chậm, ít.",
+            "Mock/stub; test độc lập, lặp lại được."
+          ],
+          "sample": "Unit test kiểm thử một đơn vị nhỏ như một hàm hay lớp, tách khỏi phụ thuộc bên ngoài bằng mock hoặc stub, chạy rất nhanh. Integration test kiểm tra nhiều thành phần phối hợp, ví dụ API với database thật. End-to-end test mô phỏng người dùng đi qua toàn bộ luồng, chậm và dễ mong manh hơn. Kim tự tháp kiểm thử khuyên nên có nhiều unit test ở đáy, ít hơn integration test ở giữa và rất ít e2e ở đỉnh. Một test tốt cần độc lập, lặp lại được và có tên cho biết đang kiểm tra điều gì. Khi sửa lỗi, mình thường viết test tái hiện lỗi trước để tránh lỗi quay lại.",
+          "keywords": [
+            "Unit/integration/e2e",
+            "Test pyramid",
+            "Mock/stub",
+            "Test độc lập"
+          ],
+          "followups": [
+            "TDD là gì?",
+            "Code coverage 100% có đảm bảo không có lỗi không?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-57",
+          "q": "Code review có mục đích gì? Bạn xem xét những gì khi review code của đồng nghiệp?",
+          "tips": [
+            "Mục đích: chất lượng, chia sẻ kiến thức, thống nhất chuẩn.",
+            "Checklist: đúng yêu cầu, edge case, đọc dễ hiểu, test, bảo mật, hiệu năng, trùng lặp.",
+            "Thái độ: góp ý vào code, không vào người."
+          ],
+          "sample": "Code review giúp phát hiện lỗi sớm, giữ chuẩn code chung và chia sẻ kiến thức trong nhóm. Khi review mình kiểm tra trước hết code có làm đúng yêu cầu không và xử lý các trường hợp biên, lỗi và dữ liệu rỗng chưa; sau đó là khả năng đọc hiểu như đặt tên và độ dài hàm, có test đi kèm không, có vấn đề bảo mật như nối chuỗi SQL hay lộ thông tin nhạy cảm, và hiệu năng như truy vấn trong vòng lặp. Mình góp ý lịch sự, nêu lý do và gợi ý cách sửa, phân biệt rõ điều bắt buộc với đề xuất, và ghi nhận điểm tốt.",
+          "keywords": [
+            "Đúng yêu cầu, edge case",
+            "Dễ đọc, test",
+            "Bảo mật, hiệu năng",
+            "Thái độ xây dựng"
+          ],
+          "followups": [
+            "Bạn không đồng ý với kết quả review của người khác thì sao?",
+            "PR quá lớn thì xử lý thế nào?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "tech-58",
+          "q": "Monolith và microservices khác nhau thế nào? Ưu nhược điểm và khi nào nên chọn?",
+          "tips": [
+            "Monolith: một khối triển khai; microservices: nhiều dịch vụ nhỏ, triển khai độc lập.",
+            "Microservices: scale độc lập, đội độc lập, nhưng phức tạp (mạng, dữ liệu phân tán, giám sát).",
+            "Gợi ý: bắt đầu monolith có module rõ ràng."
+          ],
+          "sample": "Monolith là toàn bộ ứng dụng đóng gói và triển khai như một khối: đơn giản để phát triển, test và vận hành lúc đầu, giao dịch DB dễ. Microservices tách thành nhiều dịch vụ nhỏ theo nghiệp vụ, mỗi dịch vụ triển khai và mở rộng độc lập, các nhóm làm việc song song và có thể chọn công nghệ riêng. Đổi lại là độ phức tạp tăng: giao tiếp qua mạng có thể lỗi hoặc chậm, dữ liệu phân tán nên khó đảm bảo nhất quán, cần giám sát, log tập trung và CI/CD tốt. Với nhóm nhỏ hoặc sản phẩm mới, mình ưu tiên monolith chia module rõ ràng; khi quy mô và tổ chức đủ lớn mới tách dần.",
+          "keywords": [
+            "Monolith đơn giản",
+            "Microservices scale độc lập",
+            "Độ phức tạp phân tán",
+            "Chọn theo quy mô"
+          ],
+          "followups": [
+            "Các service giao tiếp với nhau bằng cách nào?",
+            "Giao dịch xuyên nhiều service xử lý ra sao?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "tech-59",
+          "q": "Cache là gì? Redis dùng để làm gì? Các chiến lược cache và vấn đề cache invalidation?",
+          "tips": [
+            "Cache lưu kết quả tính toán/đọc tốn kém ở nơi nhanh hơn (bộ nhớ).",
+            "Redis: key-value in-memory, TTL, nhiều kiểu dữ liệu; dùng cho cache, session, rate limit, queue nhẹ.",
+            "Cache-aside; TTL; invalidate khi dữ liệu đổi; cache stampede."
+          ],
+          "sample": "Cache lưu tạm kết quả của các thao tác tốn kém để lần sau trả nhanh hơn, giảm tải cho database. Redis là kho key-value lưu trong bộ nhớ, rất nhanh, hỗ trợ TTL và nhiều kiểu dữ liệu như string, hash, list, set, sorted set, thường dùng cho cache, session, rate limiting và bảng xếp hạng. Chiến lược phổ biến là cache-aside: đọc cache trước, miss thì đọc DB rồi ghi vào cache kèm TTL; khi dữ liệu thay đổi thì xoá hoặc cập nhật key. Khó nhất là giữ cache nhất quán với DB và tránh cache stampede khi nhiều request cùng miss một key hết hạn; có thể khoá hoặc đặt TTL ngẫu nhiên.",
+          "keywords": [
+            "Giảm tải DB",
+            "Redis in-memory + TTL",
+            "Cache-aside",
+            "Invalidation",
+            "Stampede"
+          ],
+          "followups": [
+            "Dữ liệu nào không nên cache?",
+            "Redis mất điện thì dữ liệu thế nào?"
+          ],
+          "lab": "js-22",
+          "level": "H"
+        },
+        {
+          "id": "tech-60",
+          "q": "Load balancer, horizontal scaling và vertical scaling là gì? Làm sao thiết kế ứng dụng để scale ngang?",
+          "tips": [
+            "Vertical: tăng cấu hình máy; horizontal: thêm nhiều máy.",
+            "Scale ngang cần ứng dụng stateless, session ở Redis/DB, load balancer phân phối."
+          ],
+          "sample": "Vertical scaling là nâng cấu hình một máy như thêm CPU, RAM, đơn giản nhưng có giới hạn và vẫn là điểm lỗi duy nhất. Horizontal scaling là thêm nhiều máy chạy cùng ứng dụng, đứng sau một load balancer phân phối request theo thuật toán như round robin và kiểm tra health để loại bỏ node lỗi. Để scale ngang, ứng dụng nên stateless: không giữ session trong bộ nhớ của từng máy mà lưu ở Redis hoặc DB dùng chung, file upload lưu ở kho lưu trữ chung, và cấu hình đưa ra ngoài. Database thường là điểm nghẽn tiếp theo nên cần read replica, cache hoặc phân mảnh.",
+          "keywords": [
+            "Vertical vs horizontal",
+            "Load balancer + health check",
+            "Stateless",
+            "Session dùng chung",
+            "DB là điểm nghẽn"
+          ],
+          "followups": [
+            "Sticky session là gì và có nhược điểm gì?",
+            "Read replica có độ trễ đồng bộ thì xử lý thế nào?"
+          ],
+          "level": "H"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "Live coding",
+      "desc": "Giải bài code trên bảng hoặc máy: vừa viết vừa nói to cách nghĩ, nêu độ phức tạp và kiểm tra bằng ví dụ.",
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "code-01",
+          "q": "Two Sum. Cho mảng số nguyên nums và số target, trả về chỉ số của hai phần tử có tổng bằng target. Mỗi bài có đúng một đáp án và không dùng một phần tử hai lần. Ví dụ: nums = [2,7,11,15], target = 9 -> [0,1].",
+          "tips": [
+            "Nói ngay cách vét cạn hai vòng lặp O(n²), rồi cải tiến.",
+            "Dùng hash map lưu giá trị đã gặp và chỉ số: O(n) thời gian, O(n) bộ nhớ.",
+            "Nêu các trường hợp biên: mảng rỗng, phần tử trùng, số âm."
+          ],
+          "sample": "Cách đơn giản là hai vòng lặp kiểm tra mọi cặp, O(n²). Để nhanh hơn, mình duyệt một lần và dùng Map lưu giá trị đã gặp cùng chỉ số của nó. Ở mỗi phần tử x, cần tìm target - x; nếu đã có trong Map thì trả về cặp chỉ số, nếu chưa thì lưu x vào Map. Độ phức tạp O(n) thời gian và O(n) bộ nhớ. Cách này xử lý được cả số âm và phần tử trùng, vì mình kiểm tra trước rồi mới lưu nên không dùng một phần tử hai lần.\n\nfunction twoSum(nums,target){const seen=new Map();for(let i=0;i<nums.length;i++){const need=target-nums[i];if(seen.has(need))return [seen.get(need),i];seen.set(nums[i],i);}return [];}",
+          "keywords": [
+            "Hash map",
+            "Tìm target - x",
+            "O(n) thời gian",
+            "Không dùng lại phần tử"
+          ],
+          "followups": [
+            "Nếu mảng đã sắp xếp thì có cách dùng ít bộ nhớ hơn không?",
+            "Nếu có nhiều đáp án thì sửa thế nào?"
+          ],
+          "lab": "js-04",
+          "level": "E"
+        },
+        {
+          "id": "code-02",
+          "q": "Ngoặc hợp lệ. Cho chuỗi chỉ chứa các ký tự ( ) [ ] { }. Kiểm tra chuỗi có hợp lệ không, tức mỗi ngoặc mở có ngoặc đóng đúng loại và đúng thứ tự. Ví dụ: \"{[()]}\" -> true; \"(]\" -> false.",
+          "tips": [
+            "Gợi ý dùng stack.",
+            "Gặp ngoặc mở thì push; gặp ngoặc đóng thì pop và so khớp.",
+            "Cuối cùng stack phải rỗng; O(n).",
+            "Trường hợp biên: chuỗi chỉ có ngoặc đóng, chuỗi dư ngoặc mở."
+          ],
+          "sample": "Mình dùng một stack. Duyệt từng ký tự: nếu là ngoặc mở thì push vào stack; nếu là ngoặc đóng thì pop phần tử trên cùng và kiểm tra có đúng loại tương ứng không, nếu stack rỗng hoặc sai loại thì trả false ngay. Duyệt xong, chuỗi hợp lệ chỉ khi stack rỗng, vì nếu còn thì có ngoặc mở chưa được đóng. Độ phức tạp O(n) thời gian và O(n) bộ nhớ trong trường hợp xấu nhất.\n\nfunction isValid(s){const pairs={')':'(',']':'[','}':'{'};const st=[];for(const c of s){if(c==='('||c==='['||c==='{')st.push(c);else{if(st.pop()!==pairs[c])return false;}}return st.length===0;}",
+          "keywords": [
+            "Stack",
+            "Push ngoặc mở, pop khi đóng",
+            "Stack rỗng cuối cùng",
+            "O(n)"
+          ],
+          "followups": [
+            "Mở rộng cho chuỗi có ký tự khác ngoặc?",
+            "Có thể tính độ dài chuỗi hợp lệ dài nhất không?"
+          ],
+          "lab": "js-10",
+          "level": "E"
+        },
+        {
+          "id": "code-03",
+          "q": "Anagram. Cho hai chuỗi a và b, kiểm tra b có phải là hoán vị các ký tự của a không. Ví dụ: \"listen\", \"silent\" -> true; \"abc\", \"abd\" -> false.",
+          "tips": [
+            "Cách 1: sắp xếp hai chuỗi rồi so sánh, O(n log n).",
+            "Cách 2: đếm tần suất ký tự bằng map, O(n).",
+            "Kiểm tra độ dài trước để loại sớm."
+          ],
+          "sample": "Mình đếm số lần xuất hiện của từng ký tự. Trước hết nếu độ dài hai chuỗi khác nhau thì trả false ngay. Sau đó duyệt chuỗi a để tăng bộ đếm, duyệt chuỗi b để giảm; nếu gặp ký tự mà bộ đếm đang bằng 0 thì b có ký tự thừa nên trả false. Vì hai chuỗi cùng độ dài, nếu không có ký tự nào âm thì toàn bộ bộ đếm về 0. Độ phức tạp O(n), bộ nhớ O(k) với k là số ký tự khác nhau. Cách đơn giản hơn nhưng chậm hơn là sort hai chuỗi rồi so sánh, O(n log n).\n\nfunction isAnagram(a,b){if(a.length!==b.length)return false;const cnt={};for(const c of a)cnt[c]=(cnt[c]||0)+1;for(const c of b){if(!cnt[c])return false;cnt[c]--;}return true;}",
+          "keywords": [
+            "Đếm tần suất",
+            "Kiểm tra độ dài trước",
+            "O(n)",
+            "Phương án sort O(n log n)"
+          ],
+          "followups": [
+            "Có phân biệt hoa thường và khoảng trắng không?",
+            "Với Unicode thì sao?"
+          ],
+          "lab": "js-11",
+          "level": "E"
+        },
+        {
+          "id": "code-04",
+          "q": "Tìm kiếm nhị phân. Cho mảng số nguyên đã sắp xếp tăng dần và một giá trị x, trả về chỉ số của x hoặc -1 nếu không có. Yêu cầu O(log n).",
+          "tips": [
+            "Hai con trỏ lo, hi; so sánh với phần tử giữa.",
+            "Cẩn thận điều kiện lặp lo <= hi và cập nhật mid ± 1 để không lặp vô hạn.",
+            "Tính mid = lo + floor((hi - lo)/2)."
+          ],
+          "sample": "Mình giữ hai con trỏ lo và hi bao quanh vùng còn có thể chứa x. Mỗi vòng lặp lấy mid ở giữa: nếu arr[mid] bằng x thì trả mid, nếu nhỏ hơn x thì x chỉ có thể nằm bên phải nên lo = mid + 1, ngược lại hi = mid - 1. Vòng lặp chạy khi lo <= hi, hết vùng mà chưa thấy thì trả -1. Mỗi bước loại một nửa nên O(log n), bộ nhớ O(1). Lỗi hay gặp là dùng lo < hi gây bỏ sót phần tử cuối, hoặc quên cộng trừ 1 gây lặp vô hạn.\n\nfunction binarySearch(arr,x){let lo=0,hi=arr.length-1;while(lo<=hi){const mid=lo+Math.floor((hi-lo)/2);if(arr[mid]===x)return mid;if(arr[mid]<x)lo=mid+1;else hi=mid-1;}return -1;}",
+          "keywords": [
+            "Hai con trỏ",
+            "So sánh mid",
+            "lo <= hi",
+            "O(log n)"
+          ],
+          "followups": [
+            "Sửa để tìm vị trí xuất hiện đầu tiên khi có phần tử trùng?",
+            "Nếu mảng được xoay thì sao?"
+          ],
+          "lab": "js-09",
+          "level": "E"
+        },
+        {
+          "id": "code-05",
+          "q": "Tổng mảng con lớn nhất (Kadane). Cho mảng số nguyên (có thể âm), tìm tổng lớn nhất của một mảng con liên tiếp. Ví dụ: [-2,1,-3,4,-1,2,1,-5,4] -> 6 (mảng con [4,-1,2,1]).",
+          "tips": [
+            "Ý tưởng quy hoạch động: cur = max(a[i], cur + a[i]).",
+            "Giữ best là giá trị lớn nhất từng thấy; O(n) thời gian, O(1) bộ nhớ.",
+            "Chú ý mảng toàn số âm: kết quả là số âm lớn nhất, nên khởi tạo bằng phần tử đầu."
+          ],
+          "sample": "Tại mỗi vị trí, mình quyết định hoặc nối thêm phần tử hiện tại vào mảng con đang có, hoặc bắt đầu mảng con mới từ chính nó, tuỳ cái nào lớn hơn: cur = max(a[i], cur + a[i]). Đồng thời cập nhật best là giá trị lớn nhất cur từng đạt được. Chỉ duyệt một lần nên O(n) thời gian và O(1) bộ nhớ. Điều cần cẩn thận là mảng toàn số âm: nếu khởi tạo best = 0 thì sai, nên khởi tạo cả cur và best bằng phần tử đầu tiên, khi đó với [-3,-1,-2] kết quả đúng là -1.\n\nfunction maxSubArray(a){let best=a[0],cur=a[0];for(let i=1;i<a.length;i++){cur=Math.max(a[i],cur+a[i]);best=Math.max(best,cur);}return best;}",
+          "keywords": [
+            "Quy hoạch động",
+            "cur = max(a[i], cur + a[i])",
+            "O(n), O(1)",
+            "Mảng toàn số âm"
+          ],
+          "followups": [
+            "Làm sao trả thêm vị trí bắt đầu và kết thúc?",
+            "Nếu yêu cầu mảng con không rỗng và có thể rỗng thì khác gì?"
+          ],
+          "lab": "js-13",
+          "level": "M"
+        },
+        {
+          "id": "code-06",
+          "q": "Trộn hai mảng đã sắp xếp. Cho hai mảng số nguyên tăng dần a và b, trả về một mảng mới tăng dần chứa mọi phần tử của cả hai. Ví dụ: [1,3,5] và [2,4,6,8] -> [1,2,3,4,5,6,8].",
+          "tips": [
+            "Hai con trỏ, lấy phần tử nhỏ hơn mỗi bước.",
+            "Đừng quên đẩy phần dư của mảng còn lại.",
+            "O(n + m); đây chính là bước \"merge\" của merge sort."
+          ],
+          "sample": "Mình dùng hai con trỏ i và j, mỗi con trỏ ở đầu một mảng. Ở mỗi bước so sánh a[i] với b[j], lấy phần tử nhỏ hơn đưa vào kết quả rồi tăng con trỏ tương ứng; khi bằng nhau lấy bên a trước để giữ tính ổn định. Khi một mảng hết thì chép nốt phần còn lại của mảng kia vì nó đã được sắp xếp. Độ phức tạp O(n + m) thời gian và O(n + m) bộ nhớ cho mảng kết quả. Cách nối rồi sort cho O(k log k) nên chậm hơn.\n\nfunction mergeSorted(a,b){const r=[];let i=0,j=0;while(i<a.length&&j<b.length)r.push(a[i]<=b[j]?a[i++]:b[j++]);while(i<a.length)r.push(a[i++]);while(j<b.length)r.push(b[j++]);return r;}",
+          "keywords": [
+            "Hai con trỏ",
+            "Lấy nhỏ hơn",
+            "Chép phần dư",
+            "O(n+m)"
+          ],
+          "followups": [
+            "Nếu phải trộn tại chỗ vào mảng a có đủ chỗ trống thì làm thế nào?",
+            "Trộn k mảng đã sắp xếp thì sao?"
+          ],
+          "lab": "js-14",
+          "level": "E"
+        },
+        {
+          "id": "code-07",
+          "q": "Chuỗi đối xứng (palindrome). Kiểm tra một chuỗi có đọc xuôi ngược giống nhau không, bỏ qua dấu câu, khoảng trắng và phân biệt hoa thường. Ví dụ: \"A man, a plan, a canal: Panama\" -> true.",
+          "tips": [
+            "Chuẩn hoá chuỗi (chữ thường, bỏ ký tự không phải chữ/số).",
+            "Hai con trỏ từ hai đầu so sánh vào giữa; O(n).",
+            "Hỏi lại yêu cầu: chuỗi rỗng coi là palindrome?"
+          ],
+          "sample": "Đầu tiên mình chuẩn hoá chuỗi: chuyển về chữ thường và bỏ mọi ký tự không phải chữ hoặc số. Sau đó dùng hai con trỏ, một từ đầu một từ cuối, so sánh từng cặp ký tự rồi di chuyển vào giữa; nếu có cặp nào khác nhau thì trả false, gặp nhau thì true. Độ phức tạp O(n). Chuỗi rỗng hoặc một ký tự mình coi là palindrome. Nếu cần tiết kiệm bộ nhớ có thể không tạo chuỗi mới mà bỏ qua ký tự không hợp lệ ngay trong lúc dịch hai con trỏ.\n\nfunction isPalindrome(s){const t=s.toLowerCase().replace(/[^a-z0-9]/g,'');let i=0,j=t.length-1;while(i<j){if(t[i++]!==t[j--])return false;}return true;}",
+          "keywords": [
+            "Chuẩn hoá chuỗi",
+            "Hai con trỏ",
+            "O(n)",
+            "Chuỗi rỗng"
+          ],
+          "followups": [
+            "Với tiếng Việt có dấu thì xử lý ra sao?",
+            "Có cách không tạo chuỗi mới không?"
+          ],
+          "lab": "js-02",
+          "level": "E"
+        },
+        {
+          "id": "code-08",
+          "q": "Fibonacci với memoization. Viết hàm fib(n) trả về số Fibonacci thứ n (fib(0)=0, fib(1)=1) và giải thích vì sao cách đệ quy thuần chậm. Ví dụ: fib(10) -> 55.",
+          "tips": [
+            "Đệ quy thuần O(2^n) do tính lặp lại.",
+            "Memoization lưu kết quả đã tính -> O(n).",
+            "Phương án lặp O(n) thời gian, O(1) bộ nhớ."
+          ],
+          "sample": "Đệ quy thuần fib(n) = fib(n-1) + fib(n-2) tính lại các giá trị con rất nhiều lần nên độ phức tạp O(2^n). Mình thêm memoization: lưu kết quả của mỗi n đã tính vào một đối tượng, lần sau gặp lại thì trả luôn, nên mỗi giá trị chỉ tính một lần, O(n) thời gian và O(n) bộ nhớ. Nếu muốn tiết kiệm bộ nhớ có thể dùng vòng lặp chỉ giữ hai giá trị gần nhất, O(1) bộ nhớ. Cũng cần lưu ý đệ quy sâu với n rất lớn có thể tràn stack.\n\nfunction fib(n,memo={}){if(n<2)return n;if(memo[n])return memo[n];return memo[n]=fib(n-1,memo)+fib(n-2,memo);}",
+          "keywords": [
+            "Đệ quy O(2^n)",
+            "Memoization",
+            "O(n)",
+            "Bản lặp O(1) bộ nhớ"
+          ],
+          "followups": [
+            "Tính fib(100) có gì cần lưu ý?",
+            "Làm sao tính trong O(log n)?"
+          ],
+          "lab": "js-12",
+          "level": "M"
+        },
+        {
+          "id": "code-09",
+          "q": "MinStack. Thiết kế stack hỗ trợ push, pop và getMin (lấy giá trị nhỏ nhất hiện có) đều trong O(1).",
+          "tips": [
+            "Dùng thêm một stack phụ lưu min tại mỗi thời điểm.",
+            "Mỗi lần push cập nhật min = min(x, min hiện tại); pop thì pop cả hai."
+          ],
+          "sample": "Mình dùng hai stack song song. Stack chính lưu giá trị; stack phụ lưu giá trị nhỏ nhất tính đến mỗi vị trí. Khi push x, đẩy x vào stack chính và đẩy min(x, đỉnh stack phụ) vào stack phụ. Khi pop, pop cả hai stack. getMin chỉ cần đọc đỉnh stack phụ. Mọi thao tác O(1), đánh đổi là dùng thêm O(n) bộ nhớ. Có thể tối ưu bằng cách chỉ đẩy vào stack phụ khi gặp giá trị nhỏ hơn hoặc bằng min hiện tại.\n\nclass MinStack{constructor(){this.s=[];this.m=[];}push(x){this.s.push(x);this.m.push(this.m.length?Math.min(x,this.m[this.m.length-1]):x);}pop(){this.m.pop();return this.s.pop();}getMin(){return this.m[this.m.length-1];}}",
+          "keywords": [
+            "Stack phụ lưu min",
+            "O(1) mọi thao tác",
+            "Đánh đổi bộ nhớ"
+          ],
+          "followups": [
+            "Có cách dùng O(1) bộ nhớ phụ không?",
+            "Làm tương tự cho getMax?"
+          ],
+          "lab": "js-20",
+          "level": "M"
+        },
+        {
+          "id": "code-10",
+          "q": "Lương cao thứ hai (SQL). Bảng employees(id, name, salary). Viết truy vấn trả về mức lương cao thứ hai (khác lương cao nhất). Nếu không có thì trả NULL.",
+          "tips": [
+            "Cách 1: MAX với điều kiện nhỏ hơn MAX.",
+            "Cách 2: DENSE_RANK() hoặc OFFSET 1 với DISTINCT.",
+            "Nói rõ NULL khi không có lương thứ hai và xử lý lương trùng."
+          ],
+          "sample": "Cách đơn giản nhất là lấy MAX của những lương nhỏ hơn lương cao nhất. Truy vấn trả về NULL tự nhiên nếu không tồn tại lương thứ hai, và xử lý đúng khi nhiều người cùng lương cao nhất vì ta so sánh theo giá trị chứ không theo số dòng. Cách khác là dùng hàm cửa sổ DENSE_RANK() trên salary giảm dần rồi lấy hạng 2, hoặc SELECT DISTINCT salary ORDER BY salary DESC rồi OFFSET 1 (bọc thêm một lớp để ra NULL khi không có).\n\nSELECT MAX(salary) AS second_salary\nFROM employees\nWHERE salary < (SELECT MAX(salary) FROM employees);",
+          "keywords": [
+            "MAX + subquery",
+            "DENSE_RANK",
+            "Xử lý lương trùng",
+            "NULL khi không có"
+          ],
+          "followups": [
+            "Mở rộng cho lương cao thứ N?",
+            "Khác nhau giữa RANK và DENSE_RANK?"
+          ],
+          "lab": "sql-15",
+          "level": "M"
+        },
+        {
+          "id": "code-11",
+          "q": "Tìm bản ghi trùng (SQL). Bảng users(id, email). Tìm các email xuất hiện nhiều hơn một lần và số lần xuất hiện.",
+          "tips": [
+            "GROUP BY cột cần kiểm tra, HAVING COUNT(*) > 1.",
+            "Muốn xem cả các dòng trùng: JOIN lại hoặc dùng ROW_NUMBER().",
+            "Có thể nhắc tạo UNIQUE constraint để ngăn trùng từ gốc."
+          ],
+          "sample": "Mình nhóm theo email rồi dùng HAVING COUNT(*) > 1 để chỉ giữ các nhóm có nhiều hơn một dòng, kèm số lần xuất hiện. Nếu cần xem hoặc xoá chi tiết các dòng trùng, mình dùng ROW_NUMBER() PARTITION BY email để đánh số trong từng nhóm rồi giữ dòng số 1, xoá các dòng còn lại. Về lâu dài nên thêm ràng buộc UNIQUE trên email, và chuẩn hoá chữ hoa thường trước khi so sánh để tránh bỏ sót.\n\nSELECT email, COUNT(*) AS so_lan\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;",
+          "keywords": [
+            "GROUP BY + HAVING",
+            "COUNT(*) > 1",
+            "ROW_NUMBER để xoá trùng",
+            "UNIQUE constraint"
+          ],
+          "followups": [
+            "Xoá các bản ghi trùng nhưng giữ lại một bản?",
+            "Trùng theo cặp (họ, tên) thì sửa thế nào?"
+          ],
+          "lab": "sql-17",
+          "level": "M"
+        },
+        {
+          "id": "code-12",
+          "q": "Lương cao nhất mỗi phòng ban (SQL). Bảng employees(id, name, department_id, salary). Liệt kê nhân viên có lương cao nhất trong phòng ban của họ.",
+          "tips": [
+            "Cách 1: correlated subquery so với MAX của phòng.",
+            "Cách 2: JOIN với bảng MAX theo nhóm, hoặc RANK() OVER (PARTITION BY).",
+            "Bàn về trường hợp đồng lương cao nhất."
+          ],
+          "sample": "Mình dùng truy vấn con tương quan: với mỗi nhân viên e, so sánh salary với MAX(salary) của cùng phòng ban. Nhờ so sánh bằng nên nếu nhiều người đồng lương cao nhất thì tất cả đều được liệt kê. Cách khác hiệu quả hơn trên dữ liệu lớn là dùng hàm cửa sổ RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) rồi lấy hạng 1, hoặc JOIN với một bảng tạm tính MAX theo phòng ban. Mình sẽ xem execution plan và index trên department_id, salary khi dữ liệu lớn.\n\nSELECT e.name, e.department_id, e.salary\nFROM employees e\nWHERE e.salary = (SELECT MAX(salary) FROM employees WHERE department_id = e.department_id);",
+          "keywords": [
+            "Correlated subquery",
+            "RANK/PARTITION BY",
+            "Đồng lương",
+            "Index"
+          ],
+          "followups": [
+            "Lấy top 2 lương mỗi phòng?",
+            "So sánh hiệu năng các cách?"
+          ],
+          "lab": "sql-10",
+          "level": "M"
+        },
+        {
+          "id": "code-13",
+          "q": "Loại phần tử trùng trong mảng. Cho mảng, trả về mảng mới không có phần tử trùng, giữ thứ tự xuất hiện đầu tiên. Ví dụ: [1,2,2,3,1] -> [1,2,3].",
+          "tips": [
+            "Dùng Set (O(n)).",
+            "Cách không Set: lọc theo indexOf O(n²).",
+            "Mảng object thì cần khoá so sánh."
+          ],
+          "sample": "Trong JavaScript cách ngắn gọn nhất là dùng Set: Set chỉ giữ giá trị duy nhất và nhớ thứ tự chèn, nên [...new Set(arr)] cho đúng yêu cầu với độ phức tạp O(n). Cách không dùng Set là lọc bằng indexOf, giữ phần tử nếu vị trí của nó bằng vị trí xuất hiện đầu tiên, nhưng như vậy là O(n²). Với mảng các object thì Set so sánh theo tham chiếu, nên cần chọn một khoá như id rồi dùng Map hoặc Set theo khoá đó.\n\nfunction removeDuplicates(arr){return [...new Set(arr)];}",
+          "keywords": [
+            "Set",
+            "O(n)",
+            "indexOf O(n²)",
+            "Object cần khoá"
+          ],
+          "followups": [
+            "Làm sao với mảng object theo id?",
+            "Set dùng NaN thế nào?"
+          ],
+          "lab": "js-08",
+          "level": "E"
+        },
+        {
+          "id": "code-14",
+          "q": "Ký tự không lặp đầu tiên. Cho chuỗi s, trả về chỉ số của ký tự đầu tiên chỉ xuất hiện đúng một lần, hoặc -1 nếu không có. Ví dụ: \"leetcode\" -> 0; \"aabb\" -> -1.",
+          "tips": [
+            "Hai lượt duyệt: đếm tần suất rồi tìm ký tự có đếm bằng 1.",
+            "O(n) thời gian, O(k) bộ nhớ."
+          ],
+          "sample": "Mình duyệt hai lượt. Lượt một đếm số lần xuất hiện của từng ký tự bằng một object hoặc Map. Lượt hai duyệt lại chuỗi theo thứ tự ban đầu và trả về chỉ số của ký tự đầu tiên có số đếm bằng 1; nếu không có thì trả -1. Cả hai lượt đều O(n) và bộ nhớ phụ O(k) với k là số ký tự khác nhau, tối đa là kích thước bảng chữ cái nên coi như hằng số. Phải duyệt lại chuỗi gốc chứ không duyệt Map để giữ đúng thứ tự xuất hiện.\n\nfunction firstUniqueChar(s){const c={};for(const ch of s)c[ch]=(c[ch]||0)+1;for(let i=0;i<s.length;i++)if(c[s[i]]===1)return i;return -1;}",
+          "keywords": [
+            "Đếm tần suất",
+            "Hai lượt duyệt",
+            "Giữ thứ tự",
+            "O(n)"
+          ],
+          "followups": [
+            "Chỉ duyệt chuỗi một lần được không?",
+            "Với chuỗi Unicode?"
+          ],
+          "lab": "js-05",
+          "level": "E"
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "title": "Tình huống thực tế & thiết kế",
+      "desc": "Gỡ lỗi, xử lý sự cố và thiết kế hệ thống nhỏ. Nhà tuyển dụng chú ý khung suy nghĩ của bạn hơn đáp án duy nhất.",
+      "minutes": 5,
+      "questions": [
+        {
+          "id": "sc-01",
+          "q": "Một truy vấn trước đây chạy nhanh nay đột nhiên rất chậm trên production. Bạn điều tra thế nào?",
+          "tips": [
+            "Khung từng bước: xác định phạm vi (từ khi nào, truy vấn nào), so sánh thay đổi gần đây, xem execution plan, kiểm tra tài nguyên và khoá, rồi mới sửa.",
+            "Hỏi: dữ liệu tăng? vừa deploy? thống kê/index thay đổi? có blocking/deadlock?",
+            "Giảm thiểu tác động trước, tối ưu sau."
+          ],
+          "sample": "Trước hết mình xác định phạm vi: chậm từ lúc nào, chỉ một truy vấn hay toàn hệ thống, và có thay đổi gần đây nào như deploy, thêm dữ liệu lớn hay đổi cấu hình không. Sau đó mình lấy execution plan của câu truy vấn so với trước đây, tìm xem có chuyển từ index seek sang scan, thống kê cũ làm optimizer chọn plan xấu, hoặc thiếu index không. Mình cũng kiểm tra CPU, I/O và các phiên đang khoá nhau. Nếu ảnh hưởng nghiêm trọng, mình xử lý tạm thời như cập nhật thống kê hoặc thêm index sau khi xin phê duyệt, rồi tối ưu gốc rễ trên môi trường thử, đo lại và ghi lại bài học.",
+          "keywords": [
+            "Phạm vi và thay đổi gần đây",
+            "Execution plan",
+            "Thống kê, index, khoá",
+            "Xử lý tạm rồi gốc rễ",
+            "Đo lại"
+          ],
+          "followups": [
+            "Bạn không có quyền truy cập DB production thì làm gì?",
+            "Làm sao ngăn tái diễn?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "sc-02",
+          "q": "API của bạn trả lỗi 500 rải rác vào giờ cao điểm. Bạn xử lý thế nào?",
+          "tips": [
+            "Khung: ổn định trước (rollback, scale), tìm nguyên nhân sau (log, metric, trace).",
+            "Các nghi phạm: cạn connection pool, timeout phụ thuộc ngoài, bộ nhớ, deadlock, race condition, lỗi chỉ xảy ra khi tải cao.",
+            "Đề xuất cải thiện: retry có backoff, circuit breaker, giới hạn tốc độ, cảnh báo."
+          ],
+          "sample": "Việc đầu tiên là giảm ảnh hưởng: nếu lỗi bắt đầu sau một lần deploy thì cân nhắc rollback, nếu do tải thì scale thêm. Song song mình xem log lỗi, lọc theo thời điểm và stack trace để biết lỗi chung hay ở một endpoint, và xem metric như CPU, RAM, số kết nối DB, thời gian phản hồi. Các nguyên nhân hay gặp khi tải cao là cạn connection pool, truy vấn chậm gây timeout, dịch vụ phụ thuộc chậm hoặc race condition. Sau khi xác định, mình sửa cụ thể, ví dụ tăng hiệu quả truy vấn hoặc cấu hình pool, thêm timeout, retry có backoff và circuit breaker, đồng thời bổ sung cảnh báo và test tải để phát hiện sớm.",
+          "keywords": [
+            "Giảm thiểu tác động",
+            "Log/metric",
+            "Connection pool, timeout",
+            "Retry/circuit breaker",
+            "Cảnh báo, test tải"
+          ],
+          "followups": [
+            "Nếu log không đủ thông tin thì sao?",
+            "Làm sao tái hiện lỗi chỉ xảy ra khi tải cao?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "sc-03",
+          "q": "Bản deploy mới gây lỗi nghiêm trọng trên production. Bạn làm gì?",
+          "tips": [
+            "Bình tĩnh, ưu tiên khôi phục dịch vụ: rollback hoặc tắt feature flag, thông báo cho các bên.",
+            "Sau đó: tìm nguyên nhân gốc, viết hậu kiểm (post-mortem không đổ lỗi), thêm test/giám sát.",
+            "Nói rõ vai trò của bạn: báo ngay trưởng nhóm, không tự ý sửa trực tiếp trên production."
+          ],
+          "sample": "Ưu tiên số một là khôi phục dịch vụ cho người dùng. Mình báo ngay cho trưởng nhóm và các bên liên quan, rồi rollback về phiên bản ổn định gần nhất hoặc tắt tính năng bằng feature flag nếu có, thay vì cố vá nóng trên production. Khi hệ thống ổn định, mình thu thập log, so sánh thay đổi giữa hai phiên bản để tìm nguyên nhân gốc và tái hiện trên môi trường thử. Sau đó cả nhóm làm một buổi hậu kiểm không đổ lỗi, ghi lại diễn biến, nguyên nhân, và các hành động phòng ngừa như thêm test, kiểm tra trước khi deploy, deploy từng phần (canary) và cảnh báo sớm.",
+          "keywords": [
+            "Khôi phục trước",
+            "Rollback/feature flag",
+            "Báo cáo kịp thời",
+            "Nguyên nhân gốc",
+            "Post-mortem"
+          ],
+          "followups": [
+            "Rollback không được vì đã có migration database thì sao?",
+            "Bạn muốn quy trình deploy an toàn hơn thế nào?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "sc-04",
+          "q": "Hệ thống bán hàng đôi khi bị âm tồn kho khi nhiều người mua cùng lúc. Nguyên nhân và cách khắc phục?",
+          "tips": [
+            "Nhận diện race condition: đọc tồn kho rồi mới trừ, hai request cùng đọc cùng giá trị.",
+            "Giải pháp: cập nhật nguyên tử UPDATE ... SET qty = qty - 1 WHERE qty >= 1 và kiểm tra số dòng ảnh hưởng; khoá bi quan (SELECT FOR UPDATE); khoá lạc quan (cột version); hàng đợi.",
+            "Thêm ràng buộc CHECK (qty >= 0) làm lớp bảo vệ cuối."
+          ],
+          "sample": "Đây là race condition kiểu đọc rồi ghi: hai request cùng đọc tồn kho là 1, cùng cho phép mua, rồi cùng trừ nên thành âm. Cách đơn giản và hiệu quả là để database làm phép trừ nguyên tử có điều kiện: UPDATE products SET qty = qty - 1 WHERE id = ? AND qty >= 1, rồi kiểm tra số dòng bị ảnh hưởng; bằng 0 nghĩa là hết hàng. Có thể dùng thêm khoá bi quan SELECT ... FOR UPDATE trong transaction, hoặc khoá lạc quan với cột version và thử lại khi xung đột. Mình cũng thêm ràng buộc CHECK qty >= 0 làm lớp an toàn cuối. Với lưu lượng rất lớn như flash sale có thể dùng hàng đợi hoặc Redis để giữ chỗ.",
+          "keywords": [
+            "Race condition đọc-ghi",
+            "UPDATE nguyên tử có điều kiện",
+            "Khoá bi quan/lạc quan",
+            "CHECK constraint",
+            "Hàng đợi/Redis"
+          ],
+          "followups": [
+            "Optimistic và pessimistic locking chọn cái nào khi nào?",
+            "Làm sao test lỗi này?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "sc-05",
+          "q": "Thiết kế dịch vụ rút gọn URL (như bit.ly) ở mức cơ bản.",
+          "tips": [
+            "Làm rõ yêu cầu: tạo link, chuyển hướng, thống kê, link hết hạn, quy mô đọc >> ghi.",
+            "API: POST /links, GET /{code} trả 301/302. Bảng: code (PK/unique), long_url, created_at, expires_at.",
+            "Sinh mã: base62 từ ID tăng dần hoặc mã ngẫu nhiên kiểm tra trùng. Đọc nhiều nên dùng cache."
+          ],
+          "sample": "Mình làm rõ yêu cầu trước: tạo link ngắn, chuyển hướng nhanh, có thể hết hạn, và lượng đọc lớn hơn lượng ghi rất nhiều. API gồm POST /links nhận URL dài và trả mã ngắn, và GET /{code} trả chuyển hướng 302 (hoặc 301 nếu không cần thống kê). Bảng links lưu code là khoá duy nhất, long_url, thời gian tạo và hết hạn. Mã được sinh bằng cách mã hoá base62 từ một ID tăng dần, hoặc chuỗi ngẫu nhiên và kiểm tra trùng với ràng buộc unique. Vì đọc nhiều, mình đặt cache như Redis phía trước DB. Cần lưu ý validate URL để chống lạm dụng, giới hạn tốc độ tạo link, và thống kê click có thể ghi bất đồng bộ qua hàng đợi.",
+          "keywords": [
+            "Làm rõ yêu cầu",
+            "API và bảng",
+            "Base62",
+            "Cache đọc nhiều",
+            "Rate limit, validate"
+          ],
+          "followups": [
+            "301 hay 302 khác gì?",
+            "Mở rộng khi có hàng tỷ link?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "sc-06",
+          "q": "Thiết kế chức năng đăng nhập bằng JWT với refresh token cho một ứng dụng web.",
+          "tips": [
+            "Luồng: đăng nhập, cấp access token ngắn hạn (ví dụ 15 phút) và refresh token dài hạn, lưu hash refresh token ở DB.",
+            "Lưu token: cookie HttpOnly + Secure + SameSite thay vì localStorage nếu có thể.",
+            "Thu hồi: xoá refresh token, rotation, danh sách chặn; mật khẩu băm bcrypt/Argon2; HTTPS."
+          ],
+          "sample": "Khi người dùng đăng nhập đúng, server cấp hai token: access token JWT sống ngắn, khoảng vài chục phút, dùng gọi API, và refresh token sống lâu hơn. Refresh token được lưu hash trong DB gắn với người dùng và thiết bị để có thể thu hồi. Phía client, mình ưu tiên đặt token trong cookie HttpOnly, Secure, SameSite để giảm rủi ro XSS thay vì localStorage. Khi access token hết hạn, client gọi endpoint refresh; server kiểm tra refresh token và cấp cặp mới (refresh token rotation, token cũ vô hiệu). Đăng xuất hoặc phát hiện bất thường thì xoá refresh token. Mật khẩu băm bằng bcrypt hoặc Argon2, toàn bộ qua HTTPS, và giới hạn số lần đăng nhập sai.",
+          "keywords": [
+            "Access ngắn + refresh dài",
+            "Hash refresh token ở DB",
+            "Cookie HttpOnly",
+            "Rotation, thu hồi",
+            "Rate limit đăng nhập"
+          ],
+          "followups": [
+            "Phát hiện refresh token bị đánh cắp thế nào?",
+            "JWT ký đối xứng và bất đối xứng khác gì?"
+          ],
+          "lab": "js-34",
+          "level": "H"
+        },
+        {
+          "id": "sc-07",
+          "q": "Thiết kế chức năng upload file lớn (vài trăm MB) lên hệ thống.",
+          "tips": [
+            "Giới hạn và kiểm tra: kích thước, loại file, quét virus; không tin tên/đuôi file do client gửi.",
+            "Kỹ thuật: upload theo từng phần (chunk/multipart), hỗ trợ tiếp tục khi mất mạng, stream thay vì đọc cả file vào RAM.",
+            "Lưu vào object storage, DB chỉ lưu metadata; xử lý nặng chạy nền."
+          ],
+          "sample": "Mình không để server đọc cả file vào bộ nhớ mà xử lý theo luồng. Với file lớn, client chia nhỏ thành các phần (chunk) và upload từng phần, nhờ đó có thể tiếp tục khi mất mạng và hiển thị tiến độ; server hoặc object storage ghép lại khi đủ. File nên lưu ở object storage thay vì ổ đĩa của máy ứng dụng, còn DB chỉ lưu metadata như tên, kích thước, đường dẫn. Về bảo mật cần giới hạn kích thước, kiểm tra loại file thật sự (không chỉ đuôi), đổi tên file lưu trữ để tránh ghi đè và path traversal, và quét virus nếu cần. Các xử lý nặng như tạo ảnh thu nhỏ hay chuyển mã nên chạy nền qua hàng đợi.",
+          "keywords": [
+            "Streaming, không nạp cả file vào RAM",
+            "Chunk, resume",
+            "Object storage",
+            "Kiểm tra loại file, giới hạn",
+            "Xử lý nền"
+          ],
+          "followups": [
+            "Tải xuống file lớn thì sao?",
+            "Làm sao chống upload trùng lặp?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "sc-08",
+          "q": "Hệ thống sắp chạy chương trình khuyến mãi, lưu lượng dự kiến tăng gấp nhiều lần. Bạn chuẩn bị thế nào?",
+          "tips": [
+            "Khung: đo (test tải) để biết điểm nghẽn, rồi scale và giảm tải.",
+            "Biện pháp: scale ngang, cache, CDN, tối ưu truy vấn/index, hàng đợi cho tác vụ nặng, rate limit, graceful degradation.",
+            "Chuẩn bị: giám sát, cảnh báo, kế hoạch rollback và người trực."
+          ],
+          "sample": "Mình bắt đầu bằng việc đo: chạy test tải mô phỏng lưu lượng dự kiến để xem điểm nghẽn nằm ở đâu, thường là database. Sau đó áp dụng các biện pháp tương ứng: scale ngang tầng ứng dụng sau load balancer, đảm bảo ứng dụng stateless; cache dữ liệu đọc nhiều bằng Redis và dùng CDN cho tài nguyên tĩnh; tối ưu truy vấn và index; chuyển các tác vụ không cần phản hồi ngay như gửi email sang hàng đợi; đặt rate limit để tự bảo vệ. Mình cũng thiết kế cách suy giảm êm, ví dụ tắt các tính năng phụ khi quá tải. Cuối cùng là giám sát, cảnh báo, kế hoạch rollback và có người trực trong thời điểm cao điểm.",
+          "keywords": [
+            "Test tải tìm điểm nghẽn",
+            "Scale ngang, stateless",
+            "Cache, CDN",
+            "Hàng đợi, rate limit",
+            "Giám sát và kế hoạch dự phòng"
+          ],
+          "followups": [
+            "Nếu DB là điểm nghẽn không scale ngang được?",
+            "Autoscaling có đủ không?"
+          ],
+          "level": "H"
+        },
+        {
+          "id": "sc-09",
+          "q": "Dữ liệu khách hàng bị trùng lặp trong hệ thống (cùng email nhưng nhiều bản ghi). Bạn xử lý thế nào?",
+          "tips": [
+            "Hai việc: dọn dữ liệu cũ và ngăn trùng mới.",
+            "Dọn: tìm trùng (GROUP BY/HAVING), quyết định bản chính, gộp tham chiếu (FK), sao lưu trước, chạy trong transaction.",
+            "Ngăn: UNIQUE constraint, chuẩn hoá (trim, lowercase), xử lý race condition khi insert."
+          ],
+          "sample": "Mình tách thành hai việc. Thứ nhất là dọn dữ liệu cũ: tìm các email trùng bằng GROUP BY và HAVING COUNT(*) > 1, thống nhất quy tắc chọn bản ghi chính, ví dụ bản mới nhất hoặc đầy đủ nhất, chuyển các bản ghi liên quan như đơn hàng sang bản chính rồi mới xoá hoặc đánh dấu các bản trùng. Việc này mình làm sau khi backup, chạy thử trên bản sao, và bọc trong transaction. Thứ hai là ngăn trùng mới: chuẩn hoá email bằng cách trim và chuyển chữ thường, thêm ràng buộc UNIQUE ở DB, vì kiểm tra ở tầng ứng dụng thôi vẫn có thể bị race condition, và xử lý lỗi vi phạm unique cho thân thiện với người dùng.",
+          "keywords": [
+            "Tìm trùng",
+            "Gộp và chuyển FK",
+            "Backup, transaction",
+            "UNIQUE + chuẩn hoá"
+          ],
+          "followups": [
+            "Trùng không hoàn toàn giống nhau (tên viết khác) thì sao?",
+            "Làm sao dọn bảng hàng chục triệu dòng mà không khoá lâu?"
+          ],
+          "lab": "sql-17",
+          "level": "M"
+        },
+        {
+          "id": "sc-10",
+          "q": "Bạn được yêu cầu review pull request của đồng nghiệp có nhiều chỗ chưa tốt. Bạn phản hồi thế nào?",
+          "tips": [
+            "Xem tổng thể trước (mục tiêu, thiết kế), rồi chi tiết (bug, bảo mật, test, đặt tên).",
+            "Phân loại: bắt buộc sửa / gợi ý / nhận xét nhỏ (nit). Nêu lý do và cách sửa.",
+            "Thái độ: tôn trọng, khen điểm tốt, trao đổi trực tiếp nếu cần."
+          ],
+          "sample": "Mình đọc mô tả và xem tổng thể thay đổi để hiểu mục tiêu, rồi mới vào chi tiết: logic có đúng và xử lý trường hợp biên chưa, có vấn đề bảo mật hay hiệu năng không, có test không, code có dễ đọc không. Khi góp ý mình phân loại rõ điều gì bắt buộc phải sửa, điều gì chỉ là gợi ý, nêu lý do và đề xuất cách sửa cụ thể, đồng thời ghi nhận những điểm làm tốt. Mình dùng ngôn ngữ nhắm vào code, ví dụ \"đoạn này có thể gây null\" thay vì chê người viết. Nếu có bất đồng hoặc việc quá lớn để viết trong comment, mình đề nghị trao đổi trực tiếp để nhanh hơn và tránh hiểu lầm.",
+          "keywords": [
+            "Tổng thể rồi chi tiết",
+            "Phân loại mức độ",
+            "Lý do + cách sửa",
+            "Tôn trọng"
+          ],
+          "followups": [
+            "PR quá lớn thì xử lý thế nào?",
+            "Đồng nghiệp không đồng ý với góp ý của bạn?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "sc-11",
+          "q": "Trưởng nhóm nhờ bạn ước lượng thời gian cho một task mới còn mơ hồ. Bạn làm thế nào?",
+          "tips": [
+            "Làm rõ yêu cầu và tiêu chí hoàn thành; tách thành các việc nhỏ.",
+            "Ước lượng từng việc, thêm thời gian cho test, review, tích hợp, rủi ro; đưa khoảng (lạc quan/thực tế/bi quan).",
+            "Nêu giả định và cập nhật khi có thông tin mới; không hứa quá sức."
+          ],
+          "sample": "Mình bắt đầu bằng việc hỏi lại để làm rõ yêu cầu và tiêu chí hoàn thành, sau đó chia task thành các việc nhỏ như thiết kế, code, viết test, tích hợp, review và sửa lỗi. Mình ước lượng từng phần dựa trên kinh nghiệm các task tương tự, rồi cộng thêm thời gian đệm cho rủi ro và những phần chưa rõ. Thay vì đưa một con số cứng, mình đưa một khoảng, ví dụ từ 3 đến 5 ngày, kèm các giả định như API đối tác đã sẵn sàng. Nếu phần nào quá mơ hồ, mình đề xuất dành một khoảng thời gian ngắn để khảo sát trước. Và mình cập nhật sớm cho trưởng nhóm nếu thực tế lệch so với ước lượng.",
+          "keywords": [
+            "Làm rõ yêu cầu",
+            "Chia nhỏ",
+            "Đệm rủi ro và test",
+            "Đưa khoảng + giả định",
+            "Cập nhật sớm"
+          ],
+          "followups": [
+            "Nếu bị ép đưa con số thấp hơn?",
+            "Task trễ giữa chừng thì báo ra sao?"
+          ],
+          "level": "M"
+        },
+        {
+          "id": "sc-12",
+          "q": "Người dùng báo ứng dụng lúc được lúc không, lỗi không tái hiện được trên máy bạn. Bạn làm gì?",
+          "tips": [
+            "Thu thập thông tin: thời điểm, tài khoản, thiết bị, bước thực hiện, ảnh/video, log.",
+            "So sánh môi trường (dữ liệu, cấu hình, phiên bản), nghĩ tới race condition, cache, múi giờ, dữ liệu đặc biệt.",
+            "Bổ sung log/trace tạm thời và theo dõi; sau khi sửa thì thêm test."
+          ],
+          "sample": "Mình bắt đầu bằng việc thu thập thông tin thật cụ thể từ người dùng: thời điểm xảy ra, tài khoản, thiết bị, các bước thực hiện, kèm ảnh chụp hoặc mã lỗi, rồi đối chiếu với log phía server theo thời gian đó. Nếu vẫn không tái hiện được, mình so sánh môi trường, dữ liệu và cấu hình của người dùng với máy mình, và nghĩ tới các nguyên nhân lúc được lúc không như race condition, cache cũ, múi giờ, dữ liệu đặc biệt hoặc phụ thuộc bên ngoài chập chờn. Mình có thể bổ sung log chi tiết hơn tạm thời, gắn mã theo dõi cho mỗi request để lần sau lần ra nguyên nhân. Khi sửa xong, mình viết test để mô phỏng điều kiện đó và báo lại cho người dùng.",
+          "keywords": [
+            "Thu thập thông tin",
+            "Đối chiếu log theo thời gian",
+            "Race condition/cache/múi giờ",
+            "Bổ sung log, correlation id",
+            "Test sau khi sửa"
+          ],
+          "followups": [
+            "Nếu log không có gì thì sao?",
+            "Bạn giao tiếp với người dùng thế nào trong lúc đó?"
+          ],
+          "level": "H"
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "title": "Câu hỏi để hỏi lại nhà tuyển dụng",
+      "desc": "Cuối buổi bạn thường được hỏi \"Bạn có câu hỏi nào không?\". Chuẩn bị vài câu hỏi tốt để thể hiện sự quan tâm.",
+      "minutes": 1,
+      "questions": [
+        {
+          "id": "ask-01",
+          "q": "Một ngày làm việc điển hình và quy trình phát triển (Agile/Scrum, code review, deploy) của nhóm ở đây như thế nào?",
+          "tips": [
+            "Hỏi để hiểu cách làm việc thực tế."
+          ],
+          "sample": "Câu hỏi này cho thấy bạn quan tâm đến cách làm việc cụ thể chứ không chỉ công nghệ. Nó giúp bạn hình dung mình sẽ làm gì mỗi ngày, quy trình có bài bản không (code review, kiểm thử, CI/CD), và đánh giá xem môi trường có phù hợp với mình không.",
+          "keywords": [
+            "Quy trình",
+            "Thể hiện sự quan tâm thực tế"
+          ],
+          "followups": [],
+          "level": "E"
+        },
+        {
+          "id": "ask-02",
+          "q": "Với người mới vào vị trí này, 3 tháng đầu nhóm kỳ vọng điều gì và có chương trình hướng dẫn (onboarding, mentor) không?",
+          "tips": [
+            "Hỏi về kỳ vọng và hỗ trợ."
+          ],
+          "sample": "Câu hỏi hay vì thể hiện bạn muốn có kết quả sớm và chủ động hoà nhập. Nó cho bạn biết mục tiêu đo lường thành công, đồng thời cho thấy bạn coi trọng việc học hỏi từ người đi trước, đây là điều nhà tuyển dụng thường đánh giá cao ở lập trình viên mới.",
+          "keywords": [
+            "Kỳ vọng rõ ràng",
+            "Onboarding"
+          ],
+          "followups": [],
+          "level": "E"
+        },
+        {
+          "id": "ask-03",
+          "q": "Nhóm đang dùng những công nghệ và hệ thống nào, và dự án mình có thể tham gia đầu tiên là gì?",
+          "tips": [
+            "Hỏi về stack và dự án cụ thể."
+          ],
+          "sample": "Câu hỏi giúp bạn biết cụ thể mình sẽ làm việc với công nghệ nào để chuẩn bị, đồng thời cho thấy bạn đã chủ động nghĩ đến việc đóng góp. Lưu ý chỉ hỏi những điều chưa có trong mô tả công việc, tránh hỏi lại thứ đã công bố.",
+          "keywords": [
+            "Stack công nghệ",
+            "Dự án đầu tiên"
+          ],
+          "followups": [],
+          "level": "E"
+        },
+        {
+          "id": "ask-04",
+          "q": "Công ty đánh giá hiệu quả công việc của lập trình viên như thế nào, và lộ trình thăng tiến ra sao?",
+          "tips": [
+            "Hỏi về đánh giá và phát triển."
+          ],
+          "sample": "Câu hỏi này cho thấy bạn có định hướng dài hạn và muốn biết tiêu chí rõ ràng để phát triển. Nó cũng giúp bạn xem công ty có lộ trình cho cả hướng chuyên gia kỹ thuật lẫn hướng quản lý không, và cách đánh giá có công bằng, minh bạch không.",
+          "keywords": [
+            "Tiêu chí đánh giá",
+            "Lộ trình thăng tiến"
+          ],
+          "followups": [],
+          "level": "M"
+        },
+        {
+          "id": "ask-05",
+          "q": "Công ty hỗ trợ lập trình viên học tập và phát triển kỹ năng thế nào (đào tạo, chia sẻ nội bộ, chứng chỉ)?",
+          "tips": [
+            "Hỏi về học tập."
+          ],
+          "sample": "Câu hỏi thể hiện tinh thần cầu tiến, điều nhà tuyển dụng IT rất coi trọng vì công nghệ thay đổi nhanh. Câu trả lời cũng cho bạn biết công ty đầu tư vào con người đến mức nào.",
+          "keywords": [
+            "Đào tạo",
+            "Chia sẻ nội bộ"
+          ],
+          "followups": [],
+          "level": "E"
+        },
+        {
+          "id": "ask-06",
+          "q": "Thách thức kỹ thuật lớn nhất mà nhóm đang gặp phải hiện nay là gì?",
+          "tips": [
+            "Hỏi về thách thức."
+          ],
+          "sample": "Đây là câu hỏi cho thấy bạn tư duy như một đồng đội sẵn sàng giải quyết vấn đề chứ không chỉ nhận việc. Câu trả lời giúp bạn hiểu mức độ phức tạp và nơi bạn có thể đóng góp nhiều nhất, đồng thời cho bạn cơ hội nhắc lại kinh nghiệm liên quan của mình.",
+          "keywords": [
+            "Thách thức kỹ thuật",
+            "Tư duy đóng góp"
+          ],
+          "followups": [],
+          "level": "M"
+        },
+        {
+          "id": "ask-07",
+          "q": "Nhóm kiểm thử và đảm bảo chất lượng code như thế nào (unit test, code review, môi trường thử nghiệm)?",
+          "tips": [
+            "Hỏi về chất lượng."
+          ],
+          "sample": "Câu hỏi này cho thấy bạn coi trọng chất lượng phần mềm và có hiểu biết về quy trình chuyên nghiệp. Câu trả lời giúp bạn đánh giá văn hoá kỹ thuật của nhóm: có test, có review, hay chủ yếu chữa cháy.",
+          "keywords": [
+            "Kiểm thử",
+            "Code review",
+            "Văn hoá kỹ thuật"
+          ],
+          "followups": [],
+          "level": "M"
+        },
+        {
+          "id": "ask-08",
+          "q": "Anh/chị có thể cho em biết các bước tiếp theo trong quy trình tuyển dụng và khi nào em sẽ nhận được kết quả không ạ?",
+          "tips": [
+            "Câu hỏi kết thúc lịch sự."
+          ],
+          "sample": "Câu hỏi kết thúc buổi phỏng vấn hợp lý vì cho thấy bạn quan tâm đến cơ hội này và giúp bạn biết khi nào cần chờ hoặc theo dõi. Nó cũng giúp bạn chuẩn bị tâm lý và gửi email cảm ơn đúng thời điểm.",
+          "keywords": [
+            "Bước tiếp theo",
+            "Thời gian phản hồi"
+          ],
+          "followups": [],
+          "level": "E"
+        },
+        {
+          "id": "ask-09",
+          "q": "Điều gì ở một ứng viên giúp người trước đó thành công trong vị trí này, và anh/chị còn băn khoăn điều gì về hồ sơ của em không ạ?",
+          "tips": [
+            "Câu hỏi này cho bạn cơ hội xử lý nghi ngại ngay tại chỗ."
+          ],
+          "sample": "Đây là câu hỏi mạnh vì cho thấy bạn cầu thị và tự tin. Nếu nhà tuyển dụng nêu băn khoăn, bạn có cơ hội giải đáp ngay thay vì để lại ấn tượng chưa trọn vẹn. Hãy lắng nghe, trả lời trung thực và không phản ứng phòng thủ.",
+          "keywords": [
+            "Cầu thị",
+            "Xử lý nghi ngại tại chỗ"
+          ],
+          "followups": [],
+          "level": "H"
+        },
+        {
+          "id": "ask-10",
+          "q": "Văn hoá làm việc của nhóm thế nào: giờ giấc, làm việc từ xa/tại văn phòng, mức độ làm thêm giờ khi có dự án gấp?",
+          "tips": [
+            "Hỏi một cách trung tính, không mang tính than phiền."
+          ],
+          "sample": "Hỏi để có kỳ vọng thực tế về môi trường làm việc. Nên diễn đạt trung tính và đặt sau các câu hỏi về công việc, tránh để nhà tuyển dụng hiểu là bạn chỉ quan tâm đến việc ít làm. Câu trả lời giúp cả hai phía có kỳ vọng phù hợp.",
+          "keywords": [
+            "Giờ giấc",
+            "Làm thêm",
+            "Văn hoá"
+          ],
+          "followups": [],
+          "level": "M"
+        }
+      ]
+    }
+  ],
+  "checklist": {
+    "truocPhongVan": [
+      "Đọc kỹ mô tả công việc (JD) và gạch chân các kỹ năng yêu cầu, đối chiếu với kinh nghiệm của bạn.",
+      "Cập nhật CV, kiểm tra lỗi chính tả và đảm bảo mọi thông tin trong CV đều đúng sự thật và bạn giải thích được.",
+      "Chọn 2–3 dự án nổi bật, chuẩn bị kể theo STAR và sẵn sàng giải thích kiến trúc, công nghệ, phần việc riêng của bạn.",
+      "Tìm hiểu công ty qua website và kênh chính thức: lĩnh vực hoạt động, sản phẩm/dịch vụ chính, tin tức gần đây (chỉ dùng thông tin công khai, chính xác).",
+      "Ôn lại kiến thức nền: SQL (JOIN, index, transaction), OOP/SOLID, cấu trúc dữ liệu và Big-O, HTTP/REST, JavaScript/C#/PHP tuỳ JD.",
+      "Luyện giải vài bài code cơ bản (Two Sum, ngoặc hợp lệ, chuỗi, mảng, SQL top-N) và nói to cách suy nghĩ khi làm.",
+      "Soạn sẵn câu trả lời tự giới thiệu (Hiện tại – Quá khứ – Tương lai) và luyện nói thành tiếng, mục tiêu 1–2 phút.",
+      "Chuẩn bị 3–5 câu hỏi để hỏi lại nhà tuyển dụng.",
+      "Xác nhận lại thời gian, địa điểm hoặc link họp, người liên hệ; nếu phỏng vấn online thì kiểm tra thiết bị và mạng trước một ngày.",
+      "Chuẩn bị trang phục lịch sự, gọn gàng và các giấy tờ cần mang (CV bản in, CCCD, bằng cấp nếu được yêu cầu).",
+      "Ngủ đủ giấc trước ngày phỏng vấn."
+    ],
+    "ngayPhongVan": [
+      "Đến sớm khoảng 10–15 phút (hoặc vào phòng họp online sớm 5–10 phút) để bình tĩnh và xử lý sự cố.",
+      "Mặc trang phục lịch sự, phù hợp môi trường công ty; nếu online thì chú ý nền gọn gàng, ánh sáng đủ, ngồi ngay ngắn.",
+      "Kiểm tra online: camera, micro, tai nghe, mạng ổn định, pin/sạc, tắt thông báo; có sẵn số liên hệ dự phòng.",
+      "Mang theo CV bản in, giấy bút để ghi chú và danh sách câu hỏi muốn hỏi lại.",
+      "Chào hỏi lịch sự, nhìn vào người đối diện (hoặc camera), mỉm cười và giữ tư thế tự tin.",
+      "Nghe kỹ câu hỏi, nếu chưa rõ thì hỏi lại; có thể xin vài giây suy nghĩ trước khi trả lời.",
+      "Trả lời có cấu trúc, ngắn gọn, đúng trọng tâm; dùng STAR cho câu hỏi hành vi và nêu ví dụ thật.",
+      "Khi không biết, nói thật và nêu cách bạn sẽ tìm hiểu hoặc suy luận từng bước, không bịa.",
+      "Khi làm bài code, nói to hướng tiếp cận, hỏi lại yêu cầu và ràng buộc, nêu độ phức tạp và tự kiểm tra bằng ví dụ.",
+      "Không chê công ty cũ hay đồng nghiệp cũ; giữ thái độ tích cực và trung thực.",
+      "Cuối buổi, đặt câu hỏi cho nhà tuyển dụng và hỏi về bước tiếp theo; cảm ơn trước khi kết thúc."
+    ],
+    "sauPhongVan": [
+      "Gửi email cảm ơn ngắn gọn trong vòng 24 giờ, nhắc lại sự quan tâm đến vị trí và một điểm bạn thấy hứng thú trong buổi trao đổi.",
+      "Ghi lại ngay các câu hỏi đã được hỏi, câu nào bạn trả lời chưa tốt và kiến thức cần ôn thêm.",
+      "Nếu có kiến thức bạn chưa chắc, tìm hiểu lại và rút kinh nghiệm cho các vòng sau.",
+      "Theo dõi email và điện thoại; nếu quá thời hạn nhà tuyển dụng đã nói thì lịch sự hỏi thăm một lần.",
+      "Chuẩn bị cho vòng tiếp theo (kỹ thuật chuyên sâu, HR, lương thưởng) và không ngừng ôn luyện trong lúc chờ."
+    ]
+  }
+}

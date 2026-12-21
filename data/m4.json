@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "M4-001",
+    "m": "M4",
+    "tag": "OSI",
+    "d": "E",
+    "q": "Giao thức HTTP hoạt động ở tầng nào của mô hình OSI?",
+    "opts": [
+      "Tầng 4 – Transport (TCP)",
+      "Tầng 7 – Application",
+      "Tầng 3 – Network (IP)",
+      "Tầng 2 – Data Link (MAC)"
+    ],
+    "a": 1,
+    "exp": "HTTP là giao thức ứng dụng nên thuộc tầng 7 Application. Nó chạy trên TCP (tầng 4) và IP (tầng 3).",
+    "why": [
+      "Tầng 4 là Transport, nơi TCP/UDP hoạt động, không phải HTTP.",
+      "",
+      "Tầng 3 là Network, nơi IP và router hoạt động.",
+      "Tầng 2 là Data Link, nơi Ethernet và switch hoạt động."
+    ]
+  },
+  {
+    "id": "M4-002",
+    "m": "M4",
+    "tag": "OSI",
+    "d": "E",
+    "q": "Switch (L2) quyết định chuyển frame ra cổng nào dựa trên thông tin gì?",
+    "opts": [
+      "Địa chỉ MAC đích trong bảng MAC",
+      "Địa chỉ IP đích trong bảng định tuyến",
+      "Số cổng TCP đích trong segment",
+      "Tên miền trong header HTTP"
+    ],
+    "a": 0,
+    "exp": "Switch hoạt động ở tầng 2 Data Link, học địa chỉ MAC và chuyển frame theo địa chỉ MAC đích.",
+    "why": [
+      "",
+      "Dựa trên địa chỉ IP và bảng định tuyến là việc của router (tầng 3).",
+      "Số cổng TCP thuộc tầng 4, switch L2 không xét tới.",
+      "Tên miền trong HTTP thuộc tầng 7, chỉ các thiết bị L7 như reverse proxy mới đọc."
+    ]
+  },
+  {
+    "id": "M4-003",
+    "m": "M4",
+    "tag": "OSI",
+    "d": "M",
+    "q": "Cặp thiết bị/giao thức và tầng OSI nào dưới đây ghép đúng?",
+    "opts": [
+      "Switch – tầng 3 Network; IP – tầng 4 Transport",
+      "Hub – tầng 2 Data Link; UDP – tầng 3 Network",
+      "Router – tầng 2 Data Link; TCP – tầng 7 Application",
+      "Router – tầng 3 Network; TCP – tầng 4 Transport"
+    ],
+    "a": 3,
+    "exp": "Router định tuyến gói IP ở tầng 3. TCP và UDP là giao thức tầng 4 Transport. Hub là thiết bị tầng 1 Physical, switch L2 là tầng 2.",
+    "why": [
+      "Switch L2 hoạt động ở tầng 2 và IP thuộc tầng 3, nên cặp này sai cả hai vế.",
+      "Hub thuộc tầng 1 Physical và UDP thuộc tầng 4 Transport.",
+      "Router thuộc tầng 3 và TCP thuộc tầng 4, không phải tầng 2 và tầng 7.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-004",
+    "m": "M4",
+    "tag": "TCP/UDP",
+    "d": "E",
+    "q": "Giao thức nào không cần bắt tay, không đảm bảo thứ tự và độ tin cậy, nhưng nhẹ và nhanh, phù hợp truy vấn DNS hoặc streaming?",
+    "opts": [
+      "TCP",
+      "FTP",
+      "UDP",
+      "SMTP"
+    ],
+    "a": 2,
+    "exp": "UDP là giao thức không kết nối (connectionless), không xác nhận, không sắp xếp lại gói nên độ trễ thấp.",
+    "why": [
+      "TCP có bắt tay 3 bước, xác nhận và truyền lại để đảm bảo tin cậy.",
+      "FTP là giao thức ứng dụng chạy trên TCP.",
+      "",
+      "SMTP là giao thức gửi email chạy trên TCP."
+    ]
+  },
+  {
+    "id": "M4-005",
+    "m": "M4",
+    "tag": "TCP/UDP",
+    "d": "E",
+    "q": "Quá trình bắt tay ba bước (three-way handshake) của TCP diễn ra theo thứ tự nào?",
+    "opts": [
+      "SYN → ACK → SYN-ACK",
+      "ACK → SYN → FIN",
+      "SYN → SYN-ACK → ACK",
+      "SYN → FIN → ACK"
+    ],
+    "a": 2,
+    "exp": "Client gửi SYN, server trả SYN-ACK, client gửi ACK xác nhận; sau đó kết nối được thiết lập.",
+    "why": [
+      "Server phải trả SYN-ACK trước khi client gửi ACK cuối cùng.",
+      "FIN dùng để đóng kết nối và ACK không đứng đầu quá trình mở kết nối.",
+      "",
+      "FIN không tham gia quá trình mở kết nối; nó dùng khi đóng kết nối."
+    ]
+  },
+  {
+    "id": "M4-006",
+    "m": "M4",
+    "tag": "TCP/UDP",
+    "d": "M",
+    "q": "TCP đảm bảo truyền dữ liệu tin cậy chủ yếu bằng cơ chế nào?",
+    "opts": [
+      "Gửi mỗi gói ba lần liên tiếp để chắc chắn bên nhận có ít nhất một bản",
+      "Số thứ tự (sequence number), ACK và truyền lại khi mất gói",
+      "Ký số từng gói bằng chứng chỉ của server trước khi gửi đi",
+      "Nhờ router sắp xếp lại các gói trên đường đi tới người nhận"
+    ],
+    "a": 1,
+    "exp": "TCP đánh số byte bằng sequence number, bên nhận gửi ACK, nếu không có ACK trong thời gian chờ thì gửi lại; cùng với kiểm soát luồng và tắc nghẽn.",
+    "why": [
+      "TCP không gửi lặp ba lần; nó chỉ gửi lại khi thiếu ACK.",
+      "",
+      "Ký số từng gói là việc của các giao thức bảo mật, không phải cơ chế tin cậy của TCP.",
+      "Router không sắp xếp lại gói; việc ghép đúng thứ tự do đầu nhận TCP thực hiện."
+    ]
+  },
+  {
+    "id": "M4-007",
+    "m": "M4",
+    "tag": "Port",
+    "d": "E",
+    "q": "Cặp dịch vụ và cổng mặc định nào sau đây đúng?",
+    "opts": [
+      "SSH – 23, SMTP – 25, DNS – 53",
+      "SSH – 22, SMTP – 143, DNS – 53",
+      "SSH – 22, SMTP – 25, DNS – 53",
+      "SSH – 22, SMTP – 25, DNS – 67"
+    ],
+    "a": 2,
+    "exp": "SSH dùng cổng 22, SMTP gửi mail dùng 25, DNS dùng 53. Ngoài ra FTP điều khiển dùng 21, HTTP 80, HTTPS 443.",
+    "why": [
+      "Cổng 23 là Telnet, không phải SSH.",
+      "Cổng 143 là IMAP, SMTP dùng cổng 25.",
+      "",
+      "Cổng 67 là DHCP server, DNS dùng cổng 53."
+    ]
+  },
+  {
+    "id": "M4-008",
+    "m": "M4",
+    "tag": "Port",
+    "d": "H",
+    "q": "Cổng mặc định của SQL Server, Oracle và PostgreSQL theo thứ tự lần lượt là gì?",
+    "opts": [
+      "1521, 1433, 5432",
+      "3306, 1521, 1433",
+      "1433, 1521, 5432",
+      "1433, 5432, 1521"
+    ],
+    "a": 2,
+    "exp": "SQL Server 1433, Oracle Listener 1521, PostgreSQL 5432 (MySQL là 3306).",
+    "why": [
+      "Thứ tự bị đảo: Oracle dùng 1521 và SQL Server dùng 1433.",
+      "3306 là cổng của MySQL, PostgreSQL dùng 5432.",
+      "",
+      "Oracle là 1521 còn PostgreSQL là 5432, thứ tự đang bị hoán đổi."
+    ]
+  },
+  {
+    "id": "M4-009",
+    "m": "M4",
+    "tag": "DNS",
+    "d": "E",
+    "q": "Bản ghi DNS loại MX dùng để làm gì?",
+    "opts": [
+      "Ánh xạ tên miền sang địa chỉ IPv6 của máy chủ",
+      "Chỉ định mail server nhận email cho tên miền",
+      "Tạo bí danh trỏ tên miền này sang tên miền khác",
+      "Lưu văn bản tuỳ ý như SPF hay xác minh sở hữu"
+    ],
+    "a": 1,
+    "exp": "MX (Mail Exchanger) khai báo máy chủ nhận thư của tên miền cùng độ ưu tiên.",
+    "why": [
+      "Ánh xạ tên miền sang IPv6 là bản ghi AAAA.",
+      "",
+      "Bí danh tên miền là bản ghi CNAME.",
+      "Văn bản tuỳ ý như SPF hay xác minh sở hữu là bản ghi TXT."
+    ]
+  },
+  {
+    "id": "M4-010",
+    "m": "M4",
+    "tag": "DNS",
+    "d": "M",
+    "q": "Muốn www.shop.vn là bí danh của shop.vn (luôn theo IP của shop.vn), nên tạo bản ghi nào cho www?",
+    "opts": [
+      "CNAME trỏ tới shop.vn",
+      "A trỏ tới tên shop.vn",
+      "MX trỏ tới shop.vn",
+      "TXT chứa chuỗi shop.vn"
+    ],
+    "a": 0,
+    "exp": "CNAME (Canonical Name) làm tên www thành bí danh của shop.vn; khi IP của shop.vn đổi thì www tự theo. Bản ghi A chỉ chứa địa chỉ IPv4, không chứa tên.",
+    "why": [
+      "",
+      "Bản ghi A phải chứa địa chỉ IPv4 chứ không phải tên miền.",
+      "MX dùng cho việc nhận email, không dùng làm bí danh.",
+      "TXT chỉ lưu văn bản, không có tác dụng phân giải."
+    ]
+  },
+  {
+    "id": "M4-011",
+    "m": "M4",
+    "tag": "DNS",
+    "d": "H",
+    "q": "Thứ tự phân giải tên miền thông thường khi trình duyệt cần địa chỉ IP là gì?",
+    "opts": [
+      "Authoritative server → TLD server → root server → recursive resolver → cache",
+      "Root server → recursive resolver → cache cục bộ → TLD server → authoritative",
+      "Cache cục bộ → recursive resolver → root server → TLD → authoritative server",
+      "Cache cục bộ → authoritative server → root server → TLD server → resolver"
+    ],
+    "a": 2,
+    "exp": "Máy khách kiểm tra cache, hỏi recursive resolver; resolver hỏi root, rồi TLD (.vn, .com), cuối cùng hỏi authoritative server giữ bản ghi thực sự.",
+    "why": [
+      "Authoritative là bước cuối chứ không phải bước đầu.",
+      "Quy trình bắt đầu từ cache cục bộ rồi resolver, không bắt đầu từ root.",
+      "",
+      "Không thể hỏi authoritative trước root/TLD vì chưa biết authoritative server của tên miền."
+    ]
+  },
+  {
+    "id": "M4-012",
+    "m": "M4",
+    "tag": "Subnet",
+    "d": "E",
+    "q": "Mạng /24 (255.255.255.0) có bao nhiêu địa chỉ host khả dụng?",
+    "opts": [
+      "256",
+      "254",
+      "255",
+      "252"
+    ],
+    "a": 1,
+    "exp": "/24 còn 8 bit host nên có 2^8 = 256 địa chỉ, trừ địa chỉ mạng và broadcast còn 254 host.",
+    "why": [
+      "256 là tổng số địa chỉ, chưa trừ địa chỉ mạng và broadcast.",
+      "",
+      "255 chỉ trừ một địa chỉ; cần trừ cả địa chỉ mạng và broadcast.",
+      "252 trừ quá nhiều; chỉ trừ hai địa chỉ."
+    ]
+  },
+  {
+    "id": "M4-013",
+    "m": "M4",
+    "tag": "Subnet",
+    "d": "M",
+    "q": "Mạng /26 có bao nhiêu địa chỉ host khả dụng?",
+    "opts": [
+      "64",
+      "30",
+      "62",
+      "126"
+    ],
+    "a": 2,
+    "exp": "/26 còn 6 bit host: 2^6 = 64 địa chỉ, trừ địa chỉ mạng và broadcast còn 62 host.",
+    "why": [
+      "64 là tổng số địa chỉ, chưa trừ địa chỉ mạng và broadcast.",
+      "30 host khả dụng ứng với /27.",
+      "",
+      "126 host khả dụng ứng với /25."
+    ]
+  },
+  {
+    "id": "M4-014",
+    "m": "M4",
+    "tag": "Subnet",
+    "d": "H",
+    "q": "Địa chỉ 192.168.10.70/26 thuộc mạng nào và địa chỉ broadcast của mạng đó là gì?",
+    "opts": [
+      "Mạng 192.168.10.0, broadcast 192.168.10.63",
+      "Mạng 192.168.10.64, broadcast 192.168.10.255",
+      "Mạng 192.168.10.70, broadcast 192.168.10.71",
+      "Mạng 192.168.10.64, broadcast 192.168.10.127"
+    ],
+    "a": 3,
+    "exp": "/26 chia khối 64 địa chỉ: 0–63, 64–127, 128–191, 192–255. 70 nằm trong khối 64–127 nên mạng là .64 và broadcast là .127.",
+    "why": [
+      "Khối 0–63 không chứa địa chỉ .70.",
+      "Broadcast .255 là của khối /24 hoặc khối cuối cùng; khối 64–127 có broadcast .127.",
+      "Địa chỉ mạng của khối /26 phải là bội của 64, không thể là .70.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-015",
+    "m": "M4",
+    "tag": "Network Services",
+    "d": "E",
+    "q": "DHCP cấp phát địa chỉ IP theo quy trình DORA, viết đầy đủ là gì?",
+    "opts": [
+      "Discover, Option, Release, Authenticate",
+      "Detect, Offer, Renew, Acknowledge",
+      "Discover, Offer, Reserve, Allocate",
+      "Discover, Offer, Request, Acknowledge"
+    ],
+    "a": 3,
+    "exp": "Client broadcast Discover, server trả Offer, client gửi Request chọn lời đề nghị, server xác nhận bằng Acknowledge.",
+    "why": [
+      "Option, Release, Assign không phải các bước DORA.",
+      "DORA bắt đầu bằng Discover và kết thúc bằng Acknowledge, không có Detect, Renew, Accept.",
+      "Reserve và Allocate không phải bước của DORA.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-016",
+    "m": "M4",
+    "tag": "Network Services",
+    "d": "M",
+    "q": "ARP (Address Resolution Protocol) dùng để làm gì?",
+    "opts": [
+      "Tìm địa chỉ MAC ứng với địa chỉ IP trong cùng LAN",
+      "Tìm địa chỉ IP ứng với một tên miền do người dùng nhập",
+      "Cấp phát địa chỉ IP tự động cho máy trạm khi kết nối mạng",
+      "Dịch địa chỉ IP private sang IP public khi ra Internet"
+    ],
+    "a": 0,
+    "exp": "ARP broadcast câu hỏi 'ai có IP này?' và nhận lại địa chỉ MAC để đóng frame ở tầng 2 trong cùng LAN.",
+    "why": [
+      "",
+      "Phân giải tên miền sang IP là việc của DNS.",
+      "Cấp phát IP tự động là việc của DHCP.",
+      "Dịch IP private sang public là việc của NAT."
+    ]
+  },
+  {
+    "id": "M4-017",
+    "m": "M4",
+    "tag": "Network Services",
+    "d": "M",
+    "q": "NAT (Network Address Translation) trên router biên có vai trò gì?",
+    "opts": [
+      "Mã hoá lưu lượng giữa hai chi nhánh qua đường hầm bảo mật riêng ảo",
+      "Chia tải các request tới nhiều web server chạy phía sau router biên",
+      "Dịch IP private nội bộ sang IP public khi ra Internet và ngược lại",
+      "Phân giải tên miền thành địa chỉ IP bằng cách hỏi DNS server"
+    ],
+    "a": 2,
+    "exp": "NAT cho phép nhiều thiết bị dùng IP private chia sẻ một hoặc vài IP public, tiết kiệm địa chỉ IPv4.",
+    "why": [
+      "Mã hoá lưu lượng giữa hai site là việc của VPN/IPSec.",
+      "Chia tải là việc của load balancer.",
+      "",
+      "Phân giải tên miền là việc của DNS."
+    ]
+  },
+  {
+    "id": "M4-018",
+    "m": "M4",
+    "tag": "Network Services",
+    "d": "H",
+    "q": "Load balancer L7 khác load balancer L4 ở điểm nào?",
+    "opts": [
+      "L7 quyết định theo nội dung HTTP (URL, header, cookie); L4 chỉ theo địa chỉ IP và port",
+      "L4 đọc được cookie và URL trong request HTTP; L7 chỉ nhìn thấy IP và port",
+      "L7 chỉ làm việc được với UDP và DNS; còn L4 chỉ làm việc được với TCP",
+      "L4 bắt buộc phải giải mã HTTPS để định tuyến; còn L7 thì không bao giờ giải mã"
+    ],
+    "a": 0,
+    "exp": "L4 chuyển tiếp theo thông tin tầng giao vận (IP, port) nên nhanh. L7 hiểu giao thức ứng dụng nên định tuyến theo đường dẫn, host, cookie và có thể terminate TLS.",
+    "why": [
+      "",
+      "Đảo ngược: chính L7 mới đọc được cookie và URL.",
+      "Cả hai đều có thể làm việc với TCP; UDP không phải ranh giới L4/L7.",
+      "L4 không cần giải mã HTTPS; L7 thường mới là nơi terminate TLS."
+    ]
+  },
+  {
+    "id": "M4-019",
+    "m": "M4",
+    "tag": "Network Services",
+    "d": "M",
+    "q": "Ý tưởng chính của TLS handshake khi truy cập HTTPS là gì?",
+    "opts": [
+      "Client gửi mật khẩu đăng nhập cho server trước khi bắt đầu truyền dữ liệu ứng dụng",
+      "Dùng khoá công khai RSA để mã hoá trực tiếp toàn bộ dữ liệu của cả phiên truyền",
+      "Hai bên trao đổi khoá bí mật dưới dạng văn bản thường rồi mới bắt đầu mã hoá",
+      "Server gửi chứng chỉ để client xác thực; hai bên thoả thuận khoá phiên đối xứng để mã hoá"
+    ],
+    "a": 3,
+    "exp": "Handshake xác thực server qua chứng chỉ, thoả thuận thuật toán và sinh khoá phiên đối xứng (nhanh) dùng cho phần còn lại của phiên.",
+    "why": [
+      "TLS xác thực server qua chứng chỉ, không phải gửi mật khẩu đăng nhập.",
+      "Dữ liệu phiên dùng mã hoá đối xứng vì nhanh hơn RSA nhiều.",
+      "Trao đổi khoá dạng văn bản thường sẽ bị nghe lén; TLS dùng cơ chế trao đổi khoá an toàn.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-020",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "E",
+    "q": "Sau khi chạy chmod 755 script.sh, quyền của file là gì?",
+    "opts": [
+      "rw-r--r-- — chủ sở hữu đọc/ghi; nhóm và người khác chỉ được đọc",
+      "rwxrwxrwx — mọi người đều có quyền đọc, ghi và thực thi",
+      "rwx------ — chỉ chủ sở hữu có toàn quyền, người khác không có quyền nào",
+      "rwxr-xr-x — chủ sở hữu đủ quyền; nhóm và người khác đọc/thực thi"
+    ],
+    "a": 3,
+    "exp": "Mỗi chữ số là tổng r=4, w=2, x=1. 7 = rwx cho chủ sở hữu, 5 = r-x cho nhóm, 5 = r-x cho người khác.",
+    "why": [
+      "rw-r--r-- tương ứng 644.",
+      "rwxrwxrwx tương ứng 777.",
+      "rwx------ tương ứng 700.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-021",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "E",
+    "q": "Lệnh nào thêm quyền thực thi cho chủ sở hữu của script.sh mà không đổi các quyền khác?",
+    "opts": [
+      "chmod 777 script.sh",
+      "chmod a-x script.sh",
+      "chmod u+x script.sh",
+      "chown u+x script.sh"
+    ],
+    "a": 2,
+    "exp": "Trong chmod ký hiệu, u là user (chủ sở hữu) và +x thêm quyền thực thi, các quyền khác giữ nguyên.",
+    "why": [
+      "chmod 777 đặt lại toàn bộ quyền và cấp mọi quyền cho mọi người.",
+      "a-x xoá quyền thực thi của tất cả mọi người.",
+      "",
+      "chown dùng để đổi chủ sở hữu và nhóm, không đổi quyền."
+    ]
+  },
+  {
+    "id": "M4-022",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "M",
+    "q": "Để yêu cầu tiến trình PID 1234 kết thúc êm, cho phép nó tự dọn dẹp tài nguyên, nên dùng lệnh nào?",
+    "opts": [
+      "kill -9 1234 (gửi SIGKILL, tiến trình có thể bắt tín hiệu để dọn dẹp)",
+      "kill -19 1234 (gửi SIGSTOP, kết thúc hẳn tiến trình ngay)",
+      "kill -0 1234 (gửi SIGTERM tới cả nhóm tiến trình con)",
+      "kill 1234 (gửi SIGTERM mặc định, tiến trình có thể tự dọn dẹp)"
+    ],
+    "a": 3,
+    "exp": "SIGTERM (15) là tín hiệu mặc định, tiến trình có thể bắt và dọn dẹp rồi thoát. SIGKILL (9) kết thúc ngay từ kernel, không thể bắt.",
+    "why": [
+      "SIGKILL không thể bị bắt hay bỏ qua nên tiến trình không được dọn dẹp.",
+      "SIGSTOP chỉ tạm dừng tiến trình, không kết thúc nó.",
+      "kill -0 không gửi tín hiệu thật, chỉ kiểm tra tiến trình có tồn tại hay không.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-023",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "M",
+    "q": "Lệnh nào tìm chuỗi 'error' không phân biệt hoa thường trong thư mục logs/ và các thư mục con, kèm số dòng?",
+    "opts": [
+      "grep -rvin 'error' logs/",
+      "grep -rli 'error' logs/",
+      "grep -rIn 'error' logs/",
+      "grep -rin 'error' logs/"
+    ],
+    "a": 3,
+    "exp": "-r tìm đệ quy, -i bỏ phân biệt hoa thường, -n hiện số dòng.",
+    "why": [
+      "-v đảo ngược: in các dòng KHÔNG chứa 'error'.",
+      "-l chỉ in tên các file có chứa chuỗi, không in dòng khớp và số dòng.",
+      "Thiếu -i nên chỉ khớp 'error' viết thường, bỏ sót 'Error'/'ERROR'; -I chỉ bỏ qua file nhị phân.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-024",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "H",
+    "q": "Lệnh grep -vc 'DEBUG' app.log in ra kết quả gì?",
+    "opts": [
+      "Tổng số dòng có chứa chuỗi DEBUG trong app.log",
+      "Số lượng dòng KHÔNG chứa DEBUG trong file app.log",
+      "Danh sách các dòng không chứa DEBUG trong file app.log",
+      "Tên các file không chứa DEBUG trong thư mục hiện tại"
+    ],
+    "a": 1,
+    "exp": "-v đảo ngược điều kiện khớp, -c chỉ in số lượng dòng khớp, nên kết quả là số dòng không chứa DEBUG.",
+    "why": [
+      "Số dòng chứa DEBUG sẽ là kết quả nếu chỉ dùng -c mà không có -v.",
+      "",
+      "-c chỉ in số lượng chứ không in danh sách các dòng.",
+      "Liệt kê tên file là chức năng của -l hoặc -L."
+    ]
+  },
+  {
+    "id": "M4-025",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "M",
+    "q": "Lệnh nào tìm các file có đuôi .log trong /var/log có dung lượng lớn hơn 100 MB?",
+    "opts": [
+      "find /var/log -name '*.log' -size +100M",
+      "find /var/log -name '*.log' -size -100M",
+      "find /var/log -type d -name '*.log' -size +100M",
+      "grep -r '*.log' /var/log --size=100M"
+    ],
+    "a": 0,
+    "exp": "find -name lọc theo tên và -size +100M lọc file lớn hơn 100 MB (-100M là nhỏ hơn).",
+    "why": [
+      "",
+      "-size -100M tìm file nhỏ hơn 100 MB.",
+      "-type d chỉ tìm thư mục chứ không tìm file .log.",
+      "grep tìm nội dung trong file, không có tuỳ chọn --size để lọc theo dung lượng."
+    ]
+  },
+  {
+    "id": "M4-026",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "E",
+    "q": "Lệnh nào xem nội dung file log và tiếp tục hiển thị các dòng mới được ghi thêm theo thời gian thực?",
+    "opts": [
+      "tail -f /var/log/syslog",
+      "head -n 10 /var/log/syslog",
+      "cat /var/log/syslog | sort",
+      "ls -l /var/log/syslog"
+    ],
+    "a": 0,
+    "exp": "tail -f (follow) giữ file mở và in các dòng mới khi file được ghi thêm; thường dùng để theo dõi log.",
+    "why": [
+      "",
+      "head chỉ in vài dòng đầu của file rồi dừng.",
+      "cat | sort in toàn bộ nội dung đã sắp xếp một lần rồi kết thúc.",
+      "ls -l chỉ liệt kê thông tin file, không hiện nội dung."
+    ]
+  },
+  {
+    "id": "M4-027",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "M",
+    "q": "Điểm khác nhau giữa df và du là gì?",
+    "opts": [
+      "df báo dung lượng theo từng thư mục; du báo dung lượng của phân vùng đĩa",
+      "Cả hai lệnh df và du chỉ dùng để hiển thị dung lượng RAM của hệ thống",
+      "df báo dung lượng theo phân vùng; du tính dung lượng của thư mục và file",
+      "df liệt kê các tiến trình đang chạy; du liệt kê người dùng đang đăng nhập"
+    ],
+    "a": 2,
+    "exp": "df (disk free) nhìn ở mức file system/phân vùng. du (disk usage) cộng dung lượng của thư mục/file, ví dụ du -sh /var/*.",
+    "why": [
+      "Đảo ngược vai trò của hai lệnh.",
+      "RAM được xem bằng free hoặc top, không phải df/du.",
+      "",
+      "Liệt kê tiến trình dùng ps hoặc top, không phải df/du."
+    ]
+  },
+  {
+    "id": "M4-028",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "E",
+    "q": "Lệnh nào cấu hình dịch vụ nginx tự khởi động cùng hệ thống nhưng chưa chạy ngay?",
+    "opts": [
+      "systemctl start nginx",
+      "systemctl enable nginx",
+      "systemctl reload nginx",
+      "systemctl status nginx"
+    ],
+    "a": 1,
+    "exp": "enable tạo liên kết để service chạy khi boot; start mới khởi chạy ngay và không đổi cấu hình khởi động.",
+    "why": [
+      "start chạy ngay nhưng không bật khởi động cùng hệ thống.",
+      "",
+      "reload nạp lại cấu hình của service đang chạy.",
+      "status chỉ hiển thị trạng thái hiện tại."
+    ]
+  },
+  {
+    "id": "M4-029",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "M",
+    "q": "Lệnh nào xem log của service nginx do systemd quản lý và theo dõi liên tục dòng mới?",
+    "opts": [
+      "journalctl -u nginx -f",
+      "systemctl log nginx -f",
+      "tail -u nginx /var/log",
+      "journalctl --kernel nginx"
+    ],
+    "a": 0,
+    "exp": "journalctl đọc journal của systemd: -u chọn unit (service), -f theo dõi theo thời gian thực.",
+    "why": [
+      "",
+      "systemctl không có lệnh con log; log xem bằng journalctl.",
+      "tail không có tuỳ chọn -u để chọn service.",
+      "--kernel chỉ xem log kernel, không lọc theo service nginx."
+    ]
+  },
+  {
+    "id": "M4-030",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "M",
+    "q": "Biểu thức crontab nào chạy script lúc 02:30 mỗi ngày?",
+    "opts": [
+      "2 30 * * * /opt/backup.sh",
+      "30 2 * * 1 /opt/backup.sh",
+      "*/30 2 * * * /opt/backup.sh",
+      "30 2 * * * /opt/backup.sh"
+    ],
+    "a": 3,
+    "exp": "Thứ tự trường cron: phút, giờ, ngày trong tháng, tháng, thứ trong tuần. 30 2 * * * nghĩa là phút 30, giờ 2, mọi ngày.",
+    "why": [
+      "Hai trường đầu bị đảo: phút = 2, giờ = 30 là giá trị không hợp lệ.",
+      "Trường thứ trong tuần là 1 nên chỉ chạy vào thứ Hai.",
+      "*/30 trong trường phút chạy ở phút 0 và 30 của giờ 2, tức 2 lần mỗi ngày.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-031",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "H",
+    "q": "Lệnh cmd > out.txt 2>&1 làm gì?",
+    "opts": [
+      "Ghi stdout vào out.txt và để stderr vẫn hiện ra trên màn hình",
+      "Nối thêm stdout vào cuối file out.txt mà không ghi đè nội dung cũ",
+      "Gửi stderr vào stdin của chính cmd để xử lý tiếp ở vòng sau",
+      "Ghi cả stdout và stderr của cmd vào out.txt (ghi đè)"
+    ],
+    "a": 3,
+    "exp": "> out.txt chuyển hướng stdout (fd 1) vào file; 2>&1 chuyển stderr (fd 2) tới nơi stdout đang trỏ, tức file đó. > ghi đè, >> mới nối thêm.",
+    "why": [
+      "2>&1 chuyển stderr cùng đích với stdout nên stderr cũng vào file.",
+      "Nối thêm cần toán tử >>; > ghi đè nội dung cũ.",
+      "Gửi stderr vào stdin của chính cmd không phải ý nghĩa của 2>&1.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-032",
+    "m": "M4",
+    "tag": "Linux",
+    "d": "H",
+    "q": "Lệnh nào sao chép file app.tar.gz ở máy cục bộ lên thư mục /tmp của server 10.0.0.5 (user dev) qua SSH cổng 2222?",
+    "opts": [
+      "scp -p 2222 app.tar.gz dev@10.0.0.5:/tmp/",
+      "scp app.tar.gz dev@10.0.0.5:2222/tmp/",
+      "scp -P 2222 app.tar.gz dev@10.0.0.5:/tmp/",
+      "ssh -P 2222 app.tar.gz dev@10.0.0.5:/tmp/"
+    ],
+    "a": 2,
+    "exp": "scp dùng -P (chữ hoa) để chỉ định cổng, cú pháp user@host:đường_dẫn. -p chữ thường là giữ nguyên thời gian/quyền; ssh dùng -p chữ thường cho cổng.",
+    "why": [
+      "-p chữ thường của scp là giữ thuộc tính file, không phải cổng.",
+      "Số cổng không được đặt trong đường dẫn đích kiểu host:2222/tmp.",
+      "",
+      "ssh dùng để đăng nhập từ xa, không sao chép file kiểu này, và cổng của ssh là -p chữ thường."
+    ]
+  },
+  {
+    "id": "M4-033",
+    "m": "M4",
+    "tag": "Web Server",
+    "d": "M",
+    "q": "Điểm mạnh về kiến trúc của Nginx so với mô hình mỗi kết nối một tiến trình/luồng là gì?",
+    "opts": [
+      "Event-driven bất đồng bộ, ít tiến trình xử lý nhiều kết nối; hay làm reverse proxy",
+      "Mỗi kết nối tạo một thread riêng nên luôn nhanh hơn Apache khi tải cao hay thấp",
+      "Chỉ chạy được trên Windows và bắt buộc phải đi cùng với IIS để hoạt động bình thường",
+      "Chỉ dùng để phục vụ các file động viết bằng Java Servlet và JSP trên máy chủ"
+    ],
+    "a": 0,
+    "exp": "Nginx dùng event loop với số worker nhỏ xử lý hàng nghìn kết nối đồng thời, tiết kiệm RAM; mạnh ở phục vụ file tĩnh, reverse proxy và load balancing.",
+    "why": [
+      "",
+      "Mô hình mỗi kết nối một thread tốn nhiều bộ nhớ khi tải cao; Nginx dùng mô hình sự kiện.",
+      "Nginx chạy trên Linux và nhiều hệ điều hành khác, không phụ thuộc vào IIS.",
+      "Servlet chạy trên Tomcat; Nginx thường đứng trước làm proxy cho Tomcat."
+    ]
+  },
+  {
+    "id": "M4-034",
+    "m": "M4",
+    "tag": "Web Server",
+    "d": "E",
+    "q": "File .htaccess của Apache dùng để làm gì?",
+    "opts": [
+      "Lưu mật khẩu quản trị của MySQL cho các ứng dụng PHP chạy trên server Apache",
+      "Cấu hình theo từng thư mục (rewrite, giới hạn truy cập) không sửa file chính",
+      "Định nghĩa schema cơ sở dữ liệu cho các ứng dụng PHP chạy trên Apache server",
+      "Khai báo các route và upstream cho reverse proxy của máy chủ Nginx đi kèm"
+    ],
+    "a": 1,
+    "exp": ".htaccess là file cấu hình phân tán của Apache, đặt trong thư mục web để áp dụng quy tắc cho thư mục đó như rewrite, redirect, bảo vệ truy cập.",
+    "why": [
+      ".htaccess không lưu mật khẩu MySQL.",
+      "",
+      "Schema cơ sở dữ liệu nằm trong DBMS, không nằm trong .htaccess.",
+      "Nginx dùng file nginx.conf, không dùng .htaccess."
+    ]
+  },
+  {
+    "id": "M4-035",
+    "m": "M4",
+    "tag": "Web Server",
+    "d": "M",
+    "q": "Chọn đúng web server hoặc servlet container cho từng loại ứng dụng.",
+    "opts": [
+      "Tomcat chạy ASP.NET Framework; IIS chạy Java Servlet/JSP",
+      "Apache HTTPD chạy trực tiếp Servlet/JSP; Nginx chạy ASP.NET Framework",
+      "IIS cho ASP.NET trên Windows Server; Tomcat cho Java Servlet/JSP",
+      "IIS chỉ dành cho PHP trên Linux; Tomcat chỉ dành cho Node.js"
+    ],
+    "a": 2,
+    "exp": "IIS là web server của Microsoft, gắn với ASP.NET Framework. Tomcat là servlet container thực thi Java Servlet/JSP; Nginx hoặc Apache thường đặt phía trước làm reverse proxy.",
+    "why": [
+      "Hai vai trò bị đảo: ASP.NET chạy trên IIS và Servlet chạy trên Tomcat.",
+      "Apache HTTPD và Nginx không tự thực thi Servlet hay ASP.NET Framework.",
+      "",
+      "IIS không chỉ dành cho PHP và Tomcat không chạy Node.js."
+    ]
+  },
+  {
+    "id": "M4-036",
+    "m": "M4",
+    "tag": "Git",
+    "d": "M",
+    "q": "Điểm khác biệt chính giữa git merge và git rebase là gì?",
+    "opts": [
+      "merge tạo merge commit giữ lịch sử; rebase viết lại commit thành lịch sử tuyến tính",
+      "merge luôn xoá nhánh nguồn sau khi gộp, còn rebase thì luôn giữ lại nhánh nguồn đó",
+      "rebase chỉ chạy được trên remote còn merge chỉ chạy được trên repo local của bạn",
+      "merge viết lại các commit với hash mới còn rebase thì tạo ra merge commit riêng"
+    ],
+    "a": 0,
+    "exp": "merge giữ lịch sử thật và thêm một merge commit. rebase phát lại các commit lên đỉnh nhánh đích với hash mới, cho lịch sử thẳng nhưng không nên rebase nhánh đã chia sẻ.",
+    "why": [
+      "",
+      "merge không tự xoá nhánh nguồn.",
+      "Cả hai đều thao tác trên repo cục bộ.",
+      "Đảo ngược vai trò của merge và rebase."
+    ]
+  },
+  {
+    "id": "M4-037",
+    "m": "M4",
+    "tag": "Git",
+    "d": "E",
+    "q": "Khác biệt giữa git fetch và git pull là gì?",
+    "opts": [
+      "fetch chỉ tải cập nhật về; pull = fetch rồi merge (hoặc rebase) vào nhánh hiện tại",
+      "fetch gộp thay đổi vào nhánh hiện tại còn pull thì chỉ tải dữ liệu về máy local",
+      "pull dùng để đẩy commit lên remote còn fetch dùng để xoá nhánh trên remote server",
+      "Hai lệnh fetch và pull hoàn toàn giống nhau trong mọi trường hợp sử dụng thực tế"
+    ],
+    "a": 0,
+    "exp": "fetch cập nhật các nhánh remote-tracking mà không đổi working branch. pull gộp thêm bước tích hợp vào nhánh hiện tại.",
+    "why": [
+      "",
+      "Đảo ngược vai trò: chính pull mới gộp vào nhánh hiện tại.",
+      "Đẩy commit lên remote là git push.",
+      "fetch không tự gộp, còn pull có thêm bước merge/rebase nên hai lệnh khác nhau."
+    ]
+  },
+  {
+    "id": "M4-038",
+    "m": "M4",
+    "tag": "Git",
+    "d": "H",
+    "q": "Lệnh nào bỏ commit cuối cùng nhưng GIỮ các thay đổi của commit đó ở trạng thái đã staged?",
+    "opts": [
+      "git reset --mixed HEAD~1",
+      "git reset --hard HEAD~1",
+      "git revert HEAD",
+      "git reset --soft HEAD~1"
+    ],
+    "a": 3,
+    "exp": "--soft chỉ di chuyển HEAD, giữ nguyên index (staged) và working tree. --mixed (mặc định) giữ working tree nhưng bỏ staged. --hard xoá cả hai.",
+    "why": [
+      "--mixed đưa thay đổi về working directory và bỏ trạng thái staged.",
+      "--hard bỏ commit và xoá luôn thay đổi trong index và working tree.",
+      "revert không bỏ commit mà tạo thêm commit mới đảo ngược thay đổi.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-039",
+    "m": "M4",
+    "tag": "Git",
+    "d": "M",
+    "q": "Commit lỗi đã được push lên nhánh main mà cả team đang dùng. Cách an toàn để huỷ tác dụng của nó là gì?",
+    "opts": [
+      "git reset --hard <sha>~1 rồi git push --force lên nhánh main",
+      "git rebase -i để xoá commit lỗi rồi git push --force-with-lease",
+      "git revert <sha> tạo commit mới đảo ngược thay đổi rồi push lên main",
+      "git checkout -- . để quay về trạng thái cũ rồi push lại nhánh"
+    ],
+    "a": 2,
+    "exp": "revert thêm commit đảo ngược và giữ lịch sử, không làm lệch lịch sử đã chia sẻ nên an toàn cho nhánh chung.",
+    "why": [
+      "reset --hard cộng force push viết lại lịch sử chung và có thể làm mất công việc của đồng đội.",
+      "rebase -i kèm force push (kể cả --force-with-lease) vẫn viết lại lịch sử đã chia sẻ và gây xung đột cho đồng đội.",
+      "",
+      "checkout -- . chỉ bỏ thay đổi chưa commit ở working tree, không huỷ commit đã push."
+    ]
+  },
+  {
+    "id": "M4-040",
+    "m": "M4",
+    "tag": "Git",
+    "d": "M",
+    "q": "Chỉ muốn lấy đúng một commit từ nhánh khác về nhánh hiện tại. Dùng lệnh nào?",
+    "opts": [
+      "git merge --no-ff <sha>",
+      "git cherry-pick <sha>",
+      "git stash apply <sha>",
+      "git revert -n <sha>"
+    ],
+    "a": 1,
+    "exp": "cherry-pick áp dụng thay đổi của một commit cụ thể thành commit mới trên nhánh hiện tại.",
+    "why": [
+      "merge --no-ff <sha> gộp toàn bộ lịch sử tới commit đó và tạo merge commit, không chỉ riêng một commit.",
+      "",
+      "stash apply áp dụng nội dung stash chứ không áp dụng commit thường theo sha.",
+      "revert -n chỉ tạo thay đổi đảo ngược commit đó vào working tree, không sao chép commit về."
+    ]
+  },
+  {
+    "id": "M4-041",
+    "m": "M4",
+    "tag": "Git",
+    "d": "E",
+    "q": "Đang sửa dở code nhưng cần chuyển nhánh gấp mà chưa muốn commit. Nên làm gì?",
+    "opts": [
+      "git reset --hard rồi viết lại sau khi chuyển nhánh",
+      "git commit --amend gộp vào commit gần nhất rồi đổi nhánh",
+      "git clean -fd để xoá file chưa theo dõi rồi chuyển nhánh",
+      "git stash để cất thay đổi, quay lại sẽ git stash pop"
+    ],
+    "a": 3,
+    "exp": "stash cất tạm thay đổi chưa commit, đưa working tree về sạch; sau đó pop để lấy lại.",
+    "why": [
+      "reset --hard xoá mất thay đổi chưa commit.",
+      "amend sửa commit cũ và trộn thay đổi dở dang vào lịch sử.",
+      "clean -fd xoá file untracked, không bảo toàn thay đổi đang sửa.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-042",
+    "m": "M4",
+    "tag": "Git",
+    "d": "M",
+    "q": "Sau khi git merge báo conflict, quy trình xử lý đúng là gì?",
+    "opts": [
+      "Chạy git reset --hard để Git tự động chọn phiên bản đúng cho mọi file",
+      "Sửa các đoạn <<<<<<<, =======, >>>>>>> rồi git add file và git commit",
+      "Bắt buộc xoá thư mục .git rồi clone lại toàn bộ repository từ remote",
+      "Chạy git push --force để ghi đè nội dung conflict lên nhánh remote"
+    ],
+    "a": 1,
+    "exp": "Conflict xảy ra khi hai nhánh sửa cùng vùng. Cần chọn nội dung đúng, bỏ các dấu đánh dấu, stage lại file rồi commit để hoàn tất merge.",
+    "why": [
+      "reset --hard huỷ trạng thái merge và các thay đổi, không giải quyết conflict.",
+      "",
+      "Không bắt buộc xoá .git; conflict giải quyết được ngay trong repo.",
+      "Force push không giải quyết conflict cục bộ và có thể ghi đè công việc của người khác."
+    ]
+  },
+  {
+    "id": "M4-043",
+    "m": "M4",
+    "tag": "Git",
+    "d": "H",
+    "q": "File secrets.env đã được commit từ trước; sau đó thêm vào .gitignore nhưng Git vẫn theo dõi thay đổi của nó. Vì sao và cách xử lý?",
+    "opts": [
+      "Vì .gitignore chỉ có hiệu lực sau khi các thay đổi đã được push lên remote server",
+      "Vì cần khởi động lại Git daemon trên máy thì .gitignore mới có hiệu lực áp dụng",
+      "Vì .gitignore chỉ bỏ qua được các thư mục chứ không bỏ qua được từng file riêng lẻ",
+      "Vì .gitignore chỉ áp dụng cho file chưa tracked; cần git rm --cached secrets.env rồi commit"
+    ],
+    "a": 3,
+    "exp": ".gitignore không tác động tới file đã nằm trong index. git rm --cached gỡ file khỏi index mà không xoá file ở working tree. Nếu đã lộ bí mật thì phải đổi (rotate) nó.",
+    "why": [
+      "Hiệu lực của .gitignore không phụ thuộc việc push lên remote.",
+      "Git không có daemon cần khởi động lại cho việc này.",
+      "Quy tắc .gitignore áp dụng được cho cả file lẫn thư mục.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-044",
+    "m": "M4",
+    "tag": "Git",
+    "d": "M",
+    "q": "Khác biệt giữa Git Flow và trunk-based development là gì?",
+    "opts": [
+      "Git Flow cấm dùng nhánh phụ còn trunk-based thì bắt buộc dùng thật nhiều nhánh dài hạn",
+      "Git Flow dùng nhiều nhánh dài hạn (develop, release); trunk-based dùng nhánh ngắn vào main",
+      "Trunk-based chỉ có thể chạy được với SVN và không dùng được với Git hay Mercurial nào",
+      "Git Flow không cho phép merge nhánh mà chỉ cho phép rebase toàn bộ lịch sử commit"
+    ],
+    "a": 1,
+    "exp": "Git Flow phù hợp chu kỳ phát hành có kế hoạch với nhiều nhánh chuyên dụng. Trunk-based đẩy commit nhỏ, nhánh sống ngắn vào trunk (main) mỗi ngày, hợp với CI/CD.",
+    "why": [
+      "Git Flow dựa vào nhiều nhánh chứ không cấm nhánh.",
+      "",
+      "Trunk-based là cách làm việc có thể dùng với Git; không bị ràng buộc với SVN.",
+      "Git Flow dùng merge giữa các nhánh, không cấm merge."
+    ]
+  },
+  {
+    "id": "M4-045",
+    "m": "M4",
+    "tag": "Scrum",
+    "d": "E",
+    "q": "Ba vai trò (accountabilities) trong Scrum là gì?",
+    "opts": [
+      "Project Manager, Tech Lead, QA Tester",
+      "Product Owner, Team Leader, Software Architect",
+      "Scrum Master, UX Designer, Khách hàng",
+      "Product Owner, Scrum Master, Developers"
+    ],
+    "a": 3,
+    "exp": "Scrum Team gồm Product Owner (tối đa hoá giá trị, quản lý Product Backlog), Scrum Master (giúp team áp dụng Scrum) và Developers (tạo ra Increment).",
+    "why": [
+      "Project Manager và Tech Lead không phải vai trò của Scrum.",
+      "Team Leader và Architect không phải vai trò của Scrum.",
+      "Designer và khách hàng không phải vai trò trong Scrum Team.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-046",
+    "m": "M4",
+    "tag": "Scrum",
+    "d": "M",
+    "q": "Sự kiện nào của Scrum dành để team nhìn lại cách làm việc và đề ra cải tiến cho sprint sau?",
+    "opts": [
+      "Sprint Review — demo Increment cho stakeholder",
+      "Sprint Retrospective — họp rút kinh nghiệm",
+      "Sprint Planning — lập kế hoạch cho sprint",
+      "Daily Scrum — họp đứng 15 phút mỗi ngày"
+    ],
+    "a": 1,
+    "exp": "Retrospective kết thúc sprint, tập trung cải tiến quy trình, con người, công cụ. Review thì kiểm tra Increment cùng stakeholder.",
+    "why": [
+      "Review kiểm tra sản phẩm (Increment) với stakeholder, không tập trung vào quy trình nội bộ.",
+      "",
+      "Planning chọn việc cho sprint sắp tới.",
+      "Daily Scrum là cuộc họp 15 phút để đồng bộ và điều chỉnh kế hoạch trong ngày."
+    ]
+  },
+  {
+    "id": "M4-047",
+    "m": "M4",
+    "tag": "Scrum",
+    "d": "M",
+    "q": "Ba artifact (sản phẩm đầu ra) của Scrum là gì?",
+    "opts": [
+      "Product Backlog, Sprint Backlog, Increment",
+      "Burndown Chart, Gantt Chart, Work Breakdown Structure",
+      "Sprint Planning, Daily Scrum, Retrospective",
+      "Product Owner, Scrum Master, Development Team"
+    ],
+    "a": 0,
+    "exp": "Product Backlog là danh sách việc cho sản phẩm, Sprint Backlog là việc đã chọn cho sprint cùng kế hoạch, Increment là phần sản phẩm hoàn thành dùng được.",
+    "why": [
+      "",
+      "Burndown, Gantt, WBS là công cụ theo dõi dự án, không phải artifact chính của Scrum.",
+      "Sprint, Daily Scrum, Retrospective là các sự kiện (events).",
+      "Product Owner, Scrum Master, Developers (Scrum Team) là các vai trò, không phải artifact."
+    ]
+  },
+  {
+    "id": "M4-048",
+    "m": "M4",
+    "tag": "Scrum",
+    "d": "M",
+    "q": "Khác biệt cơ bản giữa Kanban và Scrum là gì?",
+    "opts": [
+      "Kanban làm việc liên tục, giới hạn WIP theo cột; Scrum chia sprint có thời gian cố định",
+      "Kanban bắt buộc phải có Scrum Master và các sprint kéo dài đúng hai tuần mỗi chu kỳ",
+      "Scrum hoàn toàn không có backlog còn Kanban thì luôn luôn có backlog sản phẩm",
+      "Kanban chỉ được dùng trong các dự án theo mô hình Waterfall truyền thống của công ty"
+    ],
+    "a": 0,
+    "exp": "Kanban trực quan hoá luồng việc trên bảng, giới hạn Work In Progress, không bắt buộc timebox. Scrum có sprint cố định, các sự kiện và vai trò quy định.",
+    "why": [
+      "",
+      "Vai trò Scrum Master và sprint là của Scrum, không bắt buộc ở Kanban.",
+      "Scrum có Product Backlog và Sprint Backlog.",
+      "Kanban thuộc họ Agile/Lean, không dành riêng cho Waterfall."
+    ]
+  },
+  {
+    "id": "M4-049",
+    "m": "M4",
+    "tag": "Scrum",
+    "d": "M",
+    "q": "Story point trong Agile dùng để làm gì?",
+    "opts": [
+      "Đếm tổng số dòng code mà developer phải viết cho từng user story trong sprint",
+      "Tính mức lương và thưởng cho developer dựa trên số story hoàn thành trong sprint",
+      "Ước lượng độ lớn tương đối của user story, không phải số giờ chính xác",
+      "Đo số lỗi phát sinh sau khi phát hành sản phẩm cho khách hàng ở mỗi sprint"
+    ],
+    "a": 2,
+    "exp": "Story point là đơn vị tương đối để so sánh các story với nhau; velocity (tổng point hoàn thành mỗi sprint) giúp dự báo. User story thường viết dạng 'Là một..., tôi muốn..., để...'.",
+    "why": [
+      "Story point không đo số dòng code.",
+      "Story point không liên quan tới tính lương.",
+      "",
+      "Số lỗi sau phát hành là chỉ số chất lượng, không phải story point."
+    ]
+  },
+  {
+    "id": "M4-050",
+    "m": "M4",
+    "tag": "Scrum",
+    "d": "M",
+    "q": "Điểm khác biệt chính giữa Waterfall và Agile là gì?",
+    "opts": [
+      "Waterfall đi tuần tự, đổi yêu cầu muộn tốn kém; Agile lặp ngắn, đón nhận thay đổi, giao sớm",
+      "Agile hoàn toàn không cần kiểm thử, trong khi Waterfall luôn có pha kiểm thử riêng",
+      "Waterfall giao sản phẩm sau mỗi tuần, còn Agile chỉ giao một lần ở cuối dự án",
+      "Agile chỉ dùng cho phát triển phần cứng, còn Waterfall chỉ dùng cho phần mềm"
+    ],
+    "a": 0,
+    "exp": "Waterfall: phân tích, thiết kế, lập trình, kiểm thử, triển khai tuần tự. Agile: chia nhỏ thành vòng lặp, nhận phản hồi liên tục, thích ứng với thay đổi.",
+    "why": [
+      "",
+      "Agile vẫn kiểm thử, thậm chí kiểm thử liên tục.",
+      "Đảo ngược: Agile mới giao thường xuyên, Waterfall thường giao ở cuối.",
+      "Cả hai đều có thể dùng cho phần mềm; Agile phổ biến nhất ở phần mềm."
+    ]
+  },
+  {
+    "id": "M4-051",
+    "m": "M4",
+    "tag": "Testing",
+    "d": "E",
+    "q": "Mức kiểm thử nào do khách hàng hoặc người dùng thực hiện để quyết định nghiệm thu hệ thống?",
+    "opts": [
+      "Unit Test (từng hàm)",
+      "Integration Test (liên module)",
+      "Acceptance Test (UAT)",
+      "System Test (toàn hệ thống)"
+    ],
+    "a": 2,
+    "exp": "UAT (User Acceptance Testing) xác nhận hệ thống đáp ứng nhu cầu nghiệp vụ, do người dùng hoặc khách hàng thực hiện trước khi nghiệm thu.",
+    "why": [
+      "Unit Test do developer viết để kiểm thử từng đơn vị code.",
+      "Integration Test kiểm tra tương tác giữa các module hoặc dịch vụ.",
+      "",
+      "System Test kiểm tra toàn hệ thống theo đặc tả, thường do đội QA thực hiện."
+    ]
+  },
+  {
+    "id": "M4-052",
+    "m": "M4",
+    "tag": "Testing",
+    "d": "M",
+    "q": "Mục đích của regression testing là gì?",
+    "opts": [
+      "Đảm bảo thay đổi mới không làm hỏng chức năng đã chạy đúng trước đó",
+      "Kiểm tra nhanh bản build mới có chạy được các chức năng cơ bản hay không",
+      "Đo hiệu năng của hệ thống khi chịu tải lớn từ nhiều người dùng",
+      "Kiểm tra giao diện hiển thị trên nhiều loại trình duyệt khác nhau"
+    ],
+    "a": 0,
+    "exp": "Regression test chạy lại các test hiện có sau thay đổi để phát hiện lỗi hồi quy; thường được tự động hoá trong CI.",
+    "why": [
+      "",
+      "Đó là mục đích của smoke test.",
+      "Đó là mục đích của kiểm thử hiệu năng/tải (performance/load test).",
+      "Đó là kiểm thử tương thích (compatibility test)."
+    ]
+  },
+  {
+    "id": "M4-053",
+    "m": "M4",
+    "tag": "Testing",
+    "d": "H",
+    "q": "Smoke test khác sanity test ở điểm nào?",
+    "opts": [
+      "Smoke chỉ chạy sau khi release lên production; Sanity chạy trước khi viết dòng code nào",
+      "Smoke: kiểm tra nhanh chức năng cốt lõi build mới; Sanity: kiểm tra hẹp sau sửa lỗi",
+      "Cả smoke và sanity đều là kiểm thử hiệu năng dưới tải lớn của hệ thống",
+      "Smoke là kiểm thử bảo mật của hệ thống; Sanity là kiểm thử giao diện người dùng"
+    ],
+    "a": 1,
+    "exp": "Smoke test (build verification) rộng nhưng nông trên chức năng chính. Sanity test hẹp nhưng sâu, tập trung vào vùng vừa thay đổi hoặc sửa.",
+    "why": [
+      "Smoke test chạy trên build mới ngay sau khi build, không phải sau release.",
+      "",
+      "Cả hai là kiểm thử chức năng nhanh, không phải kiểm thử hiệu năng.",
+      "Smoke và sanity không phân loại theo bảo mật hay giao diện."
+    ]
+  },
+  {
+    "id": "M4-054",
+    "m": "M4",
+    "tag": "Testing",
+    "d": "M",
+    "q": "Black-box testing và white-box testing khác nhau như thế nào?",
+    "opts": [
+      "Black-box cần đọc toàn bộ mã nguồn; còn white-box thì không cần biết mã nguồn",
+      "Black-box chỉ dành cho kiểm thử hiệu năng; còn white-box chỉ dành cho kiểm thử giao diện",
+      "Black-box chỉ do developer thực hiện; còn white-box chỉ do khách hàng thực hiện",
+      "Black-box dựa vào yêu cầu và đầu vào/ra, không cần code; white-box dựa vào cấu trúc code"
+    ],
+    "a": 3,
+    "exp": "Black-box kiểm thử hành vi bên ngoài (đặc tả, đầu vào/ra). White-box (glass-box) dùng hiểu biết về code để thiết kế test phủ nhánh, câu lệnh, điều kiện.",
+    "why": [
+      "Đảo ngược: white-box mới cần đọc code.",
+      "Cả hai phương pháp áp dụng cho nhiều loại kiểm thử, không bị giới hạn như vậy.",
+      "Người thực hiện không quyết định đó là black-box hay white-box.",
+      ""
+    ]
+  },
+  {
+    "id": "M4-055",
+    "m": "M4",
+    "tag": "Testing",
+    "d": "M",
+    "q": "TDD (Test-Driven Development) theo chu trình nào?",
+    "opts": [
+      "Viết toàn bộ code của tính năng → viết test sau cùng → rồi mới triển khai tiếp",
+      "Viết test thất bại (Red) → code tối thiểu cho test qua (Green) → refactor",
+      "Thiết kế giao diện người dùng → viết tài liệu mô tả → rồi mới viết test sau cùng",
+      "Chạy test thủ công → sửa lỗi phát hiện được → rồi mới viết test tự động sau"
+    ],
+    "a": 1,
+    "exp": "TDD là Red-Green-Refactor: viết test trước, làm cho nó qua bằng code đơn giản nhất, rồi dọn dẹp code mà vẫn giữ test xanh.",
+    "why": [
+      "Viết code trước rồi test sau không phải TDD.",
+      "",
+      "TDD bắt đầu bằng test, không phải giao diện hay tài liệu.",
+      "TDD dùng test tự động viết trước, không phải test thủ công rồi sửa lỗi."
+    ]
+  },
+  {
+    "id": "M4-056",
+    "m": "M4",
+    "tag": "Testing",
+    "d": "H",
+    "q": "Khi unit test một service có gọi API thanh toán bên ngoài, việc dùng mock nhằm mục đích gì?",
+    "opts": [
+      "Gọi trực tiếp API thanh toán thật để kết quả giống hệt môi trường production",
+      "Thay phụ thuộc ngoài bằng đối tượng giả kiểm soát được để test nhanh, ổn định, cô lập",
+      "Tăng độ phủ code bằng cách bỏ qua các câu lệnh assert trong từng test case",
+      "Chạy cùng một bộ test trên nhiều thiết bị khác nhau tại cùng một thời điểm"
+    ],
+    "a": 1,
+    "exp": "Mock/stub thay thế dependency (API, DB, mạng) để unit test độc lập, lặp lại được, không tốn tiền hay phụ thuộc mạng, và kiểm tra được cả cách service gọi dependency.",
+    "why": [
+      "Gọi API thật làm test chậm, không ổn định và có thể phát sinh giao dịch thật.",
+      "",
+      "Bỏ assert làm test mất ý nghĩa, và mock không liên quan tới độ phủ.",
+      "Chạy trên nhiều thiết bị là mục đích của kiểm thử đa nền tảng, không liên quan tới mock."
+    ]
+  }
+]

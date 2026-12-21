@@ -1,0 +1,884 @@
+[
+ {
+  "id": "M6-001",
+  "m": "M6",
+  "tag": "VinaPhone",
+  "d": "E",
+  "q": "VinaPhone là thương hiệu của loại dịch vụ nào thuộc hệ sinh thái VNPT?",
+  "opts": [
+   "Dịch vụ thông tin di động (mạng di động)",
+   "Dịch vụ truyền hình Internet theo yêu cầu (IPTV)",
+   "Dịch vụ Internet cáp quang đến nhà thuê bao",
+   "Dịch vụ điện toán đám mây cho doanh nghiệp"
+  ],
+  "a": 0,
+  "exp": "VinaPhone là thương hiệu mạng di động của VNPT, cung cấp thoại, SMS và dữ liệu di động (2G/3G/4G/5G).",
+  "why": [
+   "",
+   "Dịch vụ IPTV của VNPT có tên MyTV.",
+   "Dịch vụ Internet cáp quang của VNPT có tên FiberVNN.",
+   "Điện toán đám mây của VNPT là VNPT Cloud."
+  ]
+ },
+ {
+  "id": "M6-002",
+  "m": "M6",
+  "tag": "VinaPhone",
+  "d": "M",
+  "q": "Đầu số di động 091 và 094 thuộc nhà mạng nào?",
+  "opts": [
+   "VinaPhone",
+   "Viettel",
+   "MobiFone",
+   "Vietnamobile"
+  ],
+  "a": 0,
+  "exp": "Các đầu số 091 và 094 (cùng một số đầu số khác như 088, 081–085) là của VinaPhone thuộc VNPT.",
+  "why": [
+   "",
+   "Viettel dùng các đầu số như 096, 097, 098.",
+   "MobiFone dùng các đầu số như 090, 093.",
+   "Vietnamobile dùng các đầu số như 092, 056, 058."
+  ]
+ },
+ {
+  "id": "M6-003",
+  "m": "M6",
+  "tag": "VinaPhone",
+  "d": "M",
+  "q": "Một sinh viên muốn chủ động kiểm soát chi phí bằng cách nạp tiền trước và chỉ dùng trong phạm vi số dư tài khoản. Loại thuê bao nào phù hợp nhất?",
+  "opts": [
+   "Thuê bao trả sau (postpaid) với hạn mức tuỳ ý",
+   "Thuê bao doanh nghiệp có hợp đồng nhiều năm",
+   "Thuê bao điện thoại cố định (PSTN)",
+   "Thuê bao trả trước (prepaid)"
+  ],
+  "a": 3,
+  "exp": "Thuê bao trả trước chỉ sử dụng được trong phạm vi số dư đã nạp, nên dễ kiểm soát chi phí. Trả sau tính cước theo kỳ sau khi sử dụng.",
+  "why": [
+   "Trả sau thanh toán cước sau khi dùng nên khó chủ động chặn chi phí.",
+   "Hợp đồng doanh nghiệp không nhằm mục tiêu kiểm soát chi tiêu cá nhân bằng nạp trước.",
+   "Thuê bao cố định không phải loại thuê bao di động nạp tiền trước.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-004",
+  "m": "M6",
+  "tag": "FiberVNN & FTTH",
+  "d": "E",
+  "q": "FiberVNN là dịch vụ gì của VNPT?",
+  "opts": [
+   "Truyền hình trả tiền qua vệ tinh cho hộ gia đình",
+   "Dịch vụ thoại di động 4G cho thuê bao trả sau",
+   "Internet băng rộng cáp quang tới nhà (FTTH)",
+   "Dịch vụ chữ ký số từ xa cho cá nhân, doanh nghiệp"
+  ],
+  "a": 2,
+  "exp": "FiberVNN là dịch vụ truy nhập Internet bằng cáp quang tới nhà thuê bao (FTTH), tốc độ cao và ổn định hơn cáp đồng ADSL.",
+  "why": [
+   "Truyền hình của VNPT là MyTV (IPTV qua mạng băng rộng), không phải vệ tinh.",
+   "Dịch vụ thoại di động là VinaPhone, không phải FiberVNN.",
+   "",
+   "Chữ ký số từ xa là VNPT SmartCA."
+  ]
+ },
+ {
+  "id": "M6-005",
+  "m": "M6",
+  "tag": "FiberVNN & FTTH",
+  "d": "M",
+  "q": "Trong mạng cáp quang GPON, thiết bị đặt tại nhà khách hàng và thiết bị đặt tại nhà trạm của nhà mạng lần lượt là gì?",
+  "opts": [
+   "OLT và ONT",
+   "ONT và OLT",
+   "Router lõi và switch",
+   "Modem và DSLAM"
+  ],
+  "a": 1,
+  "exp": "ONT (Optical Network Terminal) là thiết bị đầu cuối tại nhà khách hàng; OLT (Optical Line Terminal) đặt tại nhà trạm/tổng đài của nhà mạng.",
+  "why": [
+   "Đảo ngược: OLT đặt ở nhà trạm, ONT mới đặt ở nhà khách hàng.",
+   "",
+   "Router lõi và switch là thiết bị mạng lõi/truy cập, không phải cặp thiết bị đầu cuối của GPON.",
+   "Modem và DSLAM thuộc công nghệ ADSL, không phải GPON."
+  ]
+ },
+ {
+  "id": "M6-006",
+  "m": "M6",
+  "tag": "FiberVNN & FTTH",
+  "d": "H",
+  "q": "Khách hàng FTTH báo mất Internet, đèn LOS trên thiết bị ONT sáng đỏ hoặc nhấp nháy. Nguyên nhân khả dĩ nhất là gì?",
+  "opts": [
+   "Mất tín hiệu quang đầu vào (cáp đứt, gập hoặc đầu nối bẩn)",
+   "Router Wi-Fi trong nhà đặt sai kênh sóng nên bị nhiễu",
+   "Máy chủ DNS của nhà mạng quá tải khiến trang web tải chậm",
+   "Ổ đĩa máy tính của khách đã đầy dung lượng lưu trữ"
+  ],
+  "a": 0,
+  "exp": "LOS là viết tắt của Loss of Signal: ONT không nhận được tín hiệu quang từ OLT, thường do đứt/gập cáp hoặc đầu nối hỏng, bẩn.",
+  "why": [
+   "",
+   "Nhiễu kênh Wi-Fi chỉ làm yếu sóng không dây, không làm đèn LOS của ONT báo đỏ.",
+   "DNS quá tải gây chậm khi phân giải tên miền, không liên quan tới tín hiệu quang ở cổng PON.",
+   "Ổ đĩa đầy là lỗi của máy khách, không ảnh hưởng đèn LOS trên ONT."
+  ]
+ },
+ {
+  "id": "M6-007",
+  "m": "M6",
+  "tag": "MyTV",
+  "d": "E",
+  "q": "MyTV là dịch vụ gì của VNPT?",
+  "opts": [
+   "Mạng xã hội chia sẻ video",
+   "Truyền hình Internet (IPTV)",
+   "Truyền hình cáp đồng trục analog",
+   "Dịch vụ lưu trữ đám mây"
+  ],
+  "a": 1,
+  "exp": "MyTV là dịch vụ truyền hình Internet (IPTV) của VNPT, truyền kênh truyền hình và nội dung theo yêu cầu qua mạng băng rộng.",
+  "why": [
+   "MyTV không phải mạng xã hội.",
+   "",
+   "IPTV truyền qua mạng IP, không phải cáp đồng trục analog.",
+   "Lưu trữ đám mây là dịch vụ của VNPT Cloud."
+  ]
+ },
+ {
+  "id": "M6-008",
+  "m": "M6",
+  "tag": "MyTV",
+  "d": "H",
+  "q": "IPTV (như MyTV) khác với dịch vụ OTT (xem video qua Internet công cộng) ở điểm cốt lõi nào?",
+  "opts": [
+   "IPTV chỉ truyền tín hiệu analog qua sóng vô tuyến mặt đất",
+   "IPTV chạy trên hạ tầng do nhà mạng quản lý, có QoS được bảo đảm",
+   "OTT luôn có QoS được bảo đảm, còn IPTV chạy trên Internet công cộng",
+   "IPTV không hỗ trợ video theo yêu cầu (VOD), chỉ phát kênh trực tiếp"
+  ],
+  "a": 1,
+  "exp": "IPTV do nhà mạng triển khai trên mạng được quản lý, có thể ưu tiên băng thông và QoS. OTT đi qua Internet công cộng nên chất lượng phụ thuộc đường truyền.",
+  "why": [
+   "IPTV truyền gói IP số trên mạng băng rộng, không phải analog vô tuyến.",
+   "",
+   "Ngược lại: OTT chạy trên Internet công cộng nên không bảo đảm QoS.",
+   "IPTV hỗ trợ cả kênh trực tiếp lẫn VOD."
+  ]
+ },
+ {
+  "id": "M6-009",
+  "m": "M6",
+  "tag": "VNPT Cloud & DC",
+  "d": "E",
+  "q": "Doanh nghiệp thuê máy chủ ảo, lưu trữ và mạng từ nhà cung cấp cloud, rồi tự cài hệ điều hành và ứng dụng. Đây là mô hình dịch vụ nào?",
+  "opts": [
+   "SaaS (Software as a Service, ứng dụng dùng sẵn)",
+   "PaaS (Platform as a Service, nền tảng chạy mã)",
+   "IaaS (Infrastructure as a Service, hạ tầng)",
+   "FaaS (Function as a Service, chạy hàm theo sự kiện)"
+  ],
+  "a": 2,
+  "exp": "IaaS cung cấp hạ tầng (máy ảo, lưu trữ, mạng); khách hàng tự quản lý hệ điều hành và ứng dụng trên đó.",
+  "why": [
+   "SaaS cung cấp ứng dụng hoàn chỉnh dùng sẵn; khách không tự cài hệ điều hành.",
+   "PaaS cung cấp sẵn nền tảng chạy mã; khách không quản lý hệ điều hành.",
+   "",
+   "FaaS chạy từng hàm theo sự kiện, khách không quản lý máy chủ."
+  ]
+ },
+ {
+  "id": "M6-010",
+  "m": "M6",
+  "tag": "VNPT Cloud & DC",
+  "d": "M",
+  "q": "Một website thương mại điện tử chỉ cần nhiều tài nguyên vào các đợt khuyến mãi. Lợi ích nào của điện toán đám mây phù hợp nhất?",
+  "opts": [
+   "Mua trước máy chủ vật lý dư công suất cho đợt cao điểm",
+   "Co giãn tài nguyên theo nhu cầu, trả tiền theo mức dùng",
+   "Dữ liệu luôn nằm trên máy tính cá nhân của quản trị viên",
+   "Giá thuê cố định theo năm dù lưu lượng tăng hay giảm"
+  ],
+  "a": 1,
+  "exp": "Cloud cho phép tăng/giảm tài nguyên (elasticity) khi tải thay đổi và tính phí theo mức dùng, tránh đầu tư dư công suất cho thời điểm cao điểm.",
+  "why": [
+   "Mua dư công suất gây lãng phí ngoài mùa khuyến mãi, không phải lợi ích của cloud.",
+   "",
+   "Cloud lưu dữ liệu ở trung tâm dữ liệu của nhà cung cấp, không phải trên máy cá nhân.",
+   "Giá cố định theo năm không phản ánh tải tăng giảm; cloud tính phí theo mức dùng."
+  ]
+ },
+ {
+  "id": "M6-011",
+  "m": "M6",
+  "tag": "VNPT Cloud & DC",
+  "d": "H",
+  "q": "Theo phân loại Tier của Uptime Institute, Data Center Tier III nổi bật ở đặc điểm nào?",
+  "opts": [
+   "Một đường nguồn và làm mát duy nhất, không dự phòng (Tier I)",
+   "Chịu lỗi hoàn toàn, hai hệ thống chạy đồng thời (Tier IV)",
+   "Dự phòng một số thành phần, chỉ một đường phân phối (Tier II)",
+   "Bảo trì không cần dừng hệ thống (concurrently maintainable)"
+  ],
+  "a": 3,
+  "exp": "Tier III yêu cầu có thể bảo trì từng thành phần mà không ngừng dịch vụ nhờ đường phân phối nguồn/làm mát dự phòng. Tier IV nâng lên mức chịu lỗi; Tier I không có dự phòng.",
+  "why": [
+   "Một đường nguồn/làm mát không dự phòng là đặc trưng Tier I.",
+   "Chịu lỗi hoàn toàn với hai hệ thống hoạt động đồng thời là Tier IV.",
+   "Tier II có dự phòng thành phần nhưng chỉ một đường phân phối, bảo trì phải ngừng hệ thống.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-012",
+  "m": "M6",
+  "tag": "iGate & iOffice",
+  "d": "M",
+  "q": "Người dân muốn nộp hồ sơ xin cấp giấy phép xây dựng qua mạng và theo dõi tiến độ xử lý mà không phải đến cơ quan. Hệ thống phù hợp của VNPT là gì?",
+  "opts": [
+   "VNPT-HIS (quản lý bệnh viện)",
+   "vnEdu (quản lý giáo dục)",
+   "VNPT iGate (cổng dịch vụ công)",
+   "VNPT SmartCA (chữ ký số từ xa)"
+  ],
+  "a": 2,
+  "exp": "VNPT iGate là nền tảng cổng dịch vụ công và hệ thống một cửa điện tử, cho phép tiếp nhận, xử lý và theo dõi hồ sơ thủ tục hành chính trực tuyến.",
+  "why": [
+   "VNPT-HIS phục vụ bệnh viện, không xử lý hồ sơ hành chính của người dân.",
+   "vnEdu phục vụ nhà trường và phụ huynh, không phải thủ tục hành chính.",
+   "",
+   "SmartCA chỉ cung cấp chữ ký số, không phải cổng nộp và theo dõi hồ sơ."
+  ]
+ },
+ {
+  "id": "M6-013",
+  "m": "M6",
+  "tag": "iGate & iOffice",
+  "d": "E",
+  "q": "VNPT iOffice chủ yếu phục vụ nhu cầu nào của cơ quan, doanh nghiệp?",
+  "opts": [
+   "Quản lý hồ sơ bệnh án, viện phí và đơn thuốc",
+   "Quản lý văn bản, điều hành (đến/đi, trình ký)",
+   "Quản lý điểm số, học bạ và sổ liên lạc học sinh",
+   "Giám sát camera giao thông và an ninh toàn thành phố"
+  ],
+  "a": 1,
+  "exp": "iOffice là giải pháp quản lý văn bản và điều hành tác nghiệp trong cơ quan, doanh nghiệp: luân chuyển văn bản, trình ký, giao việc và theo dõi tiến độ.",
+  "why": [
+   "Bệnh án và viện phí thuộc nhóm bệnh viện (VNPT-HIS).",
+   "",
+   "Điểm số và học bạ thuộc nhóm giáo dục (vnEdu).",
+   "Giám sát camera đô thị thuộc nhóm giải pháp điều hành thông minh/đô thị thông minh (IOC)."
+  ]
+ },
+ {
+  "id": "M6-014",
+  "m": "M6",
+  "tag": "iGate & iOffice",
+  "d": "M",
+  "q": "Một sở cần: (1) công dân nộp hồ sơ thủ tục hành chính trực tuyến, (2) cán bộ luân chuyển và phê duyệt văn bản nội bộ. Cặp giải pháp phù hợp nhất là gì?",
+  "opts": [
+   "(1) VNPT iOffice, (2) VNPT iGate",
+   "(1) vnEdu, (2) VNPT iGate",
+   "(1) VNPT iGate, (2) VNPT-HIS",
+   "(1) VNPT iGate, (2) VNPT iOffice"
+  ],
+  "a": 3,
+  "exp": "iGate hướng tới người dân (cổng dịch vụ công, một cửa); iOffice hướng tới nội bộ cơ quan (quản lý văn bản, điều hành).",
+  "why": [
+   "Đã đảo ngược vai trò của iGate và iOffice.",
+   "vnEdu là giải pháp giáo dục, không phải cổng nộp hồ sơ hành chính.",
+   "VNPT-HIS là hệ thống bệnh viện, không dùng để luân chuyển văn bản hành chính.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-015",
+  "m": "M6",
+  "tag": "iGate & iOffice",
+  "d": "M",
+  "q": "Khi lãnh đạo ký số văn bản điện tử trên hệ thống quản lý văn bản như iOffice, giá trị chính của chữ ký số là gì?",
+  "opts": [
+   "Tự động dịch nội dung văn bản sang tiếng Anh khi gửi đi",
+   "Tăng tốc độ truyền tệp khi gửi văn bản qua Internet",
+   "Xác thực người ký và bảo đảm văn bản không bị sửa",
+   "Nén dung lượng tệp để tiết kiệm không gian lưu trữ"
+  ],
+  "a": 2,
+  "exp": "Chữ ký số gắn định danh của người ký với nội dung văn bản: xác thực nguồn gốc, bảo đảm toàn vẹn và chống chối bỏ.",
+  "why": [
+   "Chữ ký số không có chức năng dịch thuật.",
+   "Chữ ký số không ảnh hưởng tốc độ đường truyền.",
+   "",
+   "Chữ ký số không nén dữ liệu."
+  ]
+ },
+ {
+  "id": "M6-016",
+  "m": "M6",
+  "tag": "vnEdu & HIS",
+  "d": "E",
+  "q": "vnEdu của VNPT phục vụ lĩnh vực nào?",
+  "opts": [
+   "Giáo dục: quản lý nhà trường, điểm số, học bạ",
+   "Y tế: quản lý bệnh viện, bệnh án và viện phí",
+   "Tài chính: ví điện tử và thanh toán di động",
+   "Giao thông: điều khiển đèn tín hiệu đô thị"
+  ],
+  "a": 0,
+  "exp": "vnEdu là hệ sinh thái giải pháp quản lý giáo dục: quản lý hồ sơ, điểm số, học bạ, sổ liên lạc điện tử và kết nối nhà trường với phụ huynh.",
+  "why": [
+   "",
+   "Quản lý bệnh viện là VNPT-HIS.",
+   "Ví điện tử và thanh toán là nhóm VNPT Pay/Money.",
+   "Điều khiển đèn tín hiệu thuộc giải pháp giao thông thông minh, không phải vnEdu."
+  ]
+ },
+ {
+  "id": "M6-017",
+  "m": "M6",
+  "tag": "vnEdu & HIS",
+  "d": "M",
+  "q": "Phụ huynh muốn xem điểm, nhận thông báo và trao đổi với giáo viên chủ nhiệm qua ứng dụng; nhà trường muốn quản lý học bạ và điểm số điện tử. Nền tảng nào phù hợp?",
+  "opts": [
+   "VNPT IOC",
+   "VNPT Invoice",
+   "vnEdu",
+   "VNPT iOffice"
+  ],
+  "a": 2,
+  "exp": "vnEdu cung cấp sổ liên lạc điện tử, học bạ số và quản lý điểm, phục vụ cả nhà trường lẫn phụ huynh.",
+  "why": [
+   "IOC là trung tâm điều hành thông minh cho thành phố.",
+   "VNPT Invoice dùng để phát hành hoá đơn điện tử.",
+   "",
+   "iOffice quản lý văn bản và điều hành trong cơ quan, không chuyên cho trường học."
+  ]
+ },
+ {
+  "id": "M6-018",
+  "m": "M6",
+  "tag": "vnEdu & HIS",
+  "d": "E",
+  "q": "HIS trong VNPT-HIS là viết tắt của cụm từ nào?",
+  "opts": [
+   "Hospital Information System (thông tin bệnh viện)",
+   "Health Insurance Service (dịch vụ bảo hiểm y tế)",
+   "Human Identity System (hệ thống định danh)",
+   "Hospital Inventory Scheduler (lập lịch vật tư)"
+  ],
+  "a": 0,
+  "exp": "HIS là hệ thống thông tin quản lý bệnh viện: tiếp đón, khám chữa bệnh, xét nghiệm, dược, viện phí và hồ sơ bệnh án điện tử.",
+  "why": [
+   "",
+   "Đây không phải cách viết đầy đủ của HIS; bảo hiểm y tế chỉ là một nghiệp vụ trong bệnh viện.",
+   "HIS không liên quan tới định danh con người.",
+   "HIS là hệ thống thông tin quản lý toàn bộ nghiệp vụ bệnh viện, không chỉ lập lịch vật tư."
+  ]
+ },
+ {
+  "id": "M6-019",
+  "m": "M6",
+  "tag": "vnEdu & HIS",
+  "d": "M",
+  "q": "Một bệnh viện cần hệ thống thống nhất để quản lý tiếp đón bệnh nhân, chỉ định xét nghiệm, đơn thuốc, viện phí và hồ sơ bệnh án điện tử. Giải pháp phù hợp của VNPT là gì?",
+  "opts": [
+   "vnEdu",
+   "VNPT-HIS",
+   "VNPT iGate",
+   "VNPT eContract"
+  ],
+  "a": 1,
+  "exp": "VNPT-HIS là hệ thống thông tin bệnh viện, tích hợp các nghiệp vụ khám chữa bệnh, xét nghiệm, dược, viện phí và bệnh án điện tử.",
+  "why": [
+   "vnEdu phục vụ lĩnh vực giáo dục.",
+   "",
+   "iGate là cổng dịch vụ công và một cửa điện tử.",
+   "eContract dùng cho hợp đồng điện tử."
+  ]
+ },
+ {
+  "id": "M6-020",
+  "m": "M6",
+  "tag": "SmartCA & CA",
+  "d": "E",
+  "q": "VNPT SmartCA là dịch vụ gì?",
+  "opts": [
+   "Dịch vụ cấp địa chỉ IP tĩnh và tên miền cho doanh nghiệp",
+   "Phần mềm diệt virus và tường lửa cho máy tính",
+   "Thẻ SIM đặc biệt lưu danh bạ và danh sách cuộc gọi",
+   "Chữ ký số từ xa, ký bằng ứng dụng trên điện thoại"
+  ],
+  "a": 3,
+  "exp": "SmartCA là dịch vụ chữ ký số từ xa (remote signing): khoá ký được bảo quản trên hệ thống của nhà cung cấp và người dùng ký qua ứng dụng sau khi xác thực.",
+  "why": [
+   "IP tĩnh và tên miền là dịch vụ kết nối Internet, không liên quan tới chữ ký.",
+   "SmartCA không phải phần mềm bảo mật máy tính mà là dịch vụ chứng thực chữ ký số.",
+   "SmartCA không phải thẻ SIM; việc ký thực hiện qua ứng dụng sau khi xác thực.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-021",
+  "m": "M6",
+  "tag": "SmartCA & CA",
+  "d": "M",
+  "q": "So với USB Token chứa chứng thư số, ưu điểm chính của chữ ký số từ xa (như SmartCA) là gì?",
+  "opts": [
+   "Không cần chứng thư số, chỉ dùng mật khẩu đăng nhập thường",
+   "Không cần thiết bị vật lý, ký bằng điện thoại sau xác thực",
+   "Chữ ký luôn hợp lệ ngay cả khi người dùng chưa xác thực",
+   "Chỉ ký được khi máy tính cắm cáp mạng LAN trong công ty"
+  ],
+  "a": 1,
+  "exp": "Chữ ký số từ xa vẫn dựa trên chứng thư số và khoá bí mật, nhưng khoá được lưu an toàn ở phía nhà cung cấp nên người dùng không cần mang USB Token.",
+  "why": [
+   "Chữ ký số từ xa vẫn dùng chứng thư số và khoá bí mật (lưu an toàn ở hệ thống chứng thực).",
+   "",
+   "Chữ ký chỉ có giá trị khi người ký đã được xác thực.",
+   "Ký từ xa không phụ thuộc cáp LAN; chỉ cần kết nối Internet."
+  ]
+ },
+ {
+  "id": "M6-022",
+  "m": "M6",
+  "tag": "SmartCA & CA",
+  "d": "M",
+  "q": "Trong hạ tầng khoá công khai (PKI), tổ chức chứng thực chữ ký số (CA, ví dụ VNPT CA) có vai trò gì?",
+  "opts": [
+   "Mã hoá toàn bộ lưu lượng Internet của người dùng cuối",
+   "Cấp chứng thư số xác nhận khoá công khai của một chủ thể",
+   "Cấp địa chỉ IP và quản lý tên miền cho website",
+   "Chuyển văn bản giấy thành tệp PDF đã có chữ ký"
+  ],
+  "a": 1,
+  "exp": "CA là bên thứ ba tin cậy: xác minh danh tính và ký cấp chứng thư số, nhờ đó người nhận tin rằng khoá công khai đúng là của người ký.",
+  "why": [
+   "CA không mã hoá lưu lượng; việc đó do TLS/VPN đảm nhiệm.",
+   "",
+   "Cấp IP là việc của nhà mạng/RIR, tên miền do nhà đăng ký tên miền quản lý.",
+   "Chuyển giấy sang PDF là số hoá/scan, không phải vai trò của CA."
+  ]
+ },
+ {
+  "id": "M6-023",
+  "m": "M6",
+  "tag": "SmartCA & CA",
+  "d": "H",
+  "q": "Khi ký số một văn bản, quy trình đúng là gì?",
+  "opts": [
+   "Mã hoá toàn bộ văn bản bằng khoá công khai của người ký",
+   "Gửi kèm khoá bí mật để người nhận tự đối chiếu nội dung",
+   "Băm nội dung rồi mã hoá giá trị băm bằng khoá bí mật của người ký",
+   "Băm nội dung rồi mã hoá giá trị băm bằng khoá công khai của người nhận"
+  ],
+  "a": 2,
+  "exp": "Chữ ký số = băm nội dung rồi dùng khoá bí mật của người ký để ký giá trị băm. Người nhận dùng khoá công khai (trong chứng thư số) xác minh, bảo đảm toàn vẹn và không chối bỏ.",
+  "why": [
+   "Khoá công khai ai cũng có nên không thể chứng minh người ký; ký phải dùng khoá bí mật.",
+   "Khoá bí mật không bao giờ được chia sẻ; lộ khoá là mất giá trị chữ ký.",
+   "",
+   "Mã hoá bằng khoá công khai của người nhận là để giữ bí mật nội dung, không phải để ký."
+  ]
+ },
+ {
+  "id": "M6-024",
+  "m": "M6",
+  "tag": "eKYC",
+  "d": "E",
+  "q": "VNPT eKYC được dùng chủ yếu để làm gì?",
+  "opts": [
+   "Tăng băng thông và ổn định đường truyền cho thuê bao",
+   "Quản lý lịch học, điểm số và sổ liên lạc học sinh",
+   "Xác thực danh tính từ xa bằng giấy tờ và khuôn mặt",
+   "Phát hành và tra cứu hoá đơn điện tử cho doanh nghiệp"
+  ],
+  "a": 2,
+  "exp": "eKYC (electronic Know Your Customer) xác minh danh tính điện tử: đọc giấy tờ (OCR), so khớp khuôn mặt, kiểm tra người thật, giúp mở tài khoản hay đăng ký dịch vụ từ xa.",
+  "why": [
+   "eKYC không liên quan băng thông đường truyền.",
+   "Quản lý lịch học và điểm số là chức năng của vnEdu.",
+   "",
+   "Hoá đơn điện tử là nhóm giải pháp hoá đơn (VNPT Invoice)."
+  ]
+ },
+ {
+  "id": "M6-025",
+  "m": "M6",
+  "tag": "eKYC",
+  "d": "M",
+  "q": "Ngân hàng muốn cho khách mở tài khoản trực tuyến mà không cần đến quầy. Quy trình eKYC điển hình gồm những bước nào?",
+  "opts": [
+   "OCR giấy tờ, chụp khuôn mặt, kiểm tra liveness, so khớp mặt với ảnh giấy tờ",
+   "Gửi email xác nhận rồi mở tài khoản ngay, không cần xác minh danh tính",
+   "Yêu cầu khách mang bản gốc giấy tờ đến chi nhánh để nhân viên quét",
+   "Chỉ cần nhập số điện thoại và mã OTP rồi hệ thống mở tài khoản luôn"
+  ],
+  "a": 0,
+  "exp": "eKYC kết hợp OCR để trích xuất thông tin giấy tờ, kiểm tra liveness để chống giả mạo và so khớp khuôn mặt với ảnh trên giấy tờ để xác định đúng người.",
+  "why": [
+   "",
+   "Không xác minh danh tính thì không phải eKYC.",
+   "Đến chi nhánh là quy trình trực tiếp (KYC truyền thống), không phải xác thực từ xa.",
+   "OTP chỉ xác thực quyền sử dụng số điện thoại, không xác minh đúng người và giấy tờ."
+  ]
+ },
+ {
+  "id": "M6-026",
+  "m": "M6",
+  "tag": "eKYC",
+  "d": "H",
+  "q": "Trong eKYC, liveness detection khác với face matching ở điểm nào?",
+  "opts": [
+   "Liveness so khớp mặt với ảnh giấy tờ, face matching kiểm tra người thật",
+   "Hai thuật ngữ cùng chỉ một bước, chỉ khác tên gọi theo nhà cung cấp",
+   "Liveness đọc chữ trên giấy tờ (OCR), face matching phát hiện giấy tờ giả",
+   "Liveness xác nhận người thật; face matching so mặt với ảnh giấy tờ"
+  ],
+  "a": 3,
+  "exp": "Liveness detection trả lời 'có phải người thật đang ở trước camera không'; face matching trả lời 'khuôn mặt này có trùng với ảnh trên giấy tờ không'.",
+  "why": [
+   "Hai vai trò bị đảo ngược: so khớp với ảnh giấy tờ là của face matching.",
+   "Hai bước khác nhau về mục đích và đầu vào.",
+   "Đọc chữ trên giấy tờ là OCR, không phải liveness.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-027",
+  "m": "M6",
+  "tag": "eContract & Invoice",
+  "d": "E",
+  "q": "VNPT eContract là giải pháp dành cho nhu cầu nào?",
+  "opts": [
+   "Quản lý bệnh án điện tử và viện phí bệnh viện",
+   "Giám sát chất lượng không khí và môi trường đô thị",
+   "Cấp phát băng thông 5G cho thuê bao di động",
+   "Lập, ký, lưu trữ hợp đồng điện tử trực tuyến"
+  ],
+  "a": 3,
+  "exp": "eContract hỗ trợ soạn thảo, ký (bằng chữ ký số/ký điện tử), gửi và lưu trữ hợp đồng điện tử, giảm in ấn và thời gian luân chuyển.",
+  "why": [
+   "Bệnh án điện tử thuộc nhóm bệnh viện (VNPT-HIS).",
+   "Giám sát môi trường thuộc giải pháp đô thị thông minh/IOC.",
+   "Cấp phát băng thông 5G là việc của hạ tầng mạng di động, không phải eContract.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-028",
+  "m": "M6",
+  "tag": "eContract & Invoice",
+  "d": "M",
+  "q": "Lợi ích nào là điển hình khi doanh nghiệp chuyển từ hợp đồng giấy sang hợp đồng điện tử có chữ ký số?",
+  "opts": [
+   "Ký xong không cần xác thực người ký ở bất kỳ bước nào của quy trình",
+   "Ký từ xa, theo dõi trạng thái ký, tiết kiệm in ấn và lưu kho",
+   "Nội dung hợp đồng tự cập nhật theo giá thị trường",
+   "Tệp điện tử luôn bất biến nên không cần chữ ký số"
+  ],
+  "a": 1,
+  "exp": "Hợp đồng điện tử cho phép các bên ký từ xa, theo dõi tiến trình và lưu trữ số hoá; chữ ký số bảo đảm toàn vẹn và xác thực người ký.",
+  "why": [
+   "Hợp đồng điện tử cần xác thực người ký, thường bằng chữ ký số.",
+   "",
+   "Hợp đồng điện tử không tự đổi nội dung; nội dung do các bên thoả thuận.",
+   "Tệp điện tử vẫn có thể bị sửa; chữ ký số là thứ phát hiện sửa đổi."
+  ]
+ },
+ {
+  "id": "M6-029",
+  "m": "M6",
+  "tag": "eContract & Invoice",
+  "d": "H",
+  "q": "Theo quy định hiện hành ở Việt Nam, 'hoá đơn điện tử có mã của cơ quan thuế' (ví dụ phát hành bằng giải pháp như VNPT Invoice) có đặc điểm nào?",
+  "opts": [
+   "Được cơ quan thuế cấp mã trước khi gửi cho người mua",
+   "Do người mua tự tạo mã sau khi đã nhận hàng và thanh toán",
+   "Là hoá đơn giấy được quét thành tệp PDF để lưu trữ",
+   "Không cần chữ ký số, chỉ cần thông tin người bán"
+  ],
+  "a": 0,
+  "exp": "Hoá đơn điện tử có mã là hoá đơn được cơ quan thuế cấp mã trước khi người bán gửi cho người mua; khác với hoá đơn điện tử không có mã do doanh nghiệp tự lập và gửi.",
+  "why": [
+   "",
+   "Mã do cơ quan thuế cấp, không phải do người mua tạo.",
+   "Hoá đơn điện tử được lập từ đầu dưới dạng dữ liệu, không phải bản quét hoá đơn giấy.",
+   "Hoá đơn điện tử vẫn phải có chữ ký số và thông tin đầy đủ của người bán, người mua."
+  ]
+ },
+ {
+  "id": "M6-030",
+  "m": "M6",
+  "tag": "IOC & Smart City",
+  "d": "E",
+  "q": "VNPT IOC (Intelligent Operations Center) là gì?",
+  "opts": [
+   "Giao thức định tuyến động giữa các router lõi",
+   "Phần mềm kế toán và quản lý kho cho doanh nghiệp",
+   "Hệ thống tổng đài tiếp nhận cuộc gọi chăm sóc khách hàng",
+   "Trung tâm điều hành tích hợp dữ liệu nhiều lĩnh vực"
+  ],
+  "a": 3,
+  "exp": "IOC tập hợp dữ liệu từ nhiều hệ thống (giao thông, an ninh, môi trường, dịch vụ công...) lên một nền tảng giám sát và điều hành thống nhất, phục vụ đô thị thông minh.",
+  "why": [
+   "Giao thức định tuyến là OSPF, BGP...; IOC là nền tảng ứng dụng điều hành.",
+   "IOC không phải phần mềm kế toán.",
+   "Tổng đài chăm sóc khách hàng là hệ thống khác; IOC tích hợp dữ liệu giám sát nhiều lĩnh vực.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-031",
+  "m": "M6",
+  "tag": "IOC & Smart City",
+  "d": "M",
+  "q": "Lãnh đạo thành phố muốn một màn hình tổng hợp theo thời gian thực dữ liệu giao thông, môi trường, an ninh và dịch vụ công để ra quyết định. Giải pháp phù hợp là gì?",
+  "opts": [
+   "VNPT eContract (hợp đồng điện tử)",
+   "VNPT SmartCA (chữ ký số từ xa)",
+   "VNPT IOC (điều hành thông minh)",
+   "MyTV (truyền hình Internet)"
+  ],
+  "a": 2,
+  "exp": "IOC tích hợp dữ liệu đa ngành và hiển thị trên dashboard giám sát, hỗ trợ lãnh đạo ra quyết định và điều phối xử lý sự cố.",
+  "why": [
+   "eContract phục vụ ký và lưu trữ hợp đồng, không tổng hợp dữ liệu đô thị.",
+   "SmartCA chỉ cấp chữ ký số, không tổng hợp dữ liệu.",
+   "",
+   "MyTV là dịch vụ truyền hình, không phải nền tảng điều hành."
+  ]
+ },
+ {
+  "id": "M6-032",
+  "m": "M6",
+  "tag": "VNPT Pay",
+  "d": "E",
+  "q": "Người dùng muốn thanh toán hoá đơn điện, nước và nạp tiền điện thoại ngay trên ứng dụng di động. Dịch vụ nào của VNPT thuộc nhóm phù hợp?",
+  "opts": [
+   "VNPT iOffice (quản lý văn bản)",
+   "VNPT-HIS (quản lý bệnh viện)",
+   "VNPT Pay (ví, thanh toán)",
+   "vnEdu (quản lý trường học)"
+  ],
+  "a": 2,
+  "exp": "VNPT Pay/VNPT Money là nhóm dịch vụ ví điện tử và thanh toán di động, cho phép thanh toán hoá đơn dịch vụ, nạp tiền điện thoại và các giao dịch khác.",
+  "why": [
+   "iOffice phục vụ điều hành văn bản nội bộ, không thanh toán hoá đơn.",
+   "VNPT-HIS phục vụ nghiệp vụ bệnh viện.",
+   "",
+   "vnEdu phục vụ giáo dục, không phải thanh toán."
+  ]
+ },
+ {
+  "id": "M6-033",
+  "m": "M6",
+  "tag": "4G/5G",
+  "d": "E",
+  "q": "Điểm khác biệt chung của 5G so với 4G LTE là gì?",
+  "opts": [
+   "Chỉ dùng cho thoại, không truyền được dữ liệu di động",
+   "Độ trễ cao hơn 4G để đổi lấy thời lượng pin dài hơn",
+   "Hoạt động độc lập, không cần trạm phát sóng hay anten",
+   "Tốc độ cao hơn, độ trễ thấp hơn, kết nối nhiều thiết bị"
+  ],
+  "a": 3,
+  "exp": "5G cải thiện ba mặt: băng thông (tốc độ), độ trễ và số thiết bị kết nối trên đơn vị diện tích.",
+  "why": [
+   "5G truyền dữ liệu tốc độ cao, không chỉ thoại.",
+   "Độ trễ của 5G thấp hơn 4G, không cao hơn.",
+   "5G vẫn cần trạm phát sóng và anten.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-034",
+  "m": "M6",
+  "tag": "4G/5G",
+  "d": "M",
+  "q": "Xe tự lái và phẫu thuật từ xa đòi hỏi độ trễ cực thấp và độ tin cậy cao. Nhóm dịch vụ 5G nào phục vụ các ứng dụng này?",
+  "opts": [
+   "eMBB (Enhanced Mobile Broadband, truy cập băng rộng)",
+   "mMTC (massive Machine-Type Communications, IoT)",
+   "URLLC (Ultra-Reliable Low-Latency Communications)",
+   "VoLTE (Voice over LTE, thoại qua mạng 4G)"
+  ],
+  "a": 2,
+  "exp": "URLLC tập trung vào độ trễ rất thấp và độ tin cậy cao. eMBB hướng tới băng thông lớn, mMTC hướng tới số lượng lớn thiết bị IoT.",
+  "why": [
+   "eMBB hướng tới tốc độ cao cho video, tải dữ liệu; không tối ưu độ trễ cực thấp.",
+   "mMTC phục vụ số lượng rất lớn cảm biến IoT, không nhấn mạnh độ trễ cực thấp.",
+   "",
+   "VoLTE là thoại trên mạng 4G LTE, không phải nhóm dịch vụ của 5G."
+  ]
+ },
+ {
+  "id": "M6-035",
+  "m": "M6",
+  "tag": "4G/5G",
+  "d": "M",
+  "q": "Đặc điểm nào đúng với 5G dùng băng tần sóng milimet (mmWave)?",
+  "opts": [
+   "Tốc độ rất lớn nhưng phủ ngắn, dễ bị chặn, cần nhiều trạm",
+   "Vùng phủ rộng hơn băng tần thấp và xuyên tường tốt hơn",
+   "Tốc độ thấp hơn băng tần thấp nhưng phủ sóng xa hơn nhiều",
+   "Phủ sóng xa nhờ nhiễu xạ mạnh khi đi vòng qua toà nhà"
+  ],
+  "a": 0,
+  "exp": "Sóng tần số rất cao mang được băng thông lớn nhưng suy hao mạnh theo khoảng cách và vật cản, nên cần triển khai dày các small cell.",
+  "why": [
+   "",
+   "mmWave có vùng phủ ngắn hơn băng tần thấp và xuyên tường kém.",
+   "mmWave có tốc độ cao hơn băng tần thấp, phủ sóng ngắn hơn.",
+   "Sóng tần số rất cao nhiễu xạ kém nên dễ bị toà nhà chặn."
+  ]
+ },
+ {
+  "id": "M6-036",
+  "m": "M6",
+  "tag": "4G/5G",
+  "d": "H",
+  "q": "Network slicing trong 5G cho phép điều gì?",
+  "opts": [
+   "Chia vật lý một trạm thành nhiều trạm nhỏ bằng cách cắt anten",
+   "Tạo nhiều mạng logic riêng trên cùng hạ tầng, mỗi lát có QoS riêng",
+   "Giảm băng thông của mọi thuê bao như nhau khi mạng tải cao",
+   "Tách SIM vật lý thành nhiều số thuê bao trên một thẻ"
+  ],
+  "a": 1,
+  "exp": "Network slicing dùng ảo hoá để tạo các mạng logic độc lập (ví dụ một lát cắt cho IoT, một lát cho URLLC) trên chung hạ tầng, mỗi lát đáp ứng yêu cầu QoS riêng.",
+  "why": [
+   "Network slicing là kỹ thuật phần mềm/ảo hoá, không phải cắt vật lý trạm hay anten.",
+   "",
+   "Slicing phân bổ riêng tài nguyên cho từng lát, không giảm đều băng thông.",
+   "Slicing không liên quan số thuê bao trên SIM."
+  ]
+ },
+ {
+  "id": "M6-037",
+  "m": "M6",
+  "tag": "4G/5G",
+  "d": "M",
+  "q": "Sự khác nhau giữa 5G Non-Standalone (NSA) và Standalone (SA) là gì?",
+  "opts": [
+   "NSA chạy hoàn toàn độc lập với 4G, SA bắt buộc cần lõi 4G",
+   "NSA neo vào lõi 4G (EPC), SA dùng lõi 5G (5GC) độc lập",
+   "NSA chỉ phục vụ thoại và SMS, SA chỉ phục vụ truyền dữ liệu",
+   "Hai chế độ chỉ khác nhau ở loại SIM và băng tần được cấp"
+  ],
+  "a": 1,
+  "exp": "NSA triển khai vô tuyến 5G trên lõi 4G sẵn có, còn SA dùng lõi 5G đầy đủ, mở ra các tính năng như network slicing và độ trễ rất thấp.",
+  "why": [
+   "Ngược lại: NSA phụ thuộc lõi 4G, SA mới độc lập.",
+   "",
+   "Cả hai chế độ đều hỗ trợ dữ liệu; điểm khác là lõi mạng.",
+   "Sự khác biệt nằm ở kiến trúc lõi mạng chứ không phải SIM hay băng tần."
+  ]
+ },
+ {
+  "id": "M6-038",
+  "m": "M6",
+  "tag": "IoT & SIM",
+  "d": "M",
+  "q": "eSIM khác SIM vật lý ở điểm nào?",
+  "opts": [
+   "Là thẻ SIM vật lý dung lượng lớn hơn để lưu danh bạ",
+   "Chỉ dùng được cho mạng 2G và 3G, không hỗ trợ 4G/5G",
+   "Không cần nhà mạng cấp hồ sơ thuê bao, tự gán số trên máy",
+   "Chip nhúng sẵn trong thiết bị, tải profile nhà mạng từ xa"
+  ],
+  "a": 3,
+  "exp": "eSIM (embedded SIM) là chip gắn cố định; profile của nhà mạng được cấp phát và thay đổi từ xa, thuận tiện cho điện thoại và thiết bị IoT.",
+  "why": [
+   "eSIM là chip nhúng, không phải thẻ vật lý.",
+   "eSIM hỗ trợ cả 4G và 5G.",
+   "eSIM vẫn cần nhà mạng cấp profile thuê bao.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-039",
+  "m": "M6",
+  "tag": "IoT & SIM",
+  "d": "M",
+  "q": "Đồng hồ nước thông minh đặt âm tường, gửi vài gói dữ liệu nhỏ mỗi ngày, cần pin dùng nhiều năm và sóng phủ sâu trong nhà. Công nghệ nào phù hợp nhất?",
+  "opts": [
+   "NB-IoT (băng hẹp, tiết kiệm pin)",
+   "5G mmWave (băng rộng eMBB)",
+   "Wi-Fi 6 băng tần 5 GHz trong nhà",
+   "Bluetooth Classic (tầm ngắn)"
+  ],
+  "a": 0,
+  "exp": "NB-IoT được thiết kế cho thiết bị băng hẹp, tiết kiệm năng lượng, phủ sóng sâu (trong nhà, tầng hầm) và pin lâu năm.",
+  "why": [
+   "",
+   "mmWave phủ ngắn, xuyên tường kém và tiêu thụ năng lượng cao.",
+   "Wi-Fi 6 tầm ngắn, không phủ sâu và cần nguồn điện cấp đều.",
+   "Bluetooth Classic tầm rất ngắn, không phù hợp đo từ xa."
+  ]
+ },
+ {
+  "id": "M6-040",
+  "m": "M6",
+  "tag": "IoT & SIM",
+  "d": "H",
+  "q": "NB-IoT khác LoRa/LoRaWAN ở điểm nào về phổ tần?",
+  "opts": [
+   "NB-IoT dùng phổ tần cấp phép của nhà mạng; LoRa dùng băng ISM không cấp phép",
+   "NB-IoT dùng băng tần ISM không cấp phép; LoRa dùng phổ tần cấp phép của nhà mạng",
+   "Cả hai chỉ chạy được trên băng tần Wi-Fi 2.4 GHz của router gia đình",
+   "Cả hai đều bắt buộc đi qua đường cáp quang đến từng cảm biến"
+  ],
+  "a": 0,
+  "exp": "NB-IoT là công nghệ chuẩn 3GPP chạy trên phổ tần đã cấp phép của nhà mạng; LoRa/LoRaWAN dùng băng tần ISM sub-GHz không cần cấp phép.",
+  "why": [
+   "",
+   "Ngược lại: NB-IoT dùng phổ tần cấp phép, LoRa dùng băng không cấp phép.",
+   "Cả hai đều là công nghệ không dây, không giới hạn ở Wi-Fi 2.4 GHz.",
+   "Cả hai là công nghệ không dây, không cần cáp quang đến cảm biến."
+  ]
+ },
+ {
+  "id": "M6-041",
+  "m": "M6",
+  "tag": "Chuyển đổi số",
+  "d": "E",
+  "q": "Số hoá (digitization) là gì?",
+  "opts": [
+   "Thay đổi toàn bộ mô hình kinh doanh bằng công nghệ số",
+   "Xây dựng một trung tâm dữ liệu mới cho doanh nghiệp",
+   "Đào tạo nhân viên sử dụng thành thạo máy tính văn phòng",
+   "Chuyển thông tin từ dạng giấy hoặc analog sang dạng số"
+  ],
+  "a": 3,
+  "exp": "Số hoá là bước đầu: chuyển tài liệu, hình ảnh, âm thanh sang dữ liệu số. Chuyển đổi số rộng hơn: thay đổi quy trình và mô hình hoạt động dựa trên dữ liệu và công nghệ.",
+  "why": [
+   "Đó là chuyển đổi số (digital transformation), không phải số hoá.",
+   "Xây trung tâm dữ liệu là đầu tư hạ tầng, không phải số hoá.",
+   "Đào tạo kỹ năng không phải định nghĩa của số hoá.",
+   ""
+  ]
+ },
+ {
+  "id": "M6-042",
+  "m": "M6",
+  "tag": "Chuyển đổi số",
+  "d": "M",
+  "q": "Chương trình Chuyển đổi số quốc gia của Việt Nam xác định ba trụ cột nào?",
+  "opts": [
+   "Chính phủ số, kinh tế số, xã hội số",
+   "Chính phủ số, ngân hàng số, y tế số",
+   "Kinh tế số, giáo dục số, giao thông số",
+   "Hạ tầng số, thiết bị số, con người số"
+  ],
+  "a": 0,
+  "exp": "Chương trình Chuyển đổi số quốc gia lấy ba trụ cột là phát triển Chính phủ số, kinh tế số và xã hội số.",
+  "why": [
+   "",
+   "Ngân hàng số và y tế số là lĩnh vực ưu tiên, không phải ba trụ cột.",
+   "Giáo dục số và giao thông số là lĩnh vực ưu tiên, không phải ba trụ cột.",
+   "Đây không phải cách phân chia ba trụ cột của chương trình."
+  ]
+ }
+]
